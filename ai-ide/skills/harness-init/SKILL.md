@@ -28,7 +28,7 @@ The allowed targets below are agent-written outputs (no template-only bytes):
    - `<target>/.cursor/rules/harness.mdc`
    - `<target>/.cursor/commands/harness-init.md`
 
-   **Slash commands in target repos:** this plugin ships `ai-ide/commands/` and `ai-ide/skills/`. In a **target** repo, the user chooses where IDE slash commands live (`ai-ide/commands/`, `commands/`, `.cursor/commands/`, `.claude/commands/`, etc.). Do **not** scaffold duplicate command trees across paths unless the user requests it. Reference the chosen path from `AGENTS.md`; skip the Cursor pair when `.cursor/` is absent and the user keeps commands elsewhere.
+   **Slash commands in target repos:** the user chooses where IDE slash commands live (`ai-ide/commands/`, `commands/`, `.cursor/commands/`, `.claude/commands/`, etc.). Do **not** scaffold duplicate command trees across paths unless the user requests it. Reference the chosen path from `AGENTS.md`; skip the Cursor pair when `.cursor/` is absent and the user keeps commands elsewhere.
 
 6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../../contracts/feature-documentation.md) before selecting paths. For a tiny project, prefer a section in its existing README; for an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
 

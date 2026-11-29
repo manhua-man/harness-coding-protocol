@@ -11,9 +11,9 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | 能力 | 入口 | 何时用 |
 | --- | --- | --- |
 | AI 入口管理 | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | 首次建立或重置入口。读取项目证据，起草并展示文件清单，经一次确认后应用。 |
-| AI 入口管理 | [`/revise-ai-docs`](ai-ide/commands/revise-ai-docs.md) | 把一条可复用经验写回现有 AI 入口。 |
+| AI 入口管理 | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | 把一条可复用经验写回现有 AI 入口。 |
 | AI 入口管理 | [`/project-ai-docs-steward`](ai-ide/skills/project-ai-docs-steward/SKILL.md) | 审计整套 AI 入口和相关功能目录。先报告，再按授权修改。 |
-| 人类文档治理 | [`/update-docs`](ai-ide/commands/update-docs.md) | 根据实现增量同步 README 和文档，或用 `--audit-corpus` 逐篇审计指定文档集。 |
+| 人类文档治理 | [`/update-docs`](ai-ide/skills/update-docs/SKILL.md) | 根据实现增量同步 README 和文档，或用 `--audit-corpus` 逐篇审计指定文档集。 |
 | 人类文档治理 | [`documentation-architecture`](ai-ide/skills/documentation-architecture/SKILL.md) | 建立或调整功能目录，核对分组、证据和摘要。 |
 
 ### 安装与首次使用
@@ -54,9 +54,9 @@ An IDE plugin for establishing and maintaining AI entry docs and keeping human d
 | Capability | Entry | When to use it |
 | --- | --- | --- |
 | AI entry management | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | Set up or reset entry docs. Read project evidence, present the proposed files, and apply after one confirmation. |
-| AI entry management | [`/revise-ai-docs`](ai-ide/commands/revise-ai-docs.md) | Record a reusable learning in existing AI entry docs. |
+| AI entry management | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | Record a reusable learning in existing AI entry docs. |
 | AI entry management | [`/project-ai-docs-steward`](ai-ide/skills/project-ai-docs-steward/SKILL.md) | Audit AI entry docs and related feature catalogs. Report before applying authorized edits. |
-| Human documentation governance | [`/update-docs`](ai-ide/commands/update-docs.md) | Sync README and human docs with implementation, or use `--audit-corpus` to read and audit a defined set of documents. |
+| Human documentation governance | [`/update-docs`](ai-ide/skills/update-docs/SKILL.md) | Sync README and human docs with implementation, or use `--audit-corpus` to read and audit a defined set of documents. |
 | Human documentation governance | [`documentation-architecture`](ai-ide/skills/documentation-architecture/SKILL.md) | Build or refine a feature catalog and reconcile groups, evidence, and summaries. |
 
 ### Install and get started

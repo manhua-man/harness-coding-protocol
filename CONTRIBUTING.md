@@ -7,7 +7,7 @@ Preserve the protocol-first direction: **IDE `/harness-init` in target repos**, 
 - Maintainer docs: English, direct, no emojis.
 - **Do not** add root `AGENTS.md` / `CLAUDE.md` to this protocol repo — those are output molds for **target** repos (`templates/`).
 - Root `README.md` owns installation and entry selection. This file owns repository architecture, maintenance, and verification. Keep maintainer records under `docs/maintainers/`.
-- Keep plugin `ai-ide/commands/` and `ai-ide/skills/` `description` fields short and narrow (target under **~200 characters**); long procedure belongs in the skill/command body, not frontmatter.
+- Keep plugin skill descriptions under about 200 characters and put procedures in the skill body.
 - Conflict order (this repo): user instruction → root `README.md` → `CONTRIBUTING.md` → `docs/maintainers/CHANGELOG.md`.
 - Decision priority: correctness / explicit authorization / user-owned data → testability / verifiability → repository consistency → earned simplicity / readability → reversibility.
 - **Cross-device ship log:** [`docs/maintainers/CHANGELOG.md`](docs/maintainers/CHANGELOG.md) only. Future work goes in GitHub Issues, not a separate roadmap file.
@@ -18,7 +18,7 @@ Preserve the protocol-first direction: **IDE `/harness-init` in target repos**, 
 
 | Layer | Owns | Depends on |
 | --- | --- | --- |
-| Host integration | [Marketplace](.claude-plugin/marketplace.json) and [plugin registrations](.claude-plugin/plugin.json). The Cursor adapter is a generated target-project template. | Registered commands and skills. |
+| Host integration | [Marketplace](.claude-plugin/marketplace.json) and [plugin registrations](.claude-plugin/plugin.json). The Cursor adapter is a generated target-project template. | Registered skills. |
 | Capabilities | AI entry management and human docs governance. The authority map below identifies each entry and its behavior owner. | Project evidence, shared contracts, and the relevant templates. |
 | Protocol and resources | [Output templates](templates/), [shared contracts](ai-ide/contracts/), and [optional engineering references](references/engineering/). | Target-project evidence supplies actual facts and applicable constraints. |
 
@@ -142,11 +142,11 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 | Topic | Path |
 |-------|------|
 | Init procedure | [`ai-ide/skills/harness-init/SKILL.md`](ai-ide/skills/harness-init/SKILL.md) |
-| Incremental maintenance | [`ai-ide/commands/revise-ai-docs.md`](ai-ide/commands/revise-ai-docs.md) |
+| Incremental maintenance | [Revise AI Docs](ai-ide/skills/revise-ai-docs/SKILL.md) |
 | AI entry audit | [Project AI Docs Steward](ai-ide/skills/project-ai-docs-steward/SKILL.md) |
-| Human docs sync and corpus audit | [Doc Governance](ai-ide/skills/doc-governance/SKILL.md). [Update Docs](ai-ide/commands/update-docs.md) selects the mode. |
+| Human docs sync and corpus audit | [Doc Governance](ai-ide/skills/doc-governance/SKILL.md). [Update Docs](ai-ide/skills/update-docs/SKILL.md) selects the mode. |
 | Feature catalog entry | [Documentation Architecture](ai-ide/skills/documentation-architecture/SKILL.md) |
 | Feature grouping, evidence, and summaries | [Shared feature documentation contract](ai-ide/contracts/feature-documentation.md) |
 | Cursor output pair | [Cursor adapter template](templates/adapters/cursor-pair.md), used by init |
 
-Claude Code registers init and steward through their skills, and registers revise and update through their command files. Verify both registration paths when changing plugin entries.
+Codex and Claude Code discover the six registered skills from the shared manifest. Verify discovery and invocation in both hosts when changing entry paths.

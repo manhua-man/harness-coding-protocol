@@ -4,6 +4,8 @@
 
 ### Changed
 
+- 2026-11-29 — Register Update Docs and Revise AI Docs as skills. Codex can discover each directly and resolve Revise AI Docs' link to Project AI Docs Steward from the installed skill directory.
+
 - 2026-11-29 — Clarify the plugin's two capabilities and their owners. Centralize the feature documentation contract and output templates, consolidate human docs guidance in Doc Governance, and separate optional engineering references from generated content. Retire the unregistered init and steward command wrappers and two redundant navigation files. Remove the media pipeline quality skill from plugin distribution. Strict Claude Code manifest validation and local runtime discovery passed for all six remaining entries. Isolated Grok installs discovered init and steward as skills before and after the change. Local Markdown links and anchors passed.
 
 - 2026-10-27 — Register the incremental-maintenance and human-doc commands in the plugin manifest. A native Claude Code session loaded the installed plugin but omitted these two commands from its actual slash-command catalog; the init and steward entries already come from registered skills. Document Claude Code's namespaced invocation to distinguish this plugin from global aliases. Native generation validation is tracked separately from command discovery because the configured default model was unavailable.
