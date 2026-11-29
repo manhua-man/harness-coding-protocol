@@ -1,11 +1,13 @@
 ---
 name: doc-governance
-description: Audit and converge human docs when they drift, duplicate content, or need a full-corpus review (--audit-corpus). Covers evidence, lifecycle, and delivery boundaries.
+description: Sync human docs with implementation, audit a defined corpus, and converge duplicate or outdated docs using source evidence.
 ---
 
 # Doc Governance（文档治理）
 
 减少事实漂移、重复维护和过期内容，让读者能找到可信的当前契约。沿用调用方的任务范围与授权；审计请求本身不授权删除、实现修改或发布，也不为已经授权的工作增加逐块确认。
+
+本技能维护 README 与人类文档。AI 入口变更交给 [revise-ai-docs](../../commands/revise-ai-docs.md) 或 [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md)。需要新增或修正 AI 入口中的链接时，也由相应入口处理。
 
 ## 核心原则
 
@@ -14,10 +16,21 @@ description: Audit and converge human docs when they drift, duplicate content, o
 - **按任务决定阅读范围**：普通更新按变更及直接关联阅读；只有全盘审计才覆盖约定文档全集。文件数量本身不触发全量审计。
 - **保留有价值的证据**：过期副本和过程稿先提炼有效契约再删除；有独立审计、决策或保留要求的历史记录明确标注状态。内容生产资产跟随所属项目，不混入系统文档。
 - **诚实验证**：区分 mock、真实集成、推断与未运行。有版本意义的历史结果保留版本和范围，不把旧通过结果改写为当前全绿。
+- **内部配置呈现**：内部维护保留既有配置示例和凭据呈现，按用户明确要求调整。
 
-## Mode 1: Audit（只审不改）
+按用户指令确定当前任务。对于当前行为，用源码、配置和实际运行证据核实 `AGENTS.md` 与现行文档。已确认的目标设计和历史记录各自保留适用状态与版本；同一事实漂移时修正受影响的现行文档，并指出需要交回 AI 入口维护的部分。
 
-### 机制一：分块全文盘点（--audit-corpus）
+## Incremental sync
+
+1. 优先采用用户给定的路径、主题、模块或 PR 范围。未指定时，用近期相关提交和工作区已暂存、未暂存的 Git 差异定位候选文档。纳入直接修改的文档、代码附近的 README、对应手册和已知路径映射，再按模块名、接口或配置项在相关文档目录内查找直接关联。
+2. 对照实际实现检查行为、命令、端口、配置和验证入口。就地更新现有详细文档及受影响的索引。用户要求新文档时，先确认主题归属再建页。
+3. 涉及功能分组、功能现状、验证结果或摘要时，按 [功能文档契约](../../contracts/feature-documentation.md) 找到详细文档及其索引和摘要。普通同步发现缺少详细页时报告缺口；明确要求建立功能目录时，可按契约新增有证据的页面。
+
+正文保持简洁，语言跟随用户要求或文件现有语言。README 导航到详细来源，接口参考放字段、行为和最小示例，运维手册放操作顺序和故障处理，架构文档放职责与数据流，决策记录放背景、决定和后果。进度标记沿用文档现有的表达方式。
+
+## Corpus audit
+
+### 分块全文盘点（--audit-corpus）
 
 用户指定 `--audit-corpus`、要求全盘审计或明确要求存量收敛时，先列出约定范围的文档清单。按业务边界和上下文容量分块，逐篇阅读全文；不只看标题或搜索命中就宣称完成审计。记录已读、未读、排除范围及理由。
 
@@ -60,7 +73,7 @@ description: Audit and converge human docs when they drift, duplicate content, o
 1. **按受众消除重复**：同内容副本优先合并；受众、访问权限或发布周期不同时可保留独立视图，共享契约从同一来源引用或生成。
 2. **以调用契约为主**：说明接口、鉴权、参数、响应、错误码与调用时序。内部表、源码、锁实现通常留在内部文档，仅在接收方确需且获准共享时包含。
 3. **按交付包检查链接**：需要离线交付时，本地引用必须能在包内解析。允许子目录及仍在包内的 `../`，也可链接接收方可访问的稳定外部资源，无需统一成 `./*.md`。
-4. **区分内部整理与外发**：按 [update-docs Rule 5](../../commands/update-docs.md) 维护既有配置呈现。内部原稿保留不等于允许向新接收方复制真实凭据。外发材料按已确定的接收方与凭据策略处理，报告不回显真实值。
+4. **外发配置**：按接收方和凭据策略处理材料。策略缺失时，在交付草稿中用占位符、保留内部原稿并说明待决定事项。报告不回显真实值，发布或发送须经授权。
 
 ## Mode 3: Converge（执行已授权收敛）
 
@@ -71,7 +84,7 @@ description: Audit and converge human docs when they drift, duplicate content, o
 - **示例与伪代码**：先区分教学示例、伪代码、未来设计和当前实现。只有冒充当前实现且经核实不存在的片段才删除或修正；路径不存在本身不能证明虚构。有用示例保留并标注性质。
 - **仍被依赖的归档**：先提取现行有效契约和排障知识、更新主线引用，再裁剪已授权范围内的废案，不能只因目录名含 archive 就删除。
 
-收敛时每个概念确定一个权威来源，其余改为引用；索引保持简短。默认修正文档以匹配实际行为，发现代码缺陷只报告，除非当前任务也授权修复。AI 入口的变化路由至 `/revise-ai-docs` 或 steward，只有当前任务另有授权时才修改 `AGENTS.md` / `CLAUDE.md`。
+收敛时每个概念确定一个权威来源，其余改为引用；索引保持简短。默认修正文档以匹配实际行为。发现代码缺陷时报告，修复按任务已有授权执行。
 
 ### 机器证据清理
 
@@ -80,6 +93,6 @@ description: Audit and converge human docs when they drift, duplicate content, o
 ## 验证与交付
 
 - 优先运行目标仓原生链接与布局检查，搜索被移动或删除的旧路径；历史记录中的引用按保留约定处理。
-- 可选使用 [verify-docs-layout.mjs](scripts/verify-docs-layout.mjs)：`node <skill-dir>/scripts/verify-docs-layout.mjs <docs-dir>`。它粗查本地链接、要求 README 并拒绝 archive 等目录名；这些目录假设不适用于所有项目，不据此自动重组。脚本不验证锚点、外部访问权限或交付包边界。
+- 可选用 `node <skill-dir>/scripts/verify-docs-layout.mjs <docs-dir>` 粗查常见行内 Markdown 相对链接。[脚本](scripts/verify-docs-layout.mjs)只检查文件或目录是否存在。按需另查锚点、外部访问权限和交付包边界。
 - 按任务风险验证：纯 Markdown 修改检查链接、格式和相关契约；涉及可执行脚本、命令或实现时再扩大到相关测试或构建。运行 `git diff --check`，明确未运行的检查。
-- 报告阅读覆盖、冗余/缺失/待整合矩阵、代码对账差异、合并/移动/删除/补齐项、验证结果及剩余歧义。没有结构变化时无需生成目录对比。
+- 增量同步报告更新的文档、主要事实更正、验证与需交给 AI 入口维护的事项。全库审计另报告阅读覆盖、冗余/缺失/待整合、代码对账差异、已授权收敛和剩余歧义。

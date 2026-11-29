@@ -6,16 +6,25 @@ Preserve the protocol-first direction: **IDE `/harness-init` in target repos**, 
 
 - Maintainer docs: English, direct, no emojis.
 - **Do not** add root `AGENTS.md` / `CLAUDE.md` to this protocol repo — those are output molds for **target** repos (`templates/`).
-- **Do not** point plugin users at `docs/` — users read root `README.md` + `ai-ide/` only.
-- Root-entry templates and adapters live only in `templates/`. Skills own workflow and generation checks; commands delegate to skills; this file owns maintainer guidance.
+- Root `README.md` owns installation and entry selection. This file owns repository architecture, maintenance, and verification. Keep maintainer records under `docs/maintainers/`.
 - Keep plugin `ai-ide/commands/` and `ai-ide/skills/` `description` fields short and narrow (target under **~200 characters**); long procedure belongs in the skill/command body, not frontmatter.
 - Conflict order (this repo): user instruction → root `README.md` → `CONTRIBUTING.md` → `docs/maintainers/CHANGELOG.md`.
 - Decision priority: correctness / explicit authorization / user-owned data → testability / verifiability → repository consistency → earned simplicity / readability → reversibility.
 - **Cross-device ship log:** [`docs/maintainers/CHANGELOG.md`](docs/maintainers/CHANGELOG.md) only. Future work goes in GitHub Issues, not a separate roadmap file.
-- **External bibliography:** [`docs/maintainers/REFERENCES.md`](docs/maintainers/REFERENCES.md) — source links only; not target-repo output.
+- **External bibliography and research notes:** [`docs/maintainers/REFERENCES.md`](docs/maintainers/REFERENCES.md).
 - **Local scratch:** `internal/` (gitignored).
 
-## Engineering Rule Ownership
+## Repository architecture
+
+| Layer | Owns | Depends on |
+| --- | --- | --- |
+| Host integration | [Marketplace](.claude-plugin/marketplace.json) and [plugin registrations](.claude-plugin/plugin.json). The Cursor adapter is a generated target-project template. | Registered commands and skills. |
+| Capabilities | AI entry management and human docs governance. The authority map below identifies each entry and its behavior owner. | Project evidence, shared contracts, and the relevant templates. |
+| Protocol and resources | [Output templates](templates/), [shared contracts](ai-ide/contracts/), and [optional engineering references](references/engineering/). | Target-project evidence supplies actual facts and applicable constraints. |
+
+The feature documentation contract is shared by init, steward, and human docs governance. It defines grouping, detailed owners, evidence, and summary updates. Its index and detail page templates live in [templates/features/](templates/features/).
+
+## Engineering rule ownership
 
 For maintenance of this plugin, apply [Core Engineering Principles](templates/CLAUDE.md#core-engineering-principles), [Requirement Boundary Gate](templates/CLAUDE.md#requirement-boundary-gate), and its [Simplification Consistency Gate](templates/CLAUDE.md#simplification-consistency-gate) as repository rules. Those sections are the single full definitions; the rest of the target-repo template is not this repository's environment or tool configuration. The maintainer conflict order and decision priority above remain authoritative here.
 
@@ -24,9 +33,9 @@ For maintenance of this plugin, apply [Core Engineering Principles](templates/CL
 | Root-entry structure and reusable rules | [`templates/`](templates/) | Init reads these templates directly; do not maintain a second scaffold body |
 | Core principles, requirements, simplification, completion, verification | [CLAUDE template](templates/CLAUDE.md) | Init checks required concept coverage; full definitions stay in this template |
 | Real paths, commands, validation entry points | Target repository `AGENTS.md` | Generate from inspected manifests and project evidence |
-| Complexity proof, ablation, asset assessment methods | [M5 methods reference](templates/steering/m5-engineering-principles.md) | Selected when useful; does not redefine root principles |
-| State contracts, data lifecycle, recovery | [Stateful reference](templates/steering/stateful-operations.md) | Adapt only for evidenced stateful owners |
-| Coding illustrations | [Karpathy examples](templates/steering/karpathy-examples.md) | Follow root requirement and approval boundaries |
+| Complexity proof, ablation, asset assessment methods | [Engineering decision methods](references/engineering/engineering-decision-methods.md) | Select when the decision needs them |
+| State contracts, data lifecycle, recovery | [Stateful operations](references/engineering/stateful-operations.md) | Adapt only for evidenced stateful owners |
+| Coding illustrations | [Karpathy examples](references/engineering/karpathy-examples.md) | Follow root requirement and approval boundaries |
 | Operational workflows | Applicable project skill | Root files route to existing entries rather than copy recipes |
 
 Do not copy `servers`-specific Redis, NestJS, database migration, authentication, or batch-performance policies into default protocol. Target projects retain their own concrete contracts. Optional references supplement default principles; they do not make those principles optional.
@@ -37,7 +46,7 @@ Do not copy `servers`-specific Redis, NestJS, database migration, authentication
 
 ## Change & verify
 
-1. Edit `ai-ide/skills/`, `templates/`, or `ai-ide/commands/`.
+1. Edit the responsible file and update its incoming links if it moves.
 2. Reload plugin in IDE.
 3. Run `/harness-init` in a **target test repo** (not this repo). Confirm Phases 1–5: read → one `yes`/`no` → write only confirmed files; no Node / npm / npx / tsx on user path.
 4. Run entry smoke probes below in the target repo when entry docs changed materially.
@@ -56,14 +65,14 @@ git grep -n -E "^## M5|M5 Engineering Constraints" -- templates/CLAUDE.md
 git grep -rn "createPlan\|applyPlan\|runInitPlan\|merge-engine" ai-ide templates
 ```
 
-All five commands should return no matches. `DESIGN.md` and host-specific rule/skill files may still use YAML frontmatter. Detailed engineering methods remain available under `templates/steering/` as opt-in references; the five core principles and requirement gates belong to default protocol.
+All five commands should return no matches. `DESIGN.md` and host-specific rule/skill files may still use YAML frontmatter. The [engineering references](references/engineering/) are optional. The five core principles and requirement gates belong to the default protocol template.
 
 ### Target-output format contracts
 
 - No YAML frontmatter in reference `AGENTS.md`, `CLAUDE.md`, or plain `steering/*.md`.
-- No whole-document ` ```markdown ` wrapper around steering references.
+- No whole-document ` ```markdown ` wrapper around steering or engineering references.
 - No mandatory `[MODE: ...]` or default-RESEARCH ceremony in target protocol molds.
-- No M5 methods section in the always-on `CLAUDE.md` mold; core principles and requirement gates are mandatory, while detailed methods stay in opt-in steering references.
+- Keep core principles and requirement gates in the `CLAUDE.md` template. Keep detailed methods in the optional engineering references.
 - `AGENTS.md` template keeps repository-owned and recommended external/global tools separate.
 - Init template links resolve within the installed plugin, including `templates/`; no standalone scaffold copies are distributed. Generated links resolve within the target repo.
 
@@ -117,7 +126,7 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 
 ## Direction
 
-**In scope:** Git + IDE plugin. User path = M1–M5 capabilities in **target repos**.
+**In scope:** Git distribution and IDE plugin capabilities for AI entry management and human documentation governance in target projects.
 
 **Not planned:**
 
@@ -134,12 +143,10 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 |-------|------|
 | Init procedure | [`ai-ide/skills/harness-init/SKILL.md`](ai-ide/skills/harness-init/SKILL.md) |
 | Incremental maintenance | [`ai-ide/commands/revise-ai-docs.md`](ai-ide/commands/revise-ai-docs.md) |
-| Full audit | [`ai-ide/skills/project-ai-docs-steward/SKILL.md`](ai-ide/skills/project-ai-docs-steward/SKILL.md) |
-| Human docs sync & routing | [`ai-ide/commands/update-docs.md`](ai-ide/commands/update-docs.md) |
-| Human docs architecture | [`ai-ide/skills/documentation-architecture/SKILL.md`](ai-ide/skills/documentation-architecture/SKILL.md) |
-| Corpus doc governance (block audit, code-to-doc check, build-plan retirement, black-box deliverables) | [`ai-ide/skills/doc-governance/SKILL.md`](ai-ide/skills/doc-governance/SKILL.md) |
-| Media & generation pipeline quality audit (detect, repair, retry, fallback, quarantine) | [`ai-ide/skills/pipeline-quality-audit/SKILL.md`](ai-ide/skills/pipeline-quality-audit/SKILL.md) |
-| Optional stateful operations | [`templates/steering/stateful-operations.md`](templates/steering/stateful-operations.md) |
-| External bibliography | [`docs/maintainers/REFERENCES.md`](docs/maintainers/REFERENCES.md) |
+| AI entry audit | [Project AI Docs Steward](ai-ide/skills/project-ai-docs-steward/SKILL.md) |
+| Human docs sync and corpus audit | [Doc Governance](ai-ide/skills/doc-governance/SKILL.md). [Update Docs](ai-ide/commands/update-docs.md) selects the mode. |
+| Feature catalog entry | [Documentation Architecture](ai-ide/skills/documentation-architecture/SKILL.md) |
+| Feature grouping, evidence, and summaries | [Shared feature documentation contract](ai-ide/contracts/feature-documentation.md) |
+| Cursor output pair | [Cursor adapter template](templates/adapters/cursor-pair.md), used by init |
 
-Behavior obligations live in **skills**, not duplicate theory docs.
+Claude Code registers init and steward through their skills, and registers revise and update through their command files. Verify both registration paths when changing plugin entries.

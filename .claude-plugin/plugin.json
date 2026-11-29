@@ -1,6 +1,6 @@
 {
   "name": "harness-coding-protocol",
-  "description": "AI-driven harness protocol plugin — IDE /harness-init for agent-native grounding, root-truth generation, and confirmed apply",
+  "description": "Bootstrap, maintain, and audit project AI entry docs, and keep human documentation aligned with implementation.",
   "version": "2.5.0",
   "author": {
     "name": "ManHua"
@@ -24,7 +24,6 @@
     "./ai-ide/skills/harness-init",
     "./ai-ide/skills/project-ai-docs-steward",
     "./ai-ide/skills/documentation-architecture",
-    "./ai-ide/skills/doc-governance",
-    "./ai-ide/skills/pipeline-quality-audit"
+    "./ai-ide/skills/doc-governance"
   ]
 }

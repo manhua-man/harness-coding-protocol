@@ -4,7 +4,7 @@
     "name": "ManHua"
   },
   "metadata": {
-    "description": "IDE-first harness: install from GitHub, run /harness-init (no npm package, no terminal CLI).",
+    "description": "IDE plugin for project AI entry docs and human documentation governance.",
     "version": "2.5.0"
   },
   "plugins": [
@@ -14,7 +14,7 @@
         "source": "url",
         "url": "https://github.com/manhua-man/harness-coding-protocol.git"
       },
-      "description": "Clone or reference this repo as a Claude plugin. /harness-init grounds itself by reading repo files; the IDE_Agent reads, judges, and writes root-truth files (AGENTS.md, CLAUDE.md, steering/, Cursor adapters) after one user confirmation. No Node/npm/npx prerequisite for users.",
+      "description": "Initialize, maintain, and audit AI entry docs. Sync human docs with implementation or audit a documentation corpus.",
       "version": "2.5.0",
       "author": {
         "name": "ManHua"
@@ -23,7 +23,6 @@
         "harness-init",
         "ide-first",
         "root-truth",
-        "run-artifacts",
         "claude-adapter",
         "cursor-adapter",
         "protocol",

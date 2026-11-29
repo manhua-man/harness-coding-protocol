@@ -18,7 +18,7 @@ Prefer an existing docs index and feature directory. Otherwise use `docs/README.
 - `AGENTS.md`: short route to the catalog and its responsibility, without volatile results.
 - `CLAUDE.md`: only the stable maintenance rule, if missing and in the authorized write scope.
 
-Use [feature page](../assets/feature.md) and [catalog section](../assets/feature-index.md) as adaptable shapes. Replace bracketed instructions with grounded content or omit unsupported optional sections. Do not copy example project facts.
+Use the [feature page](../../templates/features/feature.md) and [catalog section](../../templates/features/feature-index.md) as adaptable shapes. Replace bracketed instructions with grounded content or omit unsupported optional sections. Use facts from the target project.
 
 ## Generate and update
 

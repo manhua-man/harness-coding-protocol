@@ -1,4 +1,4 @@
-# Engineering Decision Methods (M5 Reference)
+# Engineering Decision Methods
 
 > Optional methods for a current complexity or design decision. Core obligations are defined by the target repository's `CLAUDE.md`; selecting or omitting this reference does not switch those obligations on or off. Adapt the methods to the actual task, and do not generate this file automatically.
 
@@ -24,4 +24,4 @@ Check whether the proposed mechanism hides non-secret logs, cache state, health,
 
 ## Use
 
-Read only the method relevant to the current decision. Root authorization, requirement, and simplification gates remain authoritative. Stateful recovery methods belong in `stateful-operations.md`; coding examples belong in `karpathy-examples.md`. Availability of a reference does not authorize new infrastructure or make it a pre-read for every change.
+Read the method relevant to the current decision. Root authorization, requirement, and simplification gates remain authoritative. Use the [stateful operations reference](stateful-operations.md) for recovery and the [Karpathy examples](karpathy-examples.md) for coding examples.

@@ -1,6 +1,7 @@
 ---
 name: harness-init
 description: Bootstrap project entry docs and evidence-backed feature catalogs with one confirmation. Reuse existing documentation owners; no Node/npm required.
+argument-hint: <project-path>
 ---
 
 # Harness Init — agent-native
@@ -11,7 +12,7 @@ You are the IDE_Agent. `/harness-init` runs in five phases against the user's ta
 
 All five phases are agent-native. Do not require Node.js, npm, npx, tsx, a package manager, or a project-local runtime. You read the project, judge what each Root_Truth_File should say, produce Drafts in working memory, ask for one confirmation, and then write only the confirmed root entry and resolved feature documentation targets. Nothing lands on disk until the user types `yes` in Phase 4.
 
-If the user supplied a project path argument, use it. Otherwise, use the current working directory.
+Use the supplied project path (`$ARGUMENTS`) when present. Otherwise, use the current working directory.
 
 ---
 
@@ -29,7 +30,7 @@ The allowed targets below are agent-written outputs (no template-only bytes):
 
    **Slash commands in target repos:** this plugin ships `ai-ide/commands/` and `ai-ide/skills/`. In a **target** repo, the user chooses where IDE slash commands live (`ai-ide/commands/`, `commands/`, `.cursor/commands/`, `.claude/commands/`, etc.). Do **not** scaffold duplicate command trees across paths unless the user requests it. Reference the chosen path from `AGENTS.md`; skip the Cursor pair when `.cursor/` is absent and the user keeps commands elsewhere.
 
-6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../documentation-architecture/references/feature-documentation.md) before selecting paths. For a tiny project, prefer a section in its existing README; for an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
+6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../../contracts/feature-documentation.md) before selecting paths. For a tiny project, prefer a section in its existing README; for an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
 
 For the remainder of this procedure, draft/action/write-set checks apply to both Root_Truth_Files and the explicitly resolved feature document targets. Feature documents remain human documentation, not a new root truth layer.
 
@@ -141,7 +142,7 @@ Rules:
   - repo evidence shows a user-facing surface such as frontend UI, mobile UI, game UI, documentation site, browser extension, IDE/plugin UI, design system, component library, storybook, visual assets, CSS/theme tokens, or substantial screenshots.
 - If the target is a pure backend service, library, CLI, infrastructure repo, data pipeline, or unknown project with no design-surface evidence, choose `skip` for `DESIGN.md` with a concrete reason. Do not create generic design boilerplate.
 - `steering/harness-recommendations.md`: do not create this file solely because it is part of the Harness structure. Create it only when there are project-specific recommendations or local overrides that do not belong in `AGENTS.md` or `CLAUDE.md`. If it would be empty or generic, choose `skip`. Never create placeholder text such as `(no harness-managed overrides for this project yet)`.
-- Recommend stateful-operation steering only when Phase 1 found a real installer, migration, build/cache lifecycle, resumable job, persistent service state, or cleanup owner. Adapt the recommendation to the observed commands and files; do not copy `templates/steering/stateful-operations.md` into a target repo or invent operational state for a stateless project.
+- Recommend stateful-operation steering only when Phase 1 found a real installer, migration, build/cache lifecycle, resumable job, persistent service state, or cleanup owner. Adapt the [stateful operations reference](../../../references/engineering/stateful-operations.md) to the observed commands and files.
 
 ### AGENTS generation quality contract
 
@@ -193,7 +194,7 @@ For new `AGENTS.md` and `CLAUDE.md` files, preserve the following concepts from 
 
 - `CLAUDE.md (Protocol · 法)` defines how work is done and routes facts to sibling `AGENTS.md` and design/experience decisions to conditional `DESIGN.md`.
 - The layered model is explicit: `法 → 事 → steering → docs`; entry docs are task-scoped rather than a mandatory full pre-read every session, and `docs/` is human background rather than an automatic truth override.
-- Core protocol keeps correctness, explicit authorization, user-owned data, and current contracts ahead of optional methods. Preserve **Core Engineering Principles** with five individually addressable third-level headings: Correctness-Constrained KISS; Complexity Must Match Asset Value And Proven Risk; Choose The Boring Solution; YAGNI And Complexity Proof; Fix Root Causes And Preserve Invariants. Translate headings consistently with the resolved locale. These are default obligations, not opt-in M5 methods.
+- Core protocol keeps correctness, explicit authorization, user-owned data, and current contracts ahead of optional methods. Preserve **Core Engineering Principles** with five individually addressable third-level headings: Correctness-Constrained KISS; Complexity Must Match Asset Value And Proven Risk; Choose The Boring Solution; YAGNI And Complexity Proof; Fix Root Causes And Preserve Invariants. Translate headings consistently with the resolved locale. Include these default obligations in the protocol draft.
 - Preserve **Requirement Boundary Gate** and its **Simplification Consistency Gate** subsection: requirements precede tests, business/state expansion needs an external anchor, and simplification removes withdrawn structure rather than adding permanent fallbacks. Preserve **Verification Principles**: observable evidence proportional to risk, concrete commands owned by `AGENTS.md`, and honest unrun checks.
 - Preserve completion boundaries, including human-authorized direction and program-owned handling of expected partial states. Do not infer permission to add retries, backfills, cleanup, or durable state from the obligation to complete an authorized task. Use module/file-set single-writer boundaries, **Precise and Relaxed** scope, and distinguish high-risk safeguards from accidental friction.
 - Communication habits: conclusion first; paragraphs over decorative lists; direct disagreement when a suggestion conflicts with correctness or scope; no hypothetical disclaimers outside the current task.
@@ -422,8 +423,8 @@ Root-level `AGENTS.md`, `CLAUDE.md`, and `steering/*.md` are plain Markdown for 
 - [CLAUDE.md](../../../templates/CLAUDE.md) — required Protocol (法) structure, layered model, decision priorities, and risk-tiered RIPER Gate
 - [DESIGN.md](../../../templates/DESIGN.md) — conditional Design (设) structure
 - [harness-recommendations.md](../../../templates/steering/harness-recommendations.md) — conditional project-specific overrides
-- [cursor-pair.md](../../../templates/cursor-pair.md) — optional Cursor adapter
+- [cursor-pair.md](../../../templates/adapters/cursor-pair.md) — optional Cursor adapter
 
 Adapt each template to target-repo evidence and the resolved locale. Preserve required concepts, replace placeholders, and omit unsupported conditional sections, example tools, and sample tokens; do not copy these files wholesale. Generated target links must resolve within the target repo, not point back to plugin templates. An existing target document is patched under the section-boundary rules above, not replaced merely to match a template.
 
-Other material under `templates/steering/` is optional reference content, not an automatic write set. In particular, [stateful-operations.md](../../../templates/steering/stateful-operations.md) is selected only when Grounding found a real stateful-operation owner.
+Read [engineering references](../../../references/engineering/) only when the task needs them. Draft target files from the relevant templates and project evidence.

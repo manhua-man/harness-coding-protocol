@@ -1,7 +1,7 @@
 # Karpathy Coding Principles (Detailed Examples)
 
 > Andrej Karpathy's observations on LLM coding behavior + real code correction examples.  
-> This file is supplementary under **steering/** and reference-only by default. It does not become mandatory protocol merely because it exists. Core decisions follow the target repository's `CLAUDE.md`.
+> Consult these examples when relevant. Core decisions follow the target repository's `CLAUDE.md`.
 
 ---
 
@@ -643,5 +643,5 @@ When these principles work, you'll see:
 
 - Adapt examples to real project paths, assets, risks, and invariants before relying on them.
 - Combine with **Decision Priority** and any risk-tiered RIPER Gate in `CLAUDE.md`.
-- Treat `m5-engineering-principles.md` as a sibling, independently selectable reference when present.
+- Use the [engineering decision methods](engineering-decision-methods.md) when evaluating complexity or a design choice.
 - Treat matching project-specific `steering/` rules as more specific than these generic examples.

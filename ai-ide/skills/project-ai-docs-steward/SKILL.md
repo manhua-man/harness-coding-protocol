@@ -6,7 +6,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit
 
 # Project AI Docs Steward
 
-Maintain **structured entry documentation** so every AI tool reading the target repo gets a consistent stack.
+Audit the target project workspace. Maintain **structured entry documentation** so every AI tool reading it gets a consistent stack.
 
 **事 = `AGENTS.md` (Facts)** · **法 = `CLAUDE.md` (Protocol)** — both are mandatory for AI context. Missing 法 → codes without collaboration rules; missing 事 → reasons without correct facts.
 
@@ -65,7 +65,7 @@ Score each file (adapt claude-md-improver rubric):
 
 ### Feature documentation assessment
 
-When a catalog exists or the user requests one, read [the feature documentation contract](../documentation-architecture/references/feature-documentation.md). Check coverage against inspected product surfaces, duplicate/missing owners, source/test entry links, result provenance, review dates, and current summaries. Specifically check whether a newer issue is only prepended above an obsolete success claim. Include exact paths, conflicting claims, and inspected coverage in the quality report; unknown or historical results cannot become current passes through documentation edits.
+When a catalog exists or the user requests one, read [the feature documentation contract](../../contracts/feature-documentation.md). Check coverage against inspected product surfaces, duplicate/missing owners, source/test entry links, result provenance, review dates, and current summaries. Specifically check whether a newer issue is only prepended above an obsolete success claim. Include exact paths, conflicting claims, and inspected coverage in the quality report; unknown or historical results cannot become current passes through documentation edits.
 
 Missing pages may be proposed with concrete paths and evidence; do not force a new tree onto existing adequate documentation. Use the shared assets for approved new pages.
 
