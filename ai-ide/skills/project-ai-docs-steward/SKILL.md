@@ -1,7 +1,6 @@
 ---
 name: project-ai-docs-steward
-description: Audit AI entry docs and feature catalogs: classify claims (restates/enforceable/judgment), present per-item user decisions, enforce checks first, then prune.
-argument-hint: "[optional: --ablate]"
+description: Audit AI entry docs and feature catalogs: classify claims (restates/enforceable/judgment), present a per-item user decision table, and apply approved doc edits.
 allowed-tools: Read, Glob, Grep, Write, Edit
 ---
 
@@ -35,16 +34,11 @@ Same priority as `/harness-init` Draft locale (`ai-ide/skills/harness-init/SKILL
 2. Otherwise preserve each file's existing body locale; new bullets match the file being edited and the target repo's entry-doc language.
 3. Do not anglicize a Chinese repo or sinicize an English repo unless the user requests it.
 
-## Mode selection
-
-- **Default mode (Audit -> Per-Item Decision -> Enforce & Prune):** Inventory AI-facing files with byte sizes, classify claims into three buckets, run the autonomy/friction audit, present a numbered per-item decision table, and apply only user-approved changes (automated checks before prose deletion).
-- **Ablation mode (`--ablate` or explicit request for blinded ablation / empirical eval):** Read [the blinded ablation evaluation protocol](references/ablation-eval.md) and run isolated A/B/C comparisons before keeping remaining judgment prose.
-
 ## Workflow
 
 ### Phase 1: Discovery & Byte-Sized Inventory
 
-Locate AI-facing files and existing automated enforcement in the **target workspace** (Glob preferred):
+Locate AI-facing files and existing automated enforcement in the **target workspace** (Glob/Read only):
 
 - `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (optional), `.claude.local.md`
 - `.cursor/rules/*.mdc`, `.cursor/commands/`
@@ -52,7 +46,7 @@ Locate AI-facing files and existing automated enforcement in the **target worksp
 - `packages/**/CLAUDE.md` (monorepo overrides)
 - Existing feature catalog, detailed feature owners, and current status summary; resolve existing paths before considering new ones
 - Repository-owned skills/commands/agents: `**/*SKILL.md`, `.claude/commands/`, `.claude/agents/`, `.claude/workflows/`, `ai-ide/commands/`, `.agents/skills/` (as present)
-- Existing automated checks: `tsconfig*.json`, `.eslintrc*`, `biome.json`, `ruff.toml`, CI scripts, pre-commit hooks, and repo invariant tests
+- Existing automated checks: `tsconfig*.json`, `.eslintrc*`, `biome.json`, `ruff.toml`, CI configs/scripts, and git hook configs
 
 Record for each AI-facing file: path, tier, **byte size**, inclusion scope (`always` / `fileMatch` / `manual` / `skill` / `disabled`), broken links, and skill description length/overlap.
 
@@ -83,10 +77,10 @@ Before scoring style or friction, classify every claim/section in the inventorie
 | Bucket | Criteria | Default Proposal |
 |---|---|---|
 | **Restates code / types / configs** | Describes types, directory layouts, scripts, ports, or behavior already obvious from source, manifests, or schemas; or disabled/vendor/historical logs | **Delete** (or move non-AI logs/tutorials to human `docs/`) |
-| **Mechanically enforceable** | Can be checked deterministically by ESLint/linter rules, compiler flags, schema validation, link checkers, CI scripts, or invariant/unit tests | **Convert to code check first, then delete the prose** |
-| **Irreducible judgment call** | Trade-offs, irreversible ops boundaries, business policies, or non-local invariants that static checks cannot hold | **Candidate to keep** (concise; eligible for `--ablate` verification) |
+| **Mechanically enforceable** | Can be checked deterministically by ESLint/linter rules, compiler checks, typed APIs, CI scripts, link checkers, or tests | **Flag for code enforcement first, then delete prose** (hand off check implementation to coding workflow; delete prose once check exists or is already covered) |
+| **Irreducible judgment call** | Trade-offs, irreversible ops boundaries, business policies, or non-local invariants that static checks cannot hold | **Keep concisely** (or narrow scope) |
 
-When proposing a new automated check (e.g., route order, banned imports, unsafe transforms, cron pagination), run a read-only probe against the codebase if feasible so the Phase 3 decision table reports any **existing violations** exposed by that rule without modifying files yet.
+When a documented rule is already enforced by existing configs read in Phase 1 (e.g. `tsconfig`, `.eslintrc`, CI scripts), mark it as **already enforced** and propose deleting the redundant prose immediately. When it is not yet enforced, list the concrete check idea (linter rule, typed API, or test) in Phase 3 without modifying source code inside this doc-audit skill.
 
 ### Phase 2b: Autonomy & friction audit (mandatory)
 
@@ -116,25 +110,22 @@ Optional bibliography: [`docs/maintainers/REFERENCES.md`](../../../docs/maintain
 ### Phase 3: Quality Report & Per-Item Decision Table (mandatory before any edits)
 
 Present:
-1. Inventory summary (total files and bytes by bucket/tier; existing checks already covering documented rules).
-2. **Per-Item Decision Table** — every proposed code check, exposed bug fix, text deletion, or scope narrowing MUST be listed as a separate numbered row so the user decides item-by-item what to execute:
+1. Inventory summary (total files and bytes by tier; rules already covered by existing compiler/linter/CI checks).
+2. **Per-Item Decision Table** — every proposed deletion, narrowing, or handoff-to-code-check item MUST be listed as a separate numbered row so the user decides item-by-item what to execute:
 
-| # | Target / Scope (Bytes) | Claim or Defect | Bucket / Axis | Proposed Action (`Convert+Delete` / `Fix Exposed Bug` / `Delete` / `Narrow` / `Keep`) | Exposed Violations (Read-Only Probe) |
+| # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action (`Delete` / `Handoff to Code Check, Then Delete` / `Narrow` / `Keep`) | Notes / Already Enforced By |
 |---|---|---|---|---|---|
 
 3. **Autonomy & friction findings** table (file, quote, effect, `intentional safeguard` vs `accidental friction`, proposed fix).
-4. Explicit prompt asking the user to choose per item (e.g., approve all, approve `#1,#3`, modify `#4`, or skip). **No silent writes** — never delete docs, add lints, or fix exposed codebase bugs without explicit item approval.
+4. Explicit prompt asking the user to choose per item (e.g., approve all doc edits, approve `#1,#3`, skip `#2`, or ask to implement a recommended lint/test in code separately). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source/lint configs under this doc-steward run unless the user separately asks to implement them.
 
 ### Phase 4: Proposed diffs
 
-For each user-approved item: target file (code check, exposed fix, or markdown), one-line **why**, and minimal diff.
+For each user-approved documentation change: target markdown/rule file, one-line **why**, and minimal diff.
 
-### Phase 5: Apply (Enforce First, Then Prune)
+### Phase 5: Apply (Approved Doc Edits Only)
 
-Execute only the user-approved items in this order:
-1. **Enforce first:** Land approved ESLint rules, CI checks, or invariant tests (and any user-approved fixes for existing violations they uncovered), and verify they pass.
-2. **Prune & narrow second:** Delete approved dead/restated prose, disabled/broken commands or skills, and shrink root entries to irreducible judgment calls and routing.
-3. **Verify:** Re-run markdown link checks, layout/invariant checks, and affected test suites. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
+Edit **only** the user-approved documentation targets within scope. Do not remove prose for an unimplemented "mechanically enforceable" rule until the user confirms the check already exists or confirms removing the prose anyway. Validate changed links, section preservation, and detailed-owner/summary consistency. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
 
 ## Routing learnings (quick reference)
 
