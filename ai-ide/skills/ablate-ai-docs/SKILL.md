@@ -6,7 +6,7 @@ allowed-tools: Read, Glob, Grep, Edit, Write, Bash
 
 # Ablate AI Docs
 
-Empirically measure whether remaining `Irreducible judgment call` instructions, steering files, and skills improve real task outcomes enough to justify their context-window cost. Run **after** [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md) and [Enforce AI Rules](../enforce-ai-rules/SKILL.md) have converted enforceable rules into checks and pruned obvious dead prose.
+Empirically measure whether remaining `Irreducible judgment call` instructions, steering files, and skills improve real task outcomes enough to justify their context-window cost. Run **after** [Audit AI Docs](../audit-ai-docs/SKILL.md) and [Enforce AI Rules](../enforce-ai-rules/SKILL.md) have converted enforceable rules into checks and pruned obvious dead prose.
 
 ## Workflow
 

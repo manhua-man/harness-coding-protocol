@@ -143,7 +143,7 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 |-------|------|
 | Init procedure | [`ai-ide/skills/harness-init/SKILL.md`](ai-ide/skills/harness-init/SKILL.md) |
 | Incremental maintenance | [Revise AI Docs](ai-ide/skills/revise-ai-docs/SKILL.md) |
-| AI entry audit | [Project AI Docs Steward](ai-ide/skills/project-ai-docs-steward/SKILL.md) |
+| AI entry audit | [Audit AI Docs](ai-ide/skills/audit-ai-docs/SKILL.md) |
 | Rule-to-code enforcement | [Enforce AI Rules](ai-ide/skills/enforce-ai-rules/SKILL.md) |
 | Blinded ablation eval | [Ablate AI Docs](ai-ide/skills/ablate-ai-docs/SKILL.md) |
 | Human docs sync and corpus audit | [Doc Governance](ai-ide/skills/doc-governance/SKILL.md). [Update Docs](ai-ide/skills/update-docs/SKILL.md) selects the mode. |

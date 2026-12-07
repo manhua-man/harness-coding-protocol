@@ -1,10 +1,10 @@
 ---
-name: project-ai-docs-steward
+name: audit-ai-docs
 description: Audit AI entry docs and feature catalogs: classify claims (restates/enforceable/judgment), present a per-item user decision table, and apply approved doc edits.
 allowed-tools: Read, Glob, Grep, Write, Edit
 ---
 
-# Project AI Docs Steward
+# Audit AI Docs
 
 Audit the target project workspace. Maintain **structured entry documentation** so every AI tool reading it gets a consistent stack.
 

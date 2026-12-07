@@ -4,6 +4,8 @@
 
 ### Changed
 
+- 2026-12-07 — Rename `project-ai-docs-steward` (`ai-ide/skills/project-ai-docs-steward/`) to `audit-ai-docs` (`ai-ide/skills/audit-ai-docs/`) with no duplicate compatibility wrapper, adding byte-sized inventory, three-bucket claim classification (`Restates code / types / configs`, `Mechanically enforceable`, `Irreducible judgment call`), and a mandatory per-item user decision table while preserving pure-doc permissions (`Read, Glob, Grep, Write, Edit`). Split code enforcement and empirical benchmarking into two dedicated skills registered in `.claude-plugin/plugin.json`: `enforce-ai-rules` (convert enforceable prose rules into compiler checks, typed APIs, linters, CI scripts, or tests after per-item approval) and `ablate-ai-docs` (blinded A/B/C worktree ablations, transcript open-rate audits, pre-registered `+2` pruning, and failure-to-check ratcheting). Update `harness-init` to detect existing automated enforcement and avoid duplicating it in root docs, and add the `Can a check hold it?` gate to `revise-ai-docs`.
+
 - 2026-11-30 — Absorb `unslop` prose-hygiene rules directly into `doc-governance` (`ai-ide/skills/doc-governance/SKILL.md`) for incremental sync and convergence, adding bilingual AI-tell checks without adding a new skill or file.
 
 - 2026-11-29 — Register Update Docs and Revise AI Docs as skills. Codex can discover each directly and resolve Revise AI Docs' link to Project AI Docs Steward from the installed skill directory.

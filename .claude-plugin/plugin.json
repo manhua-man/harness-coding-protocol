@@ -19,7 +19,7 @@
   "skills": [
     "./ai-ide/skills/harness-init",
     "./ai-ide/skills/revise-ai-docs",
-    "./ai-ide/skills/project-ai-docs-steward",
+    "./ai-ide/skills/audit-ai-docs",
     "./ai-ide/skills/enforce-ai-rules",
     "./ai-ide/skills/ablate-ai-docs",
     "./ai-ide/skills/update-docs",

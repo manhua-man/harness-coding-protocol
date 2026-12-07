@@ -12,4 +12,4 @@ Use the scope from the user's request and follow [Doc Governance](../doc-governa
 - Use [incremental sync](../doc-governance/SKILL.md#incremental-sync) for implementation changes and scoped doc updates.
 - Use the [corpus audit](../doc-governance/SKILL.md#corpus-audit) for `--audit-corpus` or an explicit request to audit or converge a documentation corpus.
 
-For AI entry changes, use [revise-ai-docs](../revise-ai-docs/SKILL.md) or [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md).
+For AI entry changes, use [revise-ai-docs](../revise-ai-docs/SKILL.md) or [Audit AI Docs](../audit-ai-docs/SKILL.md).

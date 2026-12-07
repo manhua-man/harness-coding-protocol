@@ -6,14 +6,14 @@ allowed-tools: Read, Glob, Grep, Edit, Write, Bash
 
 # Enforce AI Rules
 
-Replace soft prose rules with deterministic repository checks first, then remove the superseded documentation. Works hand-in-hand with [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md) (which classifies AI-facing text) and [Revise AI Docs](../revise-ai-docs/SKILL.md) (which catches new rules before they become prose).
+Replace soft prose rules with deterministic repository checks first, then remove the superseded documentation. Works hand-in-hand with [Audit AI Docs](../audit-ai-docs/SKILL.md) (which classifies AI-facing text) and [Revise AI Docs](../revise-ai-docs/SKILL.md) (which catches new rules before they become prose).
 
 ## Workflow
 
 ### Step 1: Collect Enforceable Candidates
 
 Accept either:
-- The `Mechanically enforceable` items flagged by `project-ai-docs-steward` or `revise-ai-docs`, or
+- The `Mechanically enforceable` items flagged by `audit-ai-docs` or `revise-ai-docs`, or
 - Direct inspection of `AGENTS.md`, `CLAUDE.md`, `steering/*.md`, `.kiro/steering/*.md`, `.cursor/`, `.claude/`, and existing enforcement configs (`tsconfig*.json`, `.eslintrc*`, `biome.json`, CI scripts, git hooks, repo tests).
 
 For each candidate rule, pick the **narrowest deterministic mechanism**:
@@ -42,5 +42,5 @@ Wait for explicit user selection (e.g. `all`, `#1,#3`, or per-item instructions)
 For approved items strictly in order:
 1. **Implement the executable check** (and any user-approved fixes for exposed violations) + negative/positive tests for the check itself.
 2. **Run verification** (lint, build, invariant tests, affected test suites) and confirm green.
-3. **Prune the superseded prose** (hand off to `project-ai-docs-steward` or delete the approved redundant sections directly when authorized), leaving only check command routing in `AGENTS.md`.
+3. **Prune the superseded prose** (hand off to `audit-ai-docs` or delete the approved redundant sections directly when authorized), leaving only check command routing in `AGENTS.md`.
 4. **Re-verify** links, lint, and tests after prose removal.

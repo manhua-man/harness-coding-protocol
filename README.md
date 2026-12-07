@@ -12,7 +12,7 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | --- | --- | --- |
 | AI 入口管理 | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | 首次建立或重置入口。读取项目证据，起草并展示文件清单，经一次确认后应用。 |
 | AI 入口管理 | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | 把一条可复用经验写回现有 AI 入口。 |
-| AI 入口管理 | [`/project-ai-docs-steward`](ai-ide/skills/project-ai-docs-steward/SKILL.md) | 审计整套 AI 入口和相关功能目录（含字节盘点、三分类与逐项确认表）。先报告，再按授权修改文档。 |
+| AI 入口管理 | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | 审计整套 AI 入口和相关功能目录（含字节盘点、三分类与逐项确认表）。先报告，再按授权修改文档。 |
 | 规则代码化 | [`/enforce-ai-rules`](ai-ide/skills/enforce-ai-rules/SKILL.md) | 把可机械检查的规则转为编译器检查、强类型 API、Linter、CI 或测试，验证后再删冗余散文。 |
 | 实证消融评测 | [`/ablate-ai-docs`](ai-ide/skills/ablate-ai-docs/SKILL.md) | 在隔离 worktree 上跑 A/B/C 盲测与转录打开率审计，用预注册规则淘汰未赢回上下文成本的文档。 |
 | 人类文档治理 | [`/update-docs`](ai-ide/skills/update-docs/SKILL.md) | 根据实现增量同步 README 和文档，或用 `--audit-corpus` 逐篇审计指定文档集。 |
@@ -57,7 +57,7 @@ An IDE plugin for establishing and maintaining AI entry docs and keeping human d
 | --- | --- | --- |
 | AI entry management | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | Set up or reset entry docs. Read project evidence, present the proposed files, and apply after one confirmation. |
 | AI entry management | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | Record a reusable learning in existing AI entry docs. |
-| AI entry management | [`/project-ai-docs-steward`](ai-ide/skills/project-ai-docs-steward/SKILL.md) | Audit AI entry docs and feature catalogs (byte inventory, three-bucket classification, per-item user table). |
+| AI entry management | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | Audit AI entry docs and feature catalogs (byte inventory, three-bucket classification, per-item user table). |
 | Rule-to-code enforcement | [`/enforce-ai-rules`](ai-ide/skills/enforce-ai-rules/SKILL.md) | Convert enforceable rules into compiler checks, typed APIs, linters, CI scripts, or tests, then prune prose. |
 | Empirical ablation eval | [`/ablate-ai-docs`](ai-ide/skills/ablate-ai-docs/SKILL.md) | Run blinded A/B/C worktree ablations and transcript open-rate audits against a pre-registered prune rule. |
 | Human documentation governance | [`/update-docs`](ai-ide/skills/update-docs/SKILL.md) | Sync README and human docs with implementation, or use `--audit-corpus` to read and audit a defined set of documents. |

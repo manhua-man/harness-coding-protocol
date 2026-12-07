@@ -6,7 +6,7 @@ allowed-tools: Read, Edit, Write, Glob
 
 Review this session for durable learnings about working with AI in **the current target repository**. Update the **minimal set** of files so future sessions load correct context.
 
-Follow the layer model in [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md), resolved from this skill's directory.
+Follow the layer model in [Audit AI Docs](../audit-ai-docs/SKILL.md), resolved from this skill's directory.
 
 **事 = `AGENTS.md` (Facts)** · **法 = `CLAUDE.md` (Protocol)** — `docs/` remains human background unless fixing a link from entry docs.
 

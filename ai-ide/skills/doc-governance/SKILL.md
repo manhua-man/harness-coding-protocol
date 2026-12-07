@@ -7,7 +7,7 @@ description: Sync human docs with implementation, audit a defined corpus, and co
 
 减少事实漂移、重复维护和过期内容，让读者能找到可信的当前契约。沿用调用方的任务范围与授权；审计请求本身不授权删除、实现修改或发布，也不为已经授权的工作增加逐块确认。
 
-本技能维护 README 与人类文档。AI 入口变更交给 [revise-ai-docs](../revise-ai-docs/SKILL.md) 或 [Project AI Docs Steward](../project-ai-docs-steward/SKILL.md)。需要新增或修正 AI 入口中的链接时，也由相应入口处理。
+本技能维护 README 与人类文档。AI 入口变更交给 [revise-ai-docs](../revise-ai-docs/SKILL.md) 或 [Audit AI Docs](../audit-ai-docs/SKILL.md)。需要新增或修正 AI 入口中的链接时，也由相应入口处理。
 
 ## 核心原则
 

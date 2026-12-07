@@ -226,5 +226,5 @@ When the harness-coding-protocol plugin is installed, keep entry docs accurate f
 | Command | When |
 | --- | --- |
 | `/revise-ai-docs` | End of session — learnings back to AGENTS / CLAUDE / steering |
-| `/project-ai-docs-steward` | Periodic audit — report before edits |
+| `/audit-ai-docs` | Periodic audit — report before edits |
 | `/update-docs` | Sync human `docs/` and README (not AI truth) |
