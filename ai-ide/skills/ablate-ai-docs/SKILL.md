@@ -43,9 +43,17 @@ Run **3 fresh isolated replicates per condition** (`A1..A3`, `B1..B3`, `C1..C3`)
 
 ### Step 5: Scorecard, User-Approved Pruning & Ratchet
 
-Present:
-1. Full scorecard (median & per-replicate scores, probe pass rates, token/credit overhead).
-2. Zero-open doc/skill list and concrete examples where extra text helped or hurt (e.g. speculative bloat, ignored rules, stale advice).
-3. **Per-Item Prune & Ratchet Table** for user approval:
+Present a **4-Panel Visual Scorecard** at the top of the final report (where real empirical Before/After and run data exists, above the Per-Item Prune & Ratchet Table):
+
+1. **Bytes Before vs After** — per-file sizes alongside total repository AI-doc bytes and **per-agent injected bytes** kept strictly separate.
+2. **Score Distribution (A / B / C)** — median and per-replicate scores, the `+2` prune threshold, hidden-probe pass rates, and token/credit overhead.
+3. **Claim Composition (by claim count, not archive bytes)** — breakdown per core doc across `Restates code / types / configs`, `Mechanically enforceable`, and `Irreducible judgment call`.
+4. **Docs Opened Matrix** — per-doc open counts across replicates, explicitly highlighting `0`-open files.
+
+Render these four panels adaptively to the host: use compact Markdown tables paired with Unicode horizontal bars or Mermaid `xychart-beta` in CLI/Markdown hosts, or a 4-panel interactive HTML dashboard when the IDE host supports rich visual artifacts.
+
+Below the scorecard, include:
+1. Concrete examples where extra text helped or hurt (e.g. speculative bloat, ignored rules, stale advice).
+2. **Per-Item Prune & Ratchet Table** for user approval:
    - Delete every doc/skill/section failing the pre-registered prune rule.
    - **Ratchet:** Turn any recurring failure mode observed across replicates into an automated test, linter rule, or compiler check (via `/enforce-ai-rules`), **never new prose**.

@@ -82,6 +82,8 @@ Before scoring style or friction, classify every claim/section in the inventorie
 
 When a documented rule is already enforced by existing configs read in Phase 1 (e.g. `tsconfig`, `.eslintrc`, CI scripts), mark it as **already enforced** and propose deleting the redundant prose immediately. When it is not yet enforced, list the concrete check idea and hand off implementation to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md) before deleting the prose. Keep empirical token-value testing in [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
 
+**Evidence-backed `Grep`/`Read` spot-check (no `Bash`):** actively inspect source code with `Grep` and `Read` to gather concrete evidence before writing the report — verify whether deprecated symbols/patterns have `0` hits (if `0`, propose deleting stale prose directly without requesting a new check), check relative Markdown links and manifest script/port parity (`package.json`, `docker-compose*`, etc.), and spot-check representative grep-able violations (e.g. `fs.*Sync` in request paths, `:param` routes declared before static sibling routes) so `Handoff to Code Check` rows cite real violations rather than vague speculation. Keep script-based dry-runs and linter/AST probes in [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md) Step 2 (`Read-Only Codebase Probe`).
+
 ### Phase 2b: Autonomy & friction audit (mandatory)
 
 Audit instructions that may cause unnecessary stops, extra confirmations, incomplete work, over-reading, or over-testing. For each finding:
@@ -109,15 +111,21 @@ Optional bibliography: [`docs/maintainers/REFERENCES.md`](../../../docs/maintain
 
 ### Phase 3: Quality Report & Per-Item Decision Table (mandatory before any edits)
 
-Present:
-1. Inventory summary (total files and bytes by tier; rules already covered by existing compiler/linter/CI checks).
-2. **Per-Item Decision Table** — every proposed deletion, narrowing, or handoff-to-code-check item MUST be listed as a separate numbered row so the user decides item-by-item what to execute:
+Follow this exact reading order (**`1. Hot vs Cold Executive Summary` -> `2. Autonomy & Friction Findings` -> `3. Action-Grouped Decision Table` -> `4. Confirmation & 3-Stage Handoff`**) so the user reads friction context before approving items. Never place Phase 2b after Phase 3, and do not force directory-byte or byte-weighted-bucket `xychart-beta` charts in pre-edit audits.
 
-| # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action (`Delete` / `Handoff to Code Check, Then Delete` / `Narrow` / `Keep`) | Notes / Already Enforced By |
+1. **Hot vs Cold Executive Summary**:
+   - Present a compact **4–6 row table** separating **Hot auto-injected context** (`always` / `fileMatch` KB and top bloat drivers) from **Cold on-demand / stagnant repo bloat** (`references/` logs, disabled plugins, dead templates), plus exact counts of broken links, accidental friction findings, and `Grep`-verified violation samples.
+   - Summarize healthy/passing files by **count only** (do not dump a full-file A–F score table or a multi-line wall of healthy file links), and list rules already covered by existing compiler/linter/CI checks concisely.
+2. **Autonomy & Friction Findings** (before the decision table):
+   - Tabulate only **`accidental friction`** findings (`Axis`, `File & Quote`, `Behavioral Effect`, `Minimal Fix`, `Expands Agent Permissions?`).
+   - Summarize confirmed **`intentional safeguards`** in one concise sentence.
+3. **Action-Grouped Per-Item Decision Table (actionable items only)**:
+   - Group **only** actionable items into three sections (**`Delete`**, **`Narrow`**, **`Handoff to Code Check, Then Delete`**) with consecutive `#` numbering across groups so the user can approve by group or number. Detail each finding once (never repeat the same item across sections). Do **not** add unchanged `Keep` files as numbered rows; note surviving `Keep` judgment docs in one line as candidates for optional `/ablate-ai-docs`:
+
+| # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action (`Delete` / `Narrow` / `Handoff to Code Check, Then Delete`) | Evidence / Spot-Check / Already Enforced By |
 |---|---|---|---|---|---|
 
-3. **Autonomy & friction findings** table (file, quote, effect, `intentional safeguard` vs `accidental friction`, proposed fix).
-4. Explicit prompt asking the user to choose per item (e.g., approve all doc edits, approve `#1,#3`, skip `#2`, or ask to implement a recommended lint/test in code separately). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source/lint configs under this doc-steward run unless the user separately asks to implement them.
+4. **Confirmation & 3-Stage Handoff**: ask the user to choose by group or number (e.g. `approve Delete group`, `#1,#3`, `skip #2`, or `handoff #12-#15`). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source or lint configs under this `audit-ai-docs` run. State the handoff clearly: approved doc edits stay in `audit-ai-docs`, approved `Mechanically enforceable` items (plus script-level `Bash` dry-run probes) move to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md), and optional empirical benchmarking of surviving `Keep` judgment docs moves to [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
 
 ### Phase 4: Proposed diffs
 
