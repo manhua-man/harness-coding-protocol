@@ -14,8 +14,9 @@ Follow the layer model in [Project AI Docs Steward](../project-ai-docs-steward/S
 
 What would have changed a future decision? (commands, ports, test patterns, module boundaries, recurring tool behavior)
 
-Before persisting a learning, require all three:
+Before persisting a learning, require all four:
 
+- **Not mechanically enforceable (`Can a check hold it?`)** — if a linter rule, compiler option, schema constraint, CI check, or unit test can catch the issue deterministically, propose adding that executable check to the codebase instead of adding prose to AI docs.
 - **Recurrence** — evidence that the situation can recur, not merely that it happened once.
 - **Future decision value** — a future agent would choose differently because this rule exists.
 - **Net simplicity** — the rule removes more repeated discovery or error than the permanent documentation, state, and maintenance it adds.

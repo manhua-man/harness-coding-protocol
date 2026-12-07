@@ -1,6 +1,7 @@
 ---
 name: project-ai-docs-steward
-description: Audit project entry docs, feature catalogs, and current-result summaries for missing owners, stale claims, and friction. Report before scoped edits.
+description: Audit AI entry docs and feature catalogs: classify claims (restates/enforceable/judgment), present per-item user decisions, enforce checks first, then prune.
+argument-hint: "[optional: --ablate]"
 allowed-tools: Read, Glob, Grep, Write, Edit
 ---
 
@@ -34,20 +35,26 @@ Same priority as `/harness-init` Draft locale (`ai-ide/skills/harness-init/SKILL
 2. Otherwise preserve each file's existing body locale; new bullets match the file being edited and the target repo's entry-doc language.
 3. Do not anglicize a Chinese repo or sinicize an English repo unless the user requests it.
 
+## Mode selection
+
+- **Default mode (Audit -> Per-Item Decision -> Enforce & Prune):** Inventory AI-facing files with byte sizes, classify claims into three buckets, run the autonomy/friction audit, present a numbered per-item decision table, and apply only user-approved changes (automated checks before prose deletion).
+- **Ablation mode (`--ablate` or explicit request for blinded ablation / empirical eval):** Read [the blinded ablation evaluation protocol](references/ablation-eval.md) and run isolated A/B/C comparisons before keeping remaining judgment prose.
+
 ## Workflow
 
-### Phase 1: Discovery
+### Phase 1: Discovery & Byte-Sized Inventory
 
-Locate entry files in the **target workspace** (Glob preferred):
+Locate AI-facing files and existing automated enforcement in the **target workspace** (Glob preferred):
 
 - `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (optional), `.claude.local.md`
-- `.cursor/rules/*.mdc`
+- `.cursor/rules/*.mdc`, `.cursor/commands/`
 - `steering/**/*.md` and/or `.kiro/steering/**/*.md`
 - `packages/**/CLAUDE.md` (monorepo overrides)
 - Existing feature catalog, detailed feature owners, and current status summary; resolve existing paths before considering new ones
-- Repository-owned skills/commands: `**/*SKILL.md`, `.claude/commands/`, `.cursor/commands/`, `ai-ide/commands/`, `.agents/skills/` (as present)
+- Repository-owned skills/commands/agents: `**/*SKILL.md`, `.claude/commands/`, `.claude/agents/`, `.claude/workflows/`, `ai-ide/commands/`, `.agents/skills/` (as present)
+- Existing automated checks: `tsconfig*.json`, `.eslintrc*`, `biome.json`, `ruff.toml`, CI scripts, pre-commit hooks, and repo invariant tests
 
-Record: path, tier, exists/missing, broken links from cursor rules, skill description length and overlap.
+Record for each AI-facing file: path, tier, **byte size**, inclusion scope (`always` / `fileMatch` / `manual` / `skill` / `disabled`), broken links, and skill description length/overlap.
 
 ### Phase 2: Quality assessment
 
@@ -68,6 +75,18 @@ Score each file (adapt claude-md-improver rubric):
 When a catalog exists or the user requests one, read [the feature documentation contract](../../contracts/feature-documentation.md). Check coverage against inspected product surfaces, duplicate/missing owners, source/test entry links, result provenance, review dates, and current summaries. Specifically check whether a newer issue is only prepended above an obsolete success claim. Include exact paths, conflicting claims, and inspected coverage in the quality report; unknown or historical results cannot become current passes through documentation edits.
 
 Missing pages may be proposed with concrete paths and evidence; do not force a new tree onto existing adequate documentation. Use the shared assets for approved new pages.
+
+### Phase 2a: Three-Bucket Claim Classification
+
+Before scoring style or friction, classify every claim/section in the inventoried AI-facing text into one of three buckets:
+
+| Bucket | Criteria | Default Proposal |
+|---|---|---|
+| **Restates code / types / configs** | Describes types, directory layouts, scripts, ports, or behavior already obvious from source, manifests, or schemas; or disabled/vendor/historical logs | **Delete** (or move non-AI logs/tutorials to human `docs/`) |
+| **Mechanically enforceable** | Can be checked deterministically by ESLint/linter rules, compiler flags, schema validation, link checkers, CI scripts, or invariant/unit tests | **Convert to code check first, then delete the prose** |
+| **Irreducible judgment call** | Trade-offs, irreversible ops boundaries, business policies, or non-local invariants that static checks cannot hold | **Candidate to keep** (concise; eligible for `--ablate` verification) |
+
+When proposing a new automated check (e.g., route order, banned imports, unsafe transforms, cron pagination), run a read-only probe against the codebase if feasible so the Phase 3 decision table reports any **existing violations** exposed by that rule without modifying files yet.
 
 ### Phase 2b: Autonomy & friction audit (mandatory)
 
@@ -94,17 +113,28 @@ Prioritize fixes with the largest practical impact. Do not remove intentional pr
 
 Optional bibliography: [`docs/maintainers/REFERENCES.md`](../../../docs/maintainers/REFERENCES.md).
 
-### Phase 3: Quality report (mandatory before edits)
+### Phase 3: Quality Report & Per-Item Decision Table (mandatory before any edits)
 
-Summary + per-file table (scores, issues, recommended fixes) + **Autonomy & friction findings** table (file, quote, effect, intentional vs accidental, proposed fix). No silent writes.
+Present:
+1. Inventory summary (total files and bytes by bucket/tier; existing checks already covering documented rules).
+2. **Per-Item Decision Table** — every proposed code check, exposed bug fix, text deletion, or scope narrowing MUST be listed as a separate numbered row so the user decides item-by-item what to execute:
+
+| # | Target / Scope (Bytes) | Claim or Defect | Bucket / Axis | Proposed Action (`Convert+Delete` / `Fix Exposed Bug` / `Delete` / `Narrow` / `Keep`) | Exposed Violations (Read-Only Probe) |
+|---|---|---|---|---|---|
+
+3. **Autonomy & friction findings** table (file, quote, effect, `intentional safeguard` vs `accidental friction`, proposed fix).
+4. Explicit prompt asking the user to choose per item (e.g., approve all, approve `#1,#3`, modify `#4`, or skip). **No silent writes** — never delete docs, add lints, or fix exposed codebase bugs without explicit item approval.
 
 ### Phase 4: Proposed diffs
 
-Per change: target file, one-line **why**, minimal diff.
+For each user-approved item: target file (code check, exposed fix, or markdown), one-line **why**, and minimal diff.
 
-### Phase 5: Apply
+### Phase 5: Apply (Enforce First, Then Prune)
 
-Edit only within the approved scope; existing explicit authorization for these edits satisfies confirmation. Validate changed links, section preservation, and detailed-owner/summary consistency. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
+Execute only the user-approved items in this order:
+1. **Enforce first:** Land approved ESLint rules, CI checks, or invariant tests (and any user-approved fixes for existing violations they uncovered), and verify they pass.
+2. **Prune & narrow second:** Delete approved dead/restated prose, disabled/broken commands or skills, and shrink root entries to irreducible judgment calls and routing.
+3. **Verify:** Re-run markdown link checks, layout/invariant checks, and affected test suites. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
 
 ## Routing learnings (quick reference)
 

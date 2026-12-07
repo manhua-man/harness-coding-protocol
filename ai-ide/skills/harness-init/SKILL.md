@@ -53,6 +53,7 @@ Capture at least:
 - detected stacks and package managers, based only on files you saw
 - detected frameworks, based only on manifests, configs, README, or source evidence you saw
 - detected AI tool traces: `.claude/`, `.claude-plugin/`, `.cursor/`, `.kiro/`, `AGENTS.md`, `CLAUDE.md`, `mcp.json`, etc.
+- detected automated enforcement: compiler strictness (`tsconfig*.json`), linters (`.eslintrc*`, `biome.json`, `ruff.toml`), CI scripts, pre-commit hooks, and repo invariant tests
 - detected design-surface evidence: UI/frontend/game/documentation site/plugin UI/design system/DX-experience signals, or no such evidence
 - existing Root_Truth_Files and whether they contain harness-managed sections
 - existing assets and product surfaces that should be reused rather than recreated
@@ -285,7 +286,8 @@ Before Phase 4, review the completed Drafts. Fix every detected issue before sho
 9. Confirm there is no placeholder steering and no duplicated or conflicting Facts/Protocol/Design responsibility.
 10. For feature documents, check coverage limits, unique owners, version-qualified validation, and synchronization of current issues with summaries using the feature documentation contract.
 11. For every proposed operational rule, confirm a current owner/caller and recurring decision value; reject a rule that adds more permanent state or maintenance than the observed problem.
-12. For a new `CLAUDE.md`, verify five separate core-principle subheadings, a requirement gate with a simplification subsection, completion boundaries, and risk-proportional verification. For existing files, preserve their approved scope and equivalent project-specific structure; report missing obligations rather than silently overwriting unrelated sections. Detailed methods remain task-scoped references, and generated links must resolve in the target rather than point at plugin-only template paths.
+12. **Do not duplicate enforced checks:** Confirm the Draft does not restate rules already held deterministically by the repository's detected compiler flags, linters, CI scripts, or pre-commit hooks — route to the check command in `AGENTS.md` instead. (Keep `/harness-init` lightweight and independent: do not require a full steward audit or ablation eval as a prerequisite for initialization.)
+13. For a new `CLAUDE.md`, verify five separate core-principle subheadings, a requirement gate with a simplification subsection, completion boundaries, and risk-proportional verification. For existing files, preserve their approved scope and equivalent project-specific structure; report missing obligations rather than silently overwriting unrelated sections. Detailed methods remain task-scoped references, and generated links must resolve in the target rather than point at plugin-only template paths.
 
 Checks 5 and 6 are evidence-conditional: do not invent owners, boundaries, or gates when the repository does not define them. If an issue cannot be corrected from the evidence already read, classify the run as `Draft_Quality_Failure`, stop before Phase 4, and report the failed check without writing files.
 
