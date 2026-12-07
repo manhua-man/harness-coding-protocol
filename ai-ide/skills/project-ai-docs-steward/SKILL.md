@@ -80,7 +80,7 @@ Before scoring style or friction, classify every claim/section in the inventorie
 | **Mechanically enforceable** | Can be checked deterministically by ESLint/linter rules, compiler checks, typed APIs, CI scripts, link checkers, or tests | **Flag for code enforcement first, then delete prose** (hand off check implementation to coding workflow; delete prose once check exists or is already covered) |
 | **Irreducible judgment call** | Trade-offs, irreversible ops boundaries, business policies, or non-local invariants that static checks cannot hold | **Keep concisely** (or narrow scope) |
 
-When a documented rule is already enforced by existing configs read in Phase 1 (e.g. `tsconfig`, `.eslintrc`, CI scripts), mark it as **already enforced** and propose deleting the redundant prose immediately. When it is not yet enforced, list the concrete check idea (linter rule, typed API, or test) in Phase 3 without modifying source code inside this doc-audit skill.
+When a documented rule is already enforced by existing configs read in Phase 1 (e.g. `tsconfig`, `.eslintrc`, CI scripts), mark it as **already enforced** and propose deleting the redundant prose immediately. When it is not yet enforced, list the concrete check idea and hand off implementation to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md) before deleting the prose. Keep empirical token-value testing in [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
 
 ### Phase 2b: Autonomy & friction audit (mandatory)
 
@@ -156,6 +156,8 @@ When recommending removal or consolidation, identify the simpler counterfactual 
 
 ## Related commands
 
+- **`/enforce-ai-rules`** — convert approved mechanically enforceable rules into compiler checks, typed APIs, linters, CI scripts, or tests (and delete redundant prose afterward)
+- **`/ablate-ai-docs`** — run blinded A/B/C worktree ablations, transcript open-rate audits, and pre-registered pruning on remaining judgment docs
 - **`/revise-ai-docs`** — session incremental write-back (lighter than full audit)
 - **`/update-docs`** — sync human `docs/` with implementation (not AI truth)
 - **`/harness-init`** — first-time or major bootstrap of root truth

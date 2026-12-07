@@ -144,9 +144,11 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 | Init procedure | [`ai-ide/skills/harness-init/SKILL.md`](ai-ide/skills/harness-init/SKILL.md) |
 | Incremental maintenance | [Revise AI Docs](ai-ide/skills/revise-ai-docs/SKILL.md) |
 | AI entry audit | [Project AI Docs Steward](ai-ide/skills/project-ai-docs-steward/SKILL.md) |
+| Rule-to-code enforcement | [Enforce AI Rules](ai-ide/skills/enforce-ai-rules/SKILL.md) |
+| Blinded ablation eval | [Ablate AI Docs](ai-ide/skills/ablate-ai-docs/SKILL.md) |
 | Human docs sync and corpus audit | [Doc Governance](ai-ide/skills/doc-governance/SKILL.md). [Update Docs](ai-ide/skills/update-docs/SKILL.md) selects the mode. |
 | Feature catalog entry | [Documentation Architecture](ai-ide/skills/documentation-architecture/SKILL.md) |
 | Feature grouping, evidence, and summaries | [Shared feature documentation contract](ai-ide/contracts/feature-documentation.md) |
 | Cursor output pair | [Cursor adapter template](templates/adapters/cursor-pair.md), used by init |
 
-Codex and Claude Code discover the six registered skills from the shared manifest. Verify discovery and invocation in both hosts when changing entry paths.
+Codex and Claude Code discover the eight registered skills from the shared manifest. Verify discovery and invocation in both hosts when changing entry paths.

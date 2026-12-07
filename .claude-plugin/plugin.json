@@ -20,6 +20,8 @@
     "./ai-ide/skills/harness-init",
     "./ai-ide/skills/revise-ai-docs",
     "./ai-ide/skills/project-ai-docs-steward",
+    "./ai-ide/skills/enforce-ai-rules",
+    "./ai-ide/skills/ablate-ai-docs",
     "./ai-ide/skills/update-docs",
     "./ai-ide/skills/documentation-architecture",
     "./ai-ide/skills/doc-governance"
