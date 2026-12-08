@@ -1,7 +1,7 @@
 {
   "name": "harness-coding-protocol",
   "description": "Bootstrap, maintain, and audit project AI entry docs, and keep human documentation aligned with implementation.",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "author": {
     "name": "ManHua"
   },
