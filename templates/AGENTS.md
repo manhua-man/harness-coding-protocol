@@ -10,7 +10,7 @@
 
 ## AI Entry Documentation (Division of Labor)
 
-**事 (Facts) vs 法 (Protocol).** This file is **事** — *what this repository **is*** (structure, commands, ports, checkable conventions). Root **`CLAUDE.md`** is **法** — *how we **work** in this repository* (priorities, session protocol, collaboration habits). They are complementary entry docs, not alternative audiences. Read them **as the task requires** — not as a mandatory full pre-read before every edit. If only **`AGENTS.md`** is injected, read **`CLAUDE.md`** when protocol is needed; if only **`CLAUDE.md`** is injected, read **`AGENTS.md`** when facts are needed.
+**事 (Facts) vs 法 (Protocol).** This file covers what the repository is. [CLAUDE.md](CLAUDE.md) covers how to work in it. Read `CLAUDE.md` when the task needs collaboration rules, including before recording a new rule or session lesson in AI-facing docs. Read `AGENTS.md` when the task needs project facts.
 
 **Conceptual stack (layers, not install docs):**
 

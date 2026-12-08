@@ -100,6 +100,7 @@ If a skill or steering file causes unnecessary pauses, approval loops, or incomp
 - Prefer small, verifiable, reversible changes; preserve existing user edits and keep dependencies explicit.
 - Read the code and contracts relevant to the task. Verify that copied feedback refers to the current workspace before acting on it.
 - Update existing documents and rules before creating duplicate sources. Route facts and commands through `AGENTS.md`, scoped engineering methods through steering, and operational workflows through their skills.
+- Before writing a recurring technical constraint into AI-facing docs, look for an existing type, module interface, lint rule, or test that can enforce it. Propose a check when needed, and remove redundant prose only after verifying coverage through the project's intended validation entry point. Keep authorization, exceptions, and cases that still require judgment in the appropriate document.
 - Parallel work uses one writer per module or file set; independent write scopes do not require a repository-wide lock.
 
 ## Core Engineering Principles

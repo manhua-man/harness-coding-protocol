@@ -14,9 +14,8 @@ Follow the layer model in [Audit AI Docs](../audit-ai-docs/SKILL.md), resolved f
 
 What would have changed a future decision? (commands, ports, test patterns, module boundaries, recurring tool behavior)
 
-Before persisting a learning, require all four:
+Before persisting a learning, require all three:
 
-- **Not mechanically enforceable (`Can a check hold it?`)** — if a linter rule, compiler check, typed API, CI check, or unit test can catch the issue deterministically, hand off to [Enforce AI Rules](../enforce-ai-rules/SKILL.md) (or recommend adding that executable check) instead of adding prose to AI docs.
 - **Recurrence** — evidence that the situation can recur, not merely that it happened once.
 - **Future decision value** — a future agent would choose differently because this rule exists.
 - **Net simplicity** — the rule removes more repeated discovery or error than the permanent documentation, state, and maintenance it adds.
@@ -43,6 +42,8 @@ Subtraction counts as a durable learning when it removes recurrence cost or conf
 One line per durable learning. Do not paste session logs.
 
 ## Step 3: Route
+
+For a recurring technical constraint, first look for a type, module interface, lint rule, or test that can enforce it. For an existing check, verify what it covers and how the project runs it. For a missing check, propose the smallest useful change and route authorized implementation through [Enforce AI Rules](../enforce-ai-rules/SKILL.md). Remove redundant prose only after verification through the intended validation entry point. Keep scope limits, exceptions, and decisions that require judgment in the relevant document. Point to the validation command in `AGENTS.md` when it helps readers find the check.
 
 - Commands / layout / ports → `AGENTS.md`
 - Tool routing → `AGENTS.md` § AI Assistant Tool Index; separate repository-owned tools from recommended external/global tools
