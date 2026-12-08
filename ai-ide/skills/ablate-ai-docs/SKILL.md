@@ -1,12 +1,20 @@
 ---
 name: ablate-ai-docs
-description: Run blinded A/B/C worktree ablations with hidden probes, transcript open-rate audits, and a pre-registered prune rule to prove which AI docs earn their tokens.
+description: Compare one AI rule or skill with isolated A/B probes, or run blinded A/B/C ablations to evaluate repository-wide AI docs.
 allowed-tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 
 # Ablate AI Docs
 
-Empirically measure whether remaining `Irreducible judgment call` instructions, steering files, and skills improve real task outcomes enough to justify their context-window cost. Run **after** [Audit AI Docs](../audit-ai-docs/SKILL.md) and [Enforce AI Rules](../enforce-ai-rules/SKILL.md) have converted enforceable rules into checks and pruned obvious dead prose.
+Empirically measure whether AI-facing instructions, steering files, and skills improve task outcomes. For repository-wide pruning, run the full workflow after [Audit AI Docs](../audit-ai-docs/SKILL.md) and [Enforce AI Rules](../enforce-ai-rules/SKILL.md) have handled enforceable rules and obvious dead prose.
+
+## Quick Probe
+
+Use this optional smoke test for one rule or skill. Pick one case where it should change the agent's action and a neighboring case where ordinary handling should continue. Define the expected observable decision for each case before running it.
+
+- Prepare two variants from the same code snapshot, differing only in the instruction under test. Use fresh sessions and isolated copies. The baseline runner must have access only to baseline instruction sources, including the checkout and installed skills. Keep candidate files, refs, and prior transcripts outside its readable scope.
+- Run both cases once per variant with the same model, tools, prompts, and grading criteria. Compare the action or diff against the expected decision, such as selecting the right check, avoiding an out-of-scope edit, or leaving an unrelated rule untouched.
+- Report baseline and candidate outcomes for each case with the relevant evidence. If isolation could not be verified, report the limitation and treat the runs as diagnostic. Use the full workflow below for repository-wide pruning decisions.
 
 ## Workflow
 

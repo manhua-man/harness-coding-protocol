@@ -281,7 +281,7 @@ Before Phase 4, review the completed Drafts. Fix every detected issue before sho
 3. Do not present roadmap, target design, historical, deprecated, generated, or compatibility-only material as current implementation.
 4. Remove any section that lacks project evidence; do not preserve empty conditional headings.
 5. When current repository evidence defines owners or responsibility boundaries, ensure the Draft preserves them instead of listing directories alone.
-6. When current repository evidence defines validation gates, explain which contract each gate protects instead of listing test commands without scope.
+6. When current repository evidence defines validation gates, record which contract each gate protects in `AGENTS.md`. Note when an automatic check runs, including relevant path or event conditions, where repository configuration establishes the trigger.
 7. Keep external/plugin/global tools out of repository-owned subsections.
 8. Keep copied iteration logs, large test output, stale snapshots, and fast-changing status out of root entry drafts. Feature pages retain scoped validation results under their own contract. Do not include sensitive credentials in generated content.
 9. Confirm there is no placeholder steering and no duplicated or conflicting Facts/Protocol/Design responsibility.

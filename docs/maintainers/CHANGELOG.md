@@ -4,6 +4,8 @@
 
 ### Changed
 
+- 2026-12-08 — Record check ownership, coverage, and evidenced execution paths in AI-doc audits and initialization. Verify that rule changes select their regression tests, and add an optional two-case probe for one rule or skill.
+
 - 2026-12-08 — Apply the check-first rule to ordinary AI-doc maintenance through the default protocol template. Put enforcement routing in Step 3 of `revise-ai-docs` and verify coverage and the execution path before retiring prose.
 
 - 2026-12-07 — Rename `project-ai-docs-steward` (`ai-ide/skills/project-ai-docs-steward/`) to `audit-ai-docs` (`ai-ide/skills/audit-ai-docs/`) with no duplicate compatibility wrapper, adding byte-sized inventory, three-bucket claim classification (`Restates code / types / configs`, `Mechanically enforceable`, `Irreducible judgment call`), evidence-backed `Grep`/`Read` spot-checks, a Hot-vs-Cold executive summary, and an actionable-only grouped per-item user decision table while preserving pure-doc permissions (`Read, Glob, Grep, Write, Edit`). Split code enforcement and empirical benchmarking into two dedicated skills registered in `.claude-plugin/plugin.json`: `enforce-ai-rules` (convert enforceable prose rules into compiler checks, typed APIs, linters, CI scripts, or tests after per-item approval) and `ablate-ai-docs` (blinded A/B/C worktree ablations, transcript open-rate audits, pre-registered `+2` pruning, failure-to-check ratcheting, and a 4-panel visual scorecard). Update `harness-init` to detect existing automated enforcement and avoid duplicating it in root docs, and add the `Can a check hold it?` gate to `revise-ai-docs`.

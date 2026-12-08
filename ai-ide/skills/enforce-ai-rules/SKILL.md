@@ -41,6 +41,6 @@ Wait for explicit user selection (e.g. `all`, `#1,#3`, or per-item instructions)
 
 For approved items strictly in order:
 1. **Implement the executable check** (and any user-approved fixes for exposed violations) + negative/positive tests for the check itself.
-2. **Run verification** (lint, build, invariant tests, affected test suites) and confirm green.
+2. **Run verification** through the project's intended validation entry point and confirm the regression cases pass. Prefer existing checks and test suites. Verify that the entry point selects the regression when the rule implementation or configuration changes, including when it selects tests by changed path.
 3. **Prune the superseded prose** (hand off to `audit-ai-docs` or delete the approved redundant sections directly when authorized), leaving only check command routing in `AGENTS.md`.
 4. **Re-verify** links, lint, and tests after prose removal.
