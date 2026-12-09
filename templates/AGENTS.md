@@ -21,7 +21,7 @@
   → docs/          — human long-form background (NOT an AI truth source)
 ```
 
-**AI truth sources:** **`AGENTS.md` + `CLAUDE.md` only.** Topic-specific overrides live in **`steering/`** (or `.kiro/steering/` when the project uses that layout). **`docs/`** is human background — useful context, but if it conflicts with 事/法, fix the entry docs or the long doc; do not treat `docs/` as authority over `AGENTS.md` / `CLAUDE.md`.
+**AI truth sources:** **`AGENTS.md` + `CLAUDE.md` only.** Topic-specific overrides live in **`steering/`** (or `.kiro/steering/` when the project uses that layout). **`docs/`** is human background — useful context, but if it conflicts with 事/法, fix the entry docs or the long doc; do not treat `docs/` as authority over `AGENTS.md` / `CLAUDE.md`. **Dual-reader baseline:** every entry doc and `docs/` page must be unambiguous for AI *and* scannable for humans (concise bullets, short tables, no dense walls of text).
 
 **Decision tradeoffs** (testability vs readability vs …) live **only** in **`CLAUDE.md`** — not duplicated here.
 

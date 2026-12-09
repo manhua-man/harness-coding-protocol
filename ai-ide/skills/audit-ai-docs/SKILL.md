@@ -61,6 +61,7 @@ Score each file (adapt claude-md-improver rubric):
 - **Skills/commands:** short narrow descriptions (target **under ~200 characters**, flag over **~300**); progressive disclosure (router root → deeper docs); overlapping "pick me" descriptions; recipe-style itineraries in root `SKILL.md`; contradictions with AGENTS/CLAUDE on autonomy, approval, reading, testing, or completion
 - **Rule value:** each durable rule has current evidence, an owner/caller, demonstrated recurrence or future decision value, and lower ongoing cost than the problem it prevents
 - **Cursor rules:** index table paths resolvable
+- **Human scannability (dual-reader baseline):** check `AGENTS.md`, `CLAUDE.md`, `steering/`, and inspected `docs/` for dense walls of text (long multi-sentence paragraphs without bullets/subheadings), overly wide table cells, and validation/migration logs mixed into main design prose.
 
 **Grades:** A–F (90+ = A).
 

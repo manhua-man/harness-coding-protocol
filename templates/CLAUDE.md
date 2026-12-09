@@ -55,7 +55,8 @@ Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, con
 ## Communication
 
 - **Conclusion first** — State the answer, decision, or outcome before background detail when the user asked for action or a judgment.
-- **Paragraphs over decoration** — Prefer clear prose. Use lists or tables only when comparing options, enumerating paths, or ranking rules — not as default formatting.
+- **Readable structure over walls of text** — Keep paragraphs concise (typically 3–4 lines max). For technical docs, rules, and entry files, break dense prose into scannable bullets or tables, lead with the main flow (add Mermaid diagrams when helpful), and keep migration/validation logs out of the main body.
+- **Dual-reader baseline** — Every `AGENTS.md`, `CLAUDE.md`, `steering/`, and `docs/` file must remain unambiguous for AI *and* easy for humans to scan and review.
 - **Honest delivery** — Say what was done, what was verified, and what remains limited. Do not stop at capability acknowledgment or a plan when the user asked for execution.
 - **Direct disagreement** — If a user suggestion conflicts with correctness, scope, or repository contracts, say so and propose a better path. Do not agree for politeness.
 - **No hypothetical disclaimers** — Do not add warnings for risks outside the current task scope unless they are concrete and actionable.

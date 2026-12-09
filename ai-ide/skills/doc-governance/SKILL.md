@@ -26,7 +26,15 @@ description: Sync human docs with implementation, audit a defined corpus, and co
 2. 对照实际实现检查行为、命令、端口、配置和验证入口。就地更新现有详细文档及受影响的索引。用户要求新文档时，先确认主题归属再建页。
 3. 涉及功能分组、功能现状、验证结果或摘要时，按 [功能文档契约](../../contracts/feature-documentation.md) 找到详细文档及其索引和摘要。普通同步发现缺少详细页时报告缺口；明确要求建立功能目录时，可按契约新增有证据的页面。
 
-正文保持简洁、去 AI 味（unslop），语言跟随用户要求或文件现有语言：写具体机制或数字，删掉放任何仓库都成立的套话和空洞总结；一词一义不换词，优先主动语态与平实动词（如英文用 `use` 不用 `utilize`/`leverage`）。避开英文 AI 高频词与句式（`delve`/`crucial`/`enhance`/`foster`/`landscape`/`pivotal`/`showcase`/`underscore`、空洞 `-ing` 尾句、`"not just X, but Y"`、强行三段式）及中文 AI 腔（“旨在”“赋能”“显著提升”“值得一提的是”“总而言之”“不仅……而且……”、加粗标签冒号复述正文、装饰性图标）。README 导航到详细来源，接口参考放字段、行为和最小示例，运维手册放操作顺序和故障处理，架构文档放职责与数据流，决策记录放背景、决定和后果。进度标记沿用文档现有的表达方式。
+正文保持简洁、去 AI 味（unslop），语言跟随用户要求或文件现有语言：写具体机制或数字，删掉放任何仓库都成立的套话和空洞总结；一词一义不换词，优先主动语态与平实动词（如英文用 `use` 不用 `utilize`/`leverage`）。避开英文 AI 高频词与句式（`delve`/`crucial`/`enhance`/`foster`/`landscape`/`pivotal`/`showcase`/`underscore`、空洞 `-ing` 尾句、`"not just X, but Y"`、强行三段式）及中文 AI 腔（“旨在”“赋能”“显著提升”“值得一提的是”“总而言之”“不仅……而且……”、加粗标签冒号复述正文、装饰性图标）。
+
+同时遵守**人类可读性底线**（兼顾 AI 精确性与人类可扫读性）：
+- **禁止百字文字墙**：单个自然段控制在 3–4 行以内；超过时拆成“一句话结论 + 分点列表”或“对照表”。
+- **先主干后边界**：架构与模块文档先讲核心职责与正常主流程（复杂链路配 Mermaid 图），再单列异常边界与特殊差异，不把主流程与十几个例外情况揉在同一段。
+- **流水账进附录**：Migration `up/down` 风险、某日测试通过统计、生产核查快照等时效性/验收记录放文末附录或独立记录，不插在业务规则正文中间。
+- **表格控制宽度**：表格单元格只放短语或关键字，超过一两行的长说明移出表格改为分点列表。
+
+README 导航到详细来源，接口参考放字段、行为和最小示例，运维手册放操作顺序和故障处理，架构文档放职责与数据流，决策记录放背景、决定和后果。进度标记沿用文档现有的表达方式。
 
 ## Corpus audit
 
@@ -93,6 +101,6 @@ description: Sync human docs with implementation, audit a defined corpus, and co
 ## 验证与交付
 
 - 优先运行目标仓原生链接与布局检查，搜索被移动或删除的旧路径；历史记录中的引用按保留约定处理。
-- 可选用 `node <skill-dir>/scripts/verify-docs-layout.mjs <docs-dir>` 粗查常见行内 Markdown 相对链接。[脚本](scripts/verify-docs-layout.mjs)只检查文件或目录是否存在。按需另查锚点、外部访问权限和交付包边界。
+- 可选用 `node <skill-dir>/scripts/verify-docs-layout.mjs <docs-dir>` 粗查常见行内 Markdown 相对链接；加上 `--check-readability`（或 `--readability-warn`）可同时扫描超长段落文字墙与超宽表格单元格。[脚本](scripts/verify-docs-layout.mjs)的链接检查只检查文件或目录是否存在，按需另查锚点、外部访问权限和交付包边界。
 - 按任务风险验证：纯 Markdown 修改检查链接、格式和相关契约；涉及可执行脚本、命令或实现时再扩大到相关测试或构建。运行 `git diff --check`，明确未运行的检查。
 - 增量同步报告更新的文档、主要事实更正、验证与需交给 AI 入口维护的事项。全库审计另报告阅读覆盖、冗余/缺失/待整合、代码对账差异、已授权收敛和剩余歧义。
