@@ -1,6 +1,6 @@
 ---
 name: audit-ai-docs
-description: Audit AI entry docs and feature catalogs: classify claims (restates/enforceable/judgment), present a per-item user decision table, and apply approved doc edits.
+description: Audit AI entries, project direction and feature catalogs. Classify claims, report conflicts and apply only individually approved documentation changes.
 allowed-tools: Read, Glob, Grep, Write, Edit
 ---
 
@@ -8,23 +8,24 @@ allowed-tools: Read, Glob, Grep, Write, Edit
 
 Audit the target project workspace. Maintain **structured entry documentation** so every AI tool reading it gets a consistent stack.
 
-**事 = `AGENTS.md` (Facts)** · **法 = `CLAUDE.md` (Protocol)** — both are mandatory for AI context. Missing 法 → codes without collaboration rules; missing 事 → reasons without correct facts.
+Use **事** for facts and **法** for working rules. Check **愿** for purpose and **设** for experience when applicable. Evaluate the roles independently. Missing optional files alone are never a defect.
 
-**This skill edits target-repo entry markdown and scoped feature documentation only after a quality report and explicit user approval.** Files created by a confirmed `/harness-init` run may still be untracked and remain eligible; unknown untracked files are user-owned and out of scope unless the user names them. Prefer updating existing files over duplicates (`Update Before Create`).
+**This skill edits target-repo entry Markdown, identified purpose sections and scoped feature documentation only after a quality report and explicit user approval.** Files created by a confirmed `/harness-init` run may still be untracked and remain eligible; unknown untracked files are user-owned and out of scope unless the user names them. Prefer updating existing files over duplicates (`Update Before Create`).
 
 ## Layer model
 
-**Stack:** **法 (`CLAUDE.md`)** → **事 (`AGENTS.md`)** → **steering** (scoped overrides) → **`docs/`** (human prose; **not** an AI truth source).
+**Working rules and facts** follow the **法 → 事 → steering → docs** stack. Check purpose and experience against their own approved sources.
 
 | Tier | Role | Typical paths |
 |------|------|----------------|
 | 1 · Entry routing | What to read first | `.cursor/rules/*.mdc` |
 | 2 · 法 + 事 | AI truth | `CLAUDE.md`, `AGENTS.md` |
+| On demand · 愿 / 设 | Direction and design, independently | Resolved purpose owner, `DESIGN.md` where applicable |
 | 3 · Overrides + human docs | Steering; long-form specs | `steering/*.md` or `.kiro/steering/*.md`, `docs/**` |
 
 **Steering path resolution:** If `.kiro/steering/` exists, use it; else `steering/`. If both exist, audit both; index file may be `project.md` or `README.md` inside that folder.
 
-**Conflict rule:** AI truth = **`AGENTS` + `CLAUDE`**; steering patches specific contexts; `docs/` does not override 事/法.
+**Conflict rule:** Use 事 for current facts and 法 for working rules. Scoped steering can refine their application. A user-approved direction in any document can guide choices without changing current facts or authorization.
 
 ## Locale
 
@@ -40,7 +41,7 @@ Same priority as `/harness-init` Draft locale (`ai-ide/skills/harness-init/SKILL
 
 Locate AI-facing files and existing automated enforcement in the **target workspace** (Glob/Read only):
 
-- `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` (optional), `.claude.local.md`
+- `AGENTS.md`, `CLAUDE.md`, existing direction owner (including a purpose section or `VISION.md`), conditional `DESIGN.md`, `.claude.local.md`
 - `.cursor/rules/*.mdc`, `.cursor/commands/`
 - `steering/**/*.md` and/or `.kiro/steering/**/*.md`
 - `packages/**/CLAUDE.md` (monorepo overrides)
@@ -54,8 +55,9 @@ Record for each AI-facing file: path, tier, **byte size**, inclusion scope (`alw
 
 Score each file (adapt claude-md-improver rubric):
 
+- **Vision (愿):** follow the [direction decision](../harness-init/SKILL.md#choose-the-direction-owner). Accept a concise tool purpose or a justified skip. Never deduct for absent optional files or unused template headings. Check duplicate owners, guessed goals, proposals shown as commitments and whether the guidance resolves an actual choice. Flag drift for human review. Do not convert a vision into a test of current implementation or erase it as a code restatement.
 - **AGENTS.md:** commands vs manifests (`package.json`, `Cargo.toml`, …), ports, module paths, steering index, honest AI Assistant Tool Index (repository-owned vs external), **routing-not-recipes** (no step-by-step workflows or blanket pre-read/test rules), targeted validation by risk when present
-- **CLAUDE.md:** decision priority once; links to AGENTS; preserves the 法/事/设 division and layered model; no duplicate fact tables; **no blanket "read everything first" or "always run full suite"** unless risk-tiered
+- **CLAUDE.md:** decision priority once; links to AGENTS; preserves the 愿/事/法/设 division and layered model; no duplicate fact tables; **no blanket "read everything first" or "always run full suite"** unless risk-tiered
 - **Engineering ownership:** root protocol owns core principles, requirement/simplification boundaries, completion, and verification; steering adds scenario methods, `AGENTS.md` owns concrete entry points, and skills own workflows. For newly generated protocol, check separately addressable principle headings; preserve equivalent approved structures in existing projects. Tests cannot create requirements, optional methods cannot disable core obligations, and resumability does not authorize new automatic machinery.
 - **Steering:** inclusion scope (`always` / `fileMatch` / `manual`); overlap with AGENTS/CLAUDE; broken frontmatter; large `always` files that should be `manual` or `fileMatch`
 - **Skills/commands:** short narrow descriptions (target **under ~200 characters**, flag over **~300**); progressive disclosure (router root → deeper docs); overlapping "pick me" descriptions; recipe-style itineraries in root `SKILL.md`; contradictions with AGENTS/CLAUDE on autonomy, approval, reading, testing, or completion
@@ -73,7 +75,7 @@ Missing pages may be proposed with concrete paths and evidence; do not force a n
 
 ### Phase 2a: Three-Bucket Claim Classification
 
-Before scoring style or friction, classify every claim/section in the inventoried AI-facing text into one of three buckets:
+Before scoring style or friction, classify every claim/section in the inventoried AI-facing text into one of three buckets. Treat approved goals and their rationale as judgment even when behavior already matches. For a shared owner, audit only the in-scope sections:
 
 | Bucket | Criteria | Default Proposal |
 |---|---|---|
@@ -120,6 +122,7 @@ Follow this exact reading order (**`1. Hot vs Cold Executive Summary` -> `2. Aut
 2. **Autonomy & Friction Findings** (before the decision table):
    - Tabulate only **`accidental friction`** findings (`Axis`, `File & Quote`, `Behavioral Effect`, `Minimal Fix`, `Expands Agent Permissions?`).
    - Summarize confirmed **`intentional safeguards`** in one concise sentence.
+   - Surface conflicting goals as unresolved decisions for the user. Do not schedule deletions or choose a new direction on their behalf.
 3. **Action-Grouped Per-Item Decision Table (actionable items only)**:
    - Group **only** actionable items into three sections titled directly by action name (**`Delete`**, **`Narrow`**, **`Handoff to Code Check, Then Delete`** — never label them `Group A / B / C` to avoid confusion with three-bucket labels) with consecutive `#` numbering across sections so the user can approve by section or number. Detail each finding once (never repeat the same item across sections). Do **not** add unchanged `Keep` files as numbered rows; note surviving `Keep` judgment docs in one line as candidates for optional `/ablate-ai-docs`:
    - Omit empty sections. Use `Claim / Section` for the source location and the evidence column for the current or proposed check owner, execution evidence, and coverage limits of each enforceable candidate.
@@ -127,7 +130,7 @@ Follow this exact reading order (**`1. Hot vs Cold Executive Summary` -> `2. Aut
 | # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action (`Delete` / `Narrow` / `Handoff to Code Check, Then Delete`) | Evidence / Spot-Check / Already Enforced By |
 |---|---|---|---|---|---|
 
-4. **Confirmation & 3-Stage Handoff**: ask the user to choose by group or number (e.g. `approve Delete group`, `#1,#3`, `skip #2`, or `handoff #12-#15`). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source or lint configs under this `audit-ai-docs` run. State the handoff clearly: approved doc edits stay in `audit-ai-docs`, approved `Mechanically enforceable` items (plus script-level `Bash` dry-run probes) move to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md), and optional empirical benchmarking of surviving `Keep` judgment docs moves to [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
+4. **Confirmation & 3-Stage Handoff**: for report-only audits or no actionable findings, finish with the result and make no edits or approval request. Otherwise ask the user to choose by group or number (e.g. `approve Delete group`, `#1,#3`, `skip #2`, or `handoff #12-#15`). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source or lint configs under this `audit-ai-docs` run. State the handoff clearly: approved doc edits stay in `audit-ai-docs`, approved `Mechanically enforceable` items (plus script-level `Bash` dry-run probes) move to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md), and optional empirical benchmarking of surviving `Keep` judgment docs moves to [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
 
 ### Phase 4: Proposed diffs
 
@@ -141,6 +144,8 @@ Edit **only** the user-approved documentation targets within scope. Do not remov
 
 | Learning type | Target |
 |---------------|--------|
+| Approved purpose and trade-offs | Existing purpose section or `VISION.md` |
+| Experience and visual choices | Existing design guidance, when applicable |
 | Commands, ports, layout | `AGENTS.md` |
 | Repository-owned and recommended external tool routing | `AGENTS.md` tool index, with ownership labels |
 | Collaboration, modes, priorities | `CLAUDE.md` |

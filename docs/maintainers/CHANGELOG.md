@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- 2026-12-15 — Add optional project direction (愿) alongside facts (事), protocol (法) and design (设). Init reuses an existing purpose, proposes a compact section or a standalone vision when justified, and skips unsupported goals. Projects keep their own release plans. Treat changes to one README as one confirmed draft and verify the destination before moving direction text.
+- 2026-12-15 — Route approved direction through revision, audit, human documentation sync and the Cursor adapter. Protect shared sections and leave unresolved goals for human review. Fix invalid YAML in the audit skill description.
+
+### Verification
+
+- Claude Code strict validation passed for both manifests and the skill directory. Local Claude Code initialization and Codex project skill discovery exposed all eight entries in isolated environments. The general skill validator does not accept Claude’s existing `argument-hint` field. The remaining fields passed separately.
+- Isolated agent exercises with simulated replies covered two small utilities, a maintained library and an export UI. They tested existing purpose reuse, a standalone vision without UI, design without a separate vision, refusal without edits, two README sections in one write, a read-only audit and a repeated direction update. A fifth fixture kept the original purpose and dependent links intact after a simulated destination failure, then completed the move on retry. Discovery was tested separately from these simulations. No live model was invoked through either host.
+
 ## 2.6.0 — 2026-12-08
 
 ### Changed

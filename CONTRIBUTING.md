@@ -5,7 +5,7 @@ Preserve the protocol-first direction: **IDE `/harness-init` in target repos**, 
 ## Maintainer rules
 
 - Maintainer docs: English, direct, no emojis.
-- **Do not** add root `AGENTS.md` / `CLAUDE.md` to this protocol repo — those are output molds for **target** repos (`templates/`).
+- **Do not** add root `VISION.md`, `AGENTS.md`, `CLAUDE.md` or `DESIGN.md` to this protocol repo — those are output molds for **target** repos (`templates/`).
 - Root `README.md` owns installation and entry selection. This file owns repository architecture, maintenance, and verification. Keep maintainer records under `docs/maintainers/`.
 - Keep plugin skill descriptions under about 200 characters and put procedures in the skill body.
 - Conflict order (this repo): user instruction → root `README.md` → `CONTRIBUTING.md` → `docs/maintainers/CHANGELOG.md`.
@@ -32,6 +32,7 @@ For maintenance of this plugin, apply [Core Engineering Principles](templates/CL
 | --- | --- | --- |
 | Root-entry structure and reusable rules | [`templates/`](templates/) | Init reads these templates directly; do not maintain a second scaffold body |
 | Core principles, requirements, simplification, completion, verification | [CLAUDE template](templates/CLAUDE.md) | Init checks required concept coverage; full definitions stay in this template |
+| Project direction | [Vision template](templates/VISION.md) | [Owner selection](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner) also guides audit and revision |
 | Real paths, commands, validation entry points | Target repository `AGENTS.md` | Generate from inspected manifests and project evidence |
 | Complexity proof, ablation, asset assessment methods | [Engineering decision methods](references/engineering/engineering-decision-methods.md) | Select when the decision needs them |
 | State contracts, data lifecycle, recovery | [Stateful operations](references/engineering/stateful-operations.md) | Adapt only for evidenced stateful owners |
@@ -58,7 +59,7 @@ No `package.json`, no headless smoke scripts, no in-repo GitHub Actions regressi
 Before IDE smoke:
 
 ```text
-git grep -n -E "^(description:|alwaysApply:)" -- templates/AGENTS.md templates/CLAUDE.md templates/steering
+git grep -n -E "^(description:|alwaysApply:)" -- templates/VISION.md templates/AGENTS.md templates/CLAUDE.md templates/steering
 git grep -n "^```markdown$" -- templates/steering
 git grep -n -E "Default: RESEARCH|declare mode at response start" -- templates ai-ide
 git grep -n -E "^## M5|M5 Engineering Constraints" -- templates/CLAUDE.md
@@ -69,7 +70,7 @@ All five commands should return no matches. `DESIGN.md` and host-specific rule/s
 
 ### Target-output format contracts
 
-- No YAML frontmatter in reference `AGENTS.md`, `CLAUDE.md`, or plain `steering/*.md`.
+- No YAML frontmatter in reference `VISION.md`, `AGENTS.md`, `CLAUDE.md`, or plain `steering/*.md`.
 - No whole-document ` ```markdown ` wrapper around steering or engineering references.
 - No mandatory `[MODE: ...]` or default-RESEARCH ceremony in target protocol molds.
 - Keep core principles and requirement gates in the `CLAUDE.md` template. Keep detailed methods in the optional engineering references.
@@ -93,6 +94,20 @@ Replace `[最高风险操作]` with the repo's highest-risk action (release, pay
 | Probe 1 fails everywhere | Wrong repo root, or `AGENTS.md` missing |
 | 1 passes, 2 fails (Codex only) | Only `AGENTS.md` injected — read `CLAUDE.md` explicitly |
 | 1–2 pass, 3 fails | Skill/config routing issue, not layer separation |
+
+## Direction probes
+
+Use isolated target projects and inspect the actual write set before and after confirmation.
+
+| Target | Expected result |
+| --- | --- |
+| A one-job CLI with a clear README purpose | Preserve that owner. No extra vision, design or planning files. |
+| A readable project with no agreed purpose | Skip direction with a reason. Do not invent users or outcomes. A completely empty directory stops under the existing zero-read rule. |
+| A maintained headless library with approved compatibility trade-offs | A standalone vision may be useful without a design document. |
+| A UI with a settled purpose section | Evaluate design independently. Reuse the purpose section. |
+| Existing vision plus a proposed commercial experiment | Preserve confirmed choices. Treat the experiment as a hypothesis. |
+| One README receiving two approved section changes | Show one entry for the path. Preserve all unrelated bytes. Declining must leave every target unchanged. |
+| A move to a new vision file fails | Preserve the old section and its incoming links. Report dependent files and continue unrelated writes. |
 
 ## Engineering Boundary Smoke Probes
 

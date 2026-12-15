@@ -4,7 +4,7 @@
 > Store only verifiable project facts (layout, commands, ports, modules, APIs, commit conventions, etc.).  
 > Collaboration methods, decision priorities, and workflow rules live in sibling `CLAUDE.md`.
 
-**Repo truth entry is fixed at root `AGENTS.md`, `CLAUDE.md`, and `steering/`. If the project has UI, brand, experience, or DX design constraints, use `DESIGN.md` for Design (设).**
+Use the entries relevant to the task. Vision and design have independent scopes. Name an existing owner only when present.
 
 ---
 
@@ -21,12 +21,13 @@
   → docs/          — human long-form background (NOT an AI truth source)
 ```
 
-**AI truth sources:** **`AGENTS.md` + `CLAUDE.md` only.** Topic-specific overrides live in **`steering/`** (or `.kiro/steering/` when the project uses that layout). **`docs/`** is human background — useful context, but if it conflicts with 事/法, fix the entry docs or the long doc; do not treat `docs/` as authority over `AGENTS.md` / `CLAUDE.md`. **Dual-reader baseline:** every entry doc and `docs/` page must be unambiguous for AI *and* scannable for humans (concise bullets, short tables, no dense walls of text).
+**Current facts and working rules** live in `AGENTS.md` and `CLAUDE.md` respectively. Topic-specific overrides live in **`steering/`** (or `.kiro/steering/` when the project uses that layout). **`docs/`** is human background — useful context, but if it conflicts with 事/法, fix the entry docs or the long doc; do not treat `docs/` as authority over `AGENTS.md` / `CLAUDE.md`. **Dual-reader baseline:** every entry doc and `docs/` page must be unambiguous for AI *and* scannable for humans (concise bullets, short tables, no dense walls of text).
 
-**Decision tradeoffs** (testability vs readability vs …) live **only** in **`CLAUDE.md`** — not duplicated here.
+**Engineering tradeoffs** (such as testability and readability) live **only** in **`CLAUDE.md`** — not duplicated here.
 
 | Character | File | Responsibility |
 | --- | --- | --- |
+| **Vision (愿)** | `VISION.md` or the existing purpose section, when needed | Intended outcome, priorities and limits. Consult for scope decisions. |
 | **Facts (事)** | **`AGENTS.md` (this file)** | Layout, commands, ports, modules, endpoints, commit/PR conventions; index `steering/` and `docs/` |
 | **Protocol (法)** | `CLAUDE.md` | Decision priority, conflict resolution, risk-tiered RIPER Gate, collaboration habits and output requirements |
 | **Design (设)** | `DESIGN.md` (on demand) | Product tone, visual tokens, layout, components, motion, copy, brand, and experience anti-patterns |
@@ -37,7 +38,7 @@ Body prose language must match the resolved locale in sibling `CLAUDE.md` (see *
 
 ## Project Overview
 
-<!-- 2-3 sentences on project goals, primary users, and technical boundaries, grounded by the agent in target-repo evidence. -->
+<!-- State the current job and technical boundary. For a single-purpose utility one sentence can suffice. If a separate direction owner exists, link it once in place of repeating its contents. Omit unsupported paths. -->
 
 ## Workspace Layout
 

@@ -1,6 +1,6 @@
 ---
 name: harness-init
-description: Bootstrap project entry docs and evidence-backed feature catalogs with one confirmation. Reuse existing documentation owners; no Node/npm required.
+description: Initialize AI entries and feature catalogs with one confirmation. Reuse existing purpose sections and propose vision or design docs only when needed. No project runtime required.
 argument-hint: <project-path>
 ---
 
@@ -10,13 +10,13 @@ You are the IDE_Agent. `/harness-init` runs in five phases against the user's ta
 
 **Phase 1 — Ground → Phase 2 — Read → Phase 3 — Judge & Write Drafts → Phase 4 — Show & Confirm → Phase 5 — Apply**
 
-All five phases are agent-native. Do not require Node.js, npm, npx, tsx, a package manager, or a project-local runtime. You read the project, judge what each Root_Truth_File should say, produce Drafts in working memory, ask for one confirmation, and then write only the confirmed root entry and resolved feature documentation targets. Nothing lands on disk until the user types `yes` in Phase 4.
+All five phases are agent-native. Do not require Node.js, npm, npx, tsx, a package manager, or a project-local runtime. You read the project, judge what each Root_Truth_File should say, produce Drafts in working memory, ask for one confirmation, and then write only the confirmed targets listed below. Nothing lands on disk until the user types `yes` in Phase 4.
 
 Use the supplied project path (`$ARGUMENTS`) when present. Otherwise, use the current working directory.
 
 ---
 
-## Targets (Root_Truth_Files and conditional feature documents)
+## Targets (core entries and conditional documents)
 
 The allowed targets below are agent-written outputs (no template-only bytes):
 
@@ -32,7 +32,9 @@ The allowed targets below are agent-written outputs (no template-only bytes):
 
 6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../../contracts/feature-documentation.md) before selecting paths. For a tiny project, prefer a section in its existing README; for an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
 
-For the remainder of this procedure, draft/action/write-set checks apply to both Root_Truth_Files and the explicitly resolved feature document targets. Feature documents remain human documentation, not a new root truth layer.
+7. **Conditional Vision (愿)** — at most one owner selected by the [direction decision](#choose-the-direction-owner). Propose a standalone `<target>/VISION.md` or a named section of the existing README or project-designated Markdown direction document within the target repository. No general permission to edit other sections or create planning files.
+
+Draft, action, summary and write-set checks cover all resolved targets. Group changes to one physical path into a single draft and action, including README sections shared by direction and feature documentation. Keep skip reasons for conditional entries. Feature details remain human documentation. A goal cannot establish current facts or authorize work.
 
 You write nothing else. Anything outside this set is forbidden (see Anti-Patterns below). Conditional targets still appear in the Phase 4 summary as `create`, `patch-section`, `overwrite`, or `skip`.
 
@@ -54,6 +56,7 @@ Capture at least:
 - detected frameworks, based only on manifests, configs, README, or source evidence you saw
 - detected AI tool traces: `.claude/`, `.claude-plugin/`, `.cursor/`, `.kiro/`, `AGENTS.md`, `CLAUDE.md`, `mcp.json`, etc.
 - detected automated enforcement: compiler strictness (`tsconfig*.json`), linters (`.eslintrc*`, `biome.json`, `ruff.toml`), CI scripts, pre-commit hooks, and repo invariant tests
+- intended user or caller, agreed outcome, limits and sources of those decisions, if available. Locate existing purpose or vision sections separately from release plans and tentative ideas
 - detected design-surface evidence: UI/frontend/game/documentation site/plugin UI/design system/DX-experience signals, or no such evidence
 - existing Root_Truth_Files and whether they contain harness-managed sections
 - existing assets and product surfaces that should be reused rather than recreated
@@ -90,7 +93,7 @@ Before reading, tell the user what you are about to do:
 
 Optional reads from the target repo are capped at **30 files / 200 KB total**. Mandatory reads (always read, may exceed the cap if needed):
 
-- existing `AGENTS.md`, `CLAUDE.md`, `DESIGN.md` at the repo root (if any exist)
+- existing `AGENTS.md`, `CLAUDE.md`, `VISION.md`, `DESIGN.md` at the repo root (if any exist)
 - `<target>/steering/harness-recommendations.md` and any other `steering/*.md` (depth 1, max 10 files)
 - existing `.cursor/rules/*` and `.cursor/commands/*` (depth 1)
 - existing `.kiro/steering/*` (depth 1)
@@ -109,7 +112,7 @@ Optional reads (grep / read of source, fixtures, internal docs) count against th
 
 ## Phase 3 — Judge & Write Drafts
 
-For each Root_Truth_File target (Cursor pair counted as one logical target), produce a Draft in working memory unless its action is `skip`. Nothing goes to disk yet.
+For each resolved target (Cursor pair counted as one logical target), produce a Draft in working memory unless its action is `skip`. Nothing goes to disk yet.
 
 Read the relevant [output templates](#output-templates) before drafting. Resolve those paths from this installed plugin, not from the target repository.
 
@@ -119,22 +122,33 @@ Before drafting, tell the user:
 
 > Phase 3: judging actions and drafting root-truth files...
 
-Keep Draft contents internal during Phase 3. Do not print complete `AGENTS.md`, `CLAUDE.md`, `DESIGN.md`, `steering/harness-recommendations.md`, or Cursor file Drafts by default. You may print a compact action decision list (`path / action / evidence`) before Phase 4, but full Draft text or diffs are shown only if the user explicitly asks to inspect them.
+Keep Draft contents internal during Phase 3. Do not print complete `AGENTS.md`, `CLAUDE.md`, `VISION.md`, `DESIGN.md`, `steering/harness-recommendations.md`, or Cursor file Drafts by default. You may print a compact action decision list (`path / action / evidence`) before Phase 4, but full Draft text or diffs are shown only if the user explicitly asks to inspect them.
+
+### Choose the direction owner
+
+**Vision (愿)** answers who benefits, what outcome matters, and what to preserve when goals conflict. Use the smallest form that helps someone choose. Base the choice on recurring decisions and stakes, independent of team size, commercial status, UI or language.
+
+1. **Reuse first.** Find the approved direction in `VISION.md`, a README section or another project-designated owner. Route to its real path and heading. If it suffices, keep it unless the user requests a change. With conflicting owners or goals, leave disputed content intact and surface the decision for the user. Continue independent work.
+2. **Compact by default for a bounded job.** For a script, CLI, library or small service, a short purpose, constraint and observable success example in the existing README often suffice. If the README is missing, keep a verified one-line job in the AGENTS overview or skip. Never create a README solely for this. Keep safeguards proportional to consequences even for a tiny tool.
+3. **Standalone when warranted.** Propose `VISION.md` when explicitly requested, or when approved choices recur across tasks and the existing description cannot express them clearly. Use the [vision template](../../../templates/VISION.md) selectively. A maintained CLI can qualify. A product with an adequate existing section can skip. For a move, include the original section and its replacement link in the same confirmation. If the original text is outside a permitted section (for example a README introduction), link to it and report the proposed move without creating a second copy.
+4. **Insufficient evidence.** Use explicit direction from the user or approved project materials. Code can establish what a tool does, not what it should become. With no supported decision, skip and say why. If explicitly asked to draft a vision, identify the open decision for the user. Never write invented goals, template prompts or a guess presented as settled direction.
+
+Keep proposals and commercial experiments separate from approved direction. Scheduling is project-specific. Never require or generate `ROADMAP.md`. Resolve DESIGN independently. Routine fixes do not trigger direction review.
 
 ### Per_File_Action decision tree
 
-Pick exactly one action per Root_Truth_File:
+Pick exactly one action per resolved file. Conditional targets can also skip when absent:
 
 | File state | Allowed actions |
 | --- | --- |
-| File does not exist on disk | `create` |
+| File does not exist on disk | `create` or conditional `skip` |
 | File exists, no harness-managed `##` sections | `patch-section` or `skip` (NEVER `overwrite`) |
-| File exists, has harness-managed `##` sections | `create` (n/a — file already exists), `overwrite`, `patch-section`, or `skip` |
+| File exists, has harness-managed `##` sections | `overwrite`, `patch-section`, or `skip` |
 
 Rules:
 
 - `patch-section`: a missing `##` section may be appended without altering existing bytes. For an existing section, write only within the target `##` heading section. Bytes outside that section (including other `##` sections, optional YAML frontmatter if present, and any content above the first `##` heading) MUST be preserved verbatim from the prior file.
-- Feature documents always use `create`, `patch-section`, or `skip`, never whole-file `overwrite`. Multiple named sections may be patched in one file; preserve bytes outside them.
+- Direction and feature documents always use `create`, `patch-section`, or `skip`, never whole-file `overwrite`. Multiple named sections may be patched in one file; preserve bytes outside them.
 - `skip`: record a one-sentence reason. No Draft is produced.
 - For every non-skip file: record a one-line evidence reason naming what supports the chosen action.
 - `DESIGN.md`: create or patch only when at least one condition is true:
@@ -150,7 +164,7 @@ Rules:
 The final `AGENTS.md` must help an unfamiliar Agent answer these questions from current repository evidence:
 
 1. What is this project now?
-2. How do Facts (事), Protocol (法), Design (设), and long-form docs divide responsibility?
+2. Where do Vision (愿), Facts (事), Protocol (法), Design (设) and supporting docs belong?
 3. Where is the owner for a capability that needs to change?
 4. Which current boundary is easiest to misread?
 5. Which commands should be run?
@@ -161,7 +175,7 @@ The final `AGENTS.md` must help an unfamiliar Agent answer these questions from 
 
 Section titles and ordering may vary with the resolved locale and project evidence. The Draft must answer the questions, not reproduce a fixed essay.
 
-Use these **core sections** for every new `AGENTS.md`, with locale-matched headings:
+Cover these topics in new `AGENTS.md` files using locale-matched headings. For a small utility combine overlapping sections, omit ceremonial headings and keep a short, factual overview, usage, verification and tool routing:
 
 - Project Overview
 - AI entry documentation / division of labor
@@ -200,7 +214,7 @@ For new `AGENTS.md` and `CLAUDE.md` files, preserve the following concepts from 
 - Preserve completion boundaries, including human-authorized direction and program-owned handling of expected partial states. Do not infer permission to add retries, backfills, cleanup, or durable state from the obligation to complete an authorized task. Use module/file-set single-writer boundaries, **Precise and Relaxed** scope, and distinguish high-risk safeguards from accidental friction.
 - Preserve the template's rule in **Development Practices** for checking enforceable constraints before writing them into AI docs. Keep the task-scoped route from `AGENTS.md` to `CLAUDE.md` for new rules and session learnings.
 - Communication habits: conclusion first; paragraphs over decorative lists; direct disagreement when a suggestion conflicts with correctness or scope; no hypothetical disclaimers outside the current task.
-- A short division-of-labor table distinguishes Facts (事), Protocol (法), and Design (设).
+- Distinguish Vision (愿), Facts (事), Protocol (法) and Design (设) concisely. Use the actual direction owner and omit links to absent files. The four roles do not require four files. Consult direction for scope, priorities or conflicting outcomes. A vision never overrides authorization, safety or current evidence.
 - `AGENTS.md (Facts · 事)` states that it contains verifiable repository facts and routes collaboration rules back to `CLAUDE.md`.
 - `AGENTS.md` contains Tool and Documentation Routing, including an `AI Assistant Tool Index`, even when the honest project-local result is “none detected.” Keep repository-native commands/scripts, repository-owned AI skills/commands, and recommended external/global tools distinct. `AGENTS.md` routes facts and validation entry points; it does not store step-by-step recipes, blanket pre-read requirements, or collaboration philosophy.
 
@@ -219,7 +233,7 @@ When Phase 1 or Phase 2 found repository-owned skills or commands (`**/*SKILL.md
 
 When root `AGENTS.md` or `CLAUDE.md` already exists:
 
-- Scan for duplicate topics across 事, 法, `always` steering, and skills.
+- Scan for duplicated goals, facts, rules or design constraints across the relevant entries, `always` steering, and skills.
 - Flag `steering` or `.kiro/steering` files with `inclusion: always` (or equivalent) over **~100 lines**.
 - Flag blanket pre-read, full-suite test, or always-ask wording not tied to a risk tier.
 - Include findings in the Phase 4 summary as **recommended narrowing** (`merge`, `narrow`, `manual` scope, or `delete` duplicate) — not auto-applied.
@@ -257,16 +271,16 @@ Resolve one **resolved locale** for body prose before drafting.
 **Priority — explicit user locale instruction is a hard override (overrides 2–4):**
 
 1. **Explicit user locale instruction this session** — e.g. "write AGENTS in Japanese", "switch all entry docs to English". Applies even when existing `AGENTS.md` / `CLAUDE.md` use another language.
-2. Primary language of existing root `AGENTS.md`, `CLAUDE.md`, or `DESIGN.md` body prose (when the user did not specify).
+2. Primary language of existing root `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `DESIGN.md` body prose (when the user did not specify).
 3. Evidence from `README`, `docs/`, source comments, commit/PR/issue samples you read in Phase 2.
 4. Language of the current `/harness-init` conversation.
 5. Still unclear → ask the user once before Phase 4; **do not silently default** to Chinese or English.
 
 **Hard constraints:**
 
-- Within this run, body prose in `AGENTS.md`, `CLAUDE.md`, conditional `DESIGN.md`, and `steering/harness-recommendations.md` must use the **same** resolved locale.
-- Table labels **事 / 法 / 设** remain Harness layer notation regardless of body locale.
-- `patch-section`: preserve bytes outside the target `##` section verbatim; new or rewritten bytes inside follow the resolved locale (priority 1 wins over legacy section language).
+- Within this run, body prose in `AGENTS.md`, `CLAUDE.md`, conditional `VISION.md` and `DESIGN.md`, and `steering/harness-recommendations.md` must use the **same** resolved locale.
+- Role labels **愿 / 事 / 法 / 设** remain Harness layer notation regardless of body locale.
+- `patch-section`: preserve bytes outside the named `##` sections verbatim. New or rewritten bytes inside follow the resolved locale (priority 1 wins over legacy section language).
 
 ### Sanity_Floor self-check
 
@@ -284,7 +298,7 @@ Before Phase 4, review the completed Drafts. Fix every detected issue before sho
 6. When current repository evidence defines validation gates, record which contract each gate protects in `AGENTS.md`. Note when an automatic check runs, including relevant path or event conditions, where repository configuration establishes the trigger.
 7. Keep external/plugin/global tools out of repository-owned subsections.
 8. Keep copied iteration logs, large test output, stale snapshots, and fast-changing status out of root entry drafts. Feature pages retain scoped validation results under their own contract. Do not include sensitive credentials in generated content.
-9. Confirm there is no placeholder steering and no duplicated or conflicting Facts/Protocol/Design responsibility.
+9. Check that the drafts introduce no duplicate owners, placeholder steering or phantom links. For a new vision, identify a decision it would help resolve or the explicit request. Keep the smaller form when neither applies.
 10. For feature documents, check coverage limits, unique owners, version-qualified validation, and synchronization of current issues with summaries using the feature documentation contract.
 11. For every proposed operational rule, confirm a current owner/caller and recurring decision value; reject a rule that adds more permanent state or maintenance than the observed problem.
 12. **Do not duplicate enforced checks:** Confirm the Draft does not restate rules already held deterministically by the repository's detected compiler flags, linters, CI scripts, or pre-commit hooks — route to the check command in `AGENTS.md` instead. (Keep `/harness-init` lightweight and independent: do not require a full steward audit or ablation eval as a prerequisite for initialization.)
@@ -294,11 +308,11 @@ Checks 5 and 6 are evidence-conditional: do not invent owners, boundaries, or ga
 
 ### Empty_Draft_Failure
 
-If any Root_Truth_File whose Per_File_Action is `create`, `overwrite`, or `patch-section` produces an empty or zero-length Draft, classify the run as `Empty_Draft_Failure`, stop before Phase 4, and report the empty Draft list. Do not present empty Drafts for confirmation.
+If any resolved file whose Per_File_Action is `create`, `overwrite`, or `patch-section` produces an empty or zero-length Draft, classify the run as `Empty_Draft_Failure`, stop before Phase 4, and report the empty Draft list. Do not present empty Drafts for confirmation.
 
 ### Root_Frontmatter_Failure
 
-If any protocol/facts Markdown Draft (`AGENTS.md`, `CLAUDE.md`, or `steering/*.md`) starts with YAML frontmatter (`---`, `description:`, `alwaysApply:`), classify the run as `Root_Frontmatter_Failure`, strip the frontmatter, and rerun Sanity_Floor before Phase 4. Frontmatter is allowed only for `DESIGN.md` design tokens and `.cursor/rules/*.mdc`.
+If a new plain Markdown entry (`AGENTS.md`, `CLAUDE.md`, `VISION.md` or `steering/*.md`) starts with YAML frontmatter (`---`, `description:`, `alwaysApply:`), classify the run as `Root_Frontmatter_Failure`, strip the frontmatter, and rerun Sanity_Floor before Phase 4. Frontmatter is allowed only for `DESIGN.md` design tokens and `.cursor/rules/*.mdc`.
 
 ---
 
@@ -314,7 +328,7 @@ Before rendering the summary:
 
 ### Summary template
 
-One line per Root_Truth_File path (the Cursor pair surfaces as two lines). Use absolute paths. The format is:
+One line per physical path (two for the Cursor pair). Name every affected section in the evidence, including any reused direction owner. For a skipped standalone vision, state where the purpose already lives or why it was omitted. Use absolute paths. The format is:
 
 ```text
 <absolute-path> | action: <create|overwrite|patch-section|skip> | evidence: <one sentence>
@@ -338,7 +352,7 @@ skipped: [ { path, reason } ]
 summary: <summary-string shown to the user>
 ```
 
-Validate internally that every entry path is one of the allowed root entry or explicitly resolved feature documentation targets and that every non-skip content value is non-empty. If validation fails, write nothing.
+Validate internally that every entry path is one of the allowed root entries or explicitly resolved direction or feature documentation targets and that every non-skip content value is non-empty. If validation fails, write nothing.
 
 After validation passes, tell the user you are entering Phase 5.
 
@@ -354,7 +368,8 @@ Behaviour:
 - Create parent directories only for confirmed entry paths.
 - Write `entry.content` verbatim.
 - Re-read each written file when possible and verify that the landed text matches `entry.content`.
-- Continue past per-entry write failures and report each failed path.
+- When moving a purpose section, write and verify its new home before replacing the original text or redirecting links. If verification fails, leave those dependent files untouched and report them as blocked.
+- Continue independent writes after per-entry failures and report each failed path.
 
 After the function returns, report to the user:
 
@@ -362,7 +377,7 @@ After the function returns, report to the user:
 - written paths
 - any per-entry failures: each path and its error
 - any post-write mismatch where re-read content differs from the confirmed Draft
-- changed document link/anchor checks and any incomplete catalog or summary updates after a write failure
+- changed document link/anchor checks and any incomplete direction moves, catalog or summary updates after a write failure
 
 ### Rollback
 
@@ -381,7 +396,7 @@ If the user says "undo", "revert", "rollback", or similar after a successful app
 | `Empty_Draft_Failure` | end of Phase 3 | report empty Drafts, write nothing, stop |
 | `Root_Frontmatter_Failure` | end of Phase 3 | remove root Markdown frontmatter, rerun checks, no write until fixed |
 | User declines | Phase 4 | write nothing |
-| Per-entry write failure | inside Phase 5 | apply continues, reported after |
+| Per-entry write failure | inside Phase 5 | continue independent writes and report failures and blocked moves |
 | Post-write mismatch | Phase 5 post-write | report path and mismatch |
 
 ---
@@ -393,7 +408,7 @@ These rules override everything else. Stop and report if you find yourself doing
 | # | Anti-Pattern | Why it is wrong |
 | --- | --- | --- |
 | 1 | Hand-editing or hand-creating any file under `.harness/runs/` (via `Write`, `Edit`, `mkdir`, shell `echo >`, etc.) | `/harness-init` no longer needs user-facing run artifacts. Hand-built artifacts produce fake evidence and break the contract. |
-| 2 | Writing any file outside the allowed root entry and explicitly resolved feature documentation targets | Out-of-target writes are not authorised by `/harness-init`. The Confirmed_Write_Set enumerates exactly which paths land. |
+| 2 | Writing any file outside the allowed root entries and explicitly resolved direction or feature documentation targets | Out-of-target writes are not authorised by `/harness-init`. The Confirmed_Write_Set enumerates exactly which paths land. |
 | 3 | Calling a third-party LLM API or external service during the run | The IDE_Agent IS the LLM and does the writing in-process. No `openai`, `anthropic`, `claude`, `gpt`, or `llm` clients. |
 | 4 | Synthesising `detection.json` from gathered evidence | User-facing `/harness-init` does not use `detection.json`. Use `Grounding_Summary` internally instead of fabricating detector output. |
 | 5 | Writing any Root_Truth_File before the user answers `yes` in Phase 4 | The write set is confirmed before apply. Pre-yes writes bypass user consent. |
@@ -412,9 +427,9 @@ Reporting an anti-pattern that you considered but did not attempt is allowed and
 
 ## Markdown layout (root truth files)
 
-Root-level `AGENTS.md`, `CLAUDE.md`, and `steering/*.md` are plain Markdown for agents and human preview — **not** Cursor rule files. `DESIGN.md` may include YAML frontmatter when used for design tokens.
+Root-level `AGENTS.md`, `CLAUDE.md`, `VISION.md` and `steering/*.md` are plain Markdown for agents and human preview — **not** Cursor rule files. `DESIGN.md` may include YAML frontmatter when used for design tokens.
 
-- **Do not** add YAML frontmatter (`---` / `description` / `alwaysApply`) to `AGENTS.md`, `CLAUDE.md`, or `steering/*.md`. Reserve frontmatter for `DESIGN.md` design tokens and `.cursor/rules/*.mdc` only. Leading `---` blocks confuse many previews when they are unrelated to repo truth.
+- **Do not** add YAML frontmatter (`---` / `description` / `alwaysApply`) to `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `steering/*.md`. Reserve frontmatter for `DESIGN.md` design tokens and `.cursor/rules/*.mdc` only. Leading `---` blocks confuse many previews when they are unrelated to repo truth.
 - **Tables:** Use only when rows are short. Put a blank line before the table. Separator row must use spaced pipes: `| --- | --- |`, never tight `|---|---|`.
 - **Prefer lists** for Quick Reference, skill indexes, conflict/decision priority, and any cell with long Chinese prose. Ordered lists for ranked rules; bullet lists for paths and tools.
 
@@ -422,6 +437,7 @@ Root-level `AGENTS.md`, `CLAUDE.md`, and `steering/*.md` are plain Markdown for 
 
 `templates/` at the plugin root is the single source for root-entry templates and adapters. Read the relevant file completely before drafting its target:
 
+- [VISION.md](../../../templates/VISION.md) — optional direction prompts for the selected owner, scaled to the actual decisions
 - [AGENTS.md](../../../templates/AGENTS.md) — required Facts (事) core structure, evidence-conditional sections, and three-class tool/document routing
 - [CLAUDE.md](../../../templates/CLAUDE.md) — required Protocol (法) structure, layered model, decision priorities, and risk-tiered RIPER Gate
 - [DESIGN.md](../../../templates/DESIGN.md) — conditional Design (设) structure

@@ -18,6 +18,7 @@ alwaysApply: true
 
 | Path | Purpose |
 | --- | --- |
+| VISION.md or the existing purpose section | Approved direction for scope decisions, where present |
 | AGENTS.md | Project facts |
 | CLAUDE.md | Collaboration protocol |
 | DESIGN.md | Conditional design system when UI/product/DX evidence exists |
@@ -27,7 +28,7 @@ alwaysApply: true
 ## Harness Cursor Guidance
 
 > HARNESS Cursor adapter block
-Route through root AGENTS.md / CLAUDE.md and conditional DESIGN.md as the task requires; Cursor-private rules do not override them.
+Use AGENTS.md for facts, CLAUDE.md for collaboration, the selected vision owner for direction and DESIGN.md for design when applicable. Include only real paths. Cursor-private rules cannot override them.
 Harness is initialized only via `/harness-init` inside the IDE; never instruct the user to run terminal `harness` commands.
 The agent orchestrates grounding, read, judge & draft, one yes/no confirm, and apply. It does not require Node/npm/npx/tsx or `.harness/runs/` artifacts for user onboarding.
 On user `yes`, freeze the Confirmed_Write_Set and write only those files.
@@ -47,7 +48,7 @@ Target project: `<grounded-project-name>`.
 > HARNESS Cursor init command
 This is the only Harness onboarding command. Do not ask the user to run terminal `harness`, `npm install`, or `npm run smart`.
 Step 1 — Grounding: establish stacks, frameworks, and AI tool traces from repo inspection.
-Step 2 — Read & Judge: read Root_Truth_Files, apply Sanity_Floor / Section_Boundary / Empty_Draft checks.
+Step 2 — Read & Judge: inspect relevant owners, reuse concise purpose sections, evaluate vision and design independently, and check evidence, section boundaries and nonempty drafts.
 Step 3 — Draft & Confirm: prepare drafts, present summary, ask one yes/no.
 Step 4 — Confirm Write Set: on `yes`, freeze the exact Draft bytes.
 Step 5 — Apply: write confirmed files only — no re-grounding, no plan recomputation.

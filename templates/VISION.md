@@ -1,0 +1,29 @@
+# Project direction (愿)
+
+Use the shortest form that settles a real choice. Write in the project’s language. Remove prompts, unused headings and examples from the result. Only include decisions supported by the user or approved project materials.
+
+For a bounded job, one paragraph in an existing README can be enough.
+
+> Help release engineers compare two build manifests without changing either input. If an artifact disappears, name the missing file.
+
+For recurring choices, select the questions that matter below. A maintained library might need one compatibility decision. A product may need all four sections.
+
+## Purpose and outcome
+
+Who relies on this project? What do they struggle with today? What should they be able to do once the project succeeds?
+
+## Choices and limits
+
+When two good outcomes conflict, which takes priority, and why? Give a concrete example. State what must be preserved and what is deliberately out of scope.
+
+For example, a backup utility may preserve an existing file under its original name even when resolving a collision adds a manual step.
+
+## Approach
+
+How will we help? Why would someone choose this approach over their current alternative? Which capabilities deserve sustained investment, and which can wait?
+
+## Evidence and reconsideration
+
+What observable result would demonstrate value? What outcome would count as failure even if the headline number improved? What new evidence would justify revisiting this decision?
+
+Link to evidence where useful. Keep current features, experiments, prices and delivery schedules with their existing owners. Propose changes to long-term direction for human approval.

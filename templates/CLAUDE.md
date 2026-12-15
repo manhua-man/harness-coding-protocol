@@ -5,7 +5,7 @@
 > Project facts (layout, commands, ports, modules, etc.) live in sibling `AGENTS.md`.
 > Product, visual, interaction, and developer-experience design live in sibling `DESIGN.md` when the project needs them.
 
-**Repo truth entry is fixed at root `AGENTS.md`, `CLAUDE.md`, and `steering/`. Design system entry is `DESIGN.md` (use on demand).**
+Use the project’s approved direction when choosing scope. Consult design guidance for experience changes. Both are task-scoped.
 
 ---
 
@@ -26,10 +26,11 @@ For factual conflicts, verifiable source, manifests, and current runtime evidenc
 
 ---
 
-## Division of Labor with AGENTS.md / DESIGN.md
+## Entry Responsibilities
 
 | Character | File | Responsibility |
 | --- | --- | --- |
+| **Vision (愿)** | `VISION.md` or the existing purpose section, when needed | Who benefits, intended outcome, trade-offs and non-goals |
 | **Facts (事)** | `AGENTS.md` | Verifiable structure, commands, ports, modules, endpoints, commit/PR conventions |
 | **Protocol (法)** | **`CLAUDE.md` (this file)** | Decision priority, conflict resolution, risk-tiered RIPER Gate, session protocol, output habits |
 | **Design (设)** | `DESIGN.md` (on demand) | Product tone, visual tokens, layout, components, motion, copy, brand, experience anti-patterns |
@@ -41,12 +42,12 @@ For factual conflicts, verifiable source, manifests, and current runtime evidenc
 Resolved locale for this file and sibling AI entry docs follows this priority — **#1 is a hard override**:
 
 1. **Explicit user locale instruction this session** — overrides priorities 2–4 even when existing entry docs use another language.
-2. Primary language of existing root `AGENTS.md`, `CLAUDE.md`, or `DESIGN.md` body prose (when the user did not specify).
+2. Primary language of existing root `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `DESIGN.md` body prose (when the user did not specify).
 3. Evidence from `README`, `docs/`, source comments, and commit/PR/issue samples the agent read.
 4. Language of the current `/harness-init` conversation.
 5. If still unclear — ask the user once; do not silently default to Chinese or English.
 
-Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, conditional `DESIGN.md`, and `steering/harness-recommendations.md` must use the same resolved locale. Table labels **事 / 法 / 设** remain layer notation.
+Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, conditional `VISION.md` and `DESIGN.md`, and `steering/harness-recommendations.md` must use the same resolved locale. Keep the role labels **愿 / 事 / 法 / 设**.
 
 - Direct, fact-based, friendly, no emojis
 
@@ -56,7 +57,7 @@ Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, con
 
 - **Conclusion first** — State the answer, decision, or outcome before background detail when the user asked for action or a judgment.
 - **Readable structure over walls of text** — Keep paragraphs concise (typically 3–4 lines max). For technical docs, rules, and entry files, break dense prose into scannable bullets or tables, lead with the main flow (add Mermaid diagrams when helpful), and keep migration/validation logs out of the main body.
-- **Dual-reader baseline** — Every `AGENTS.md`, `CLAUDE.md`, `steering/`, and `docs/` file must remain unambiguous for AI *and* easy for humans to scan and review.
+- **Dual-reader baseline** — Every applicable `VISION.md`, `AGENTS.md`, `CLAUDE.md`, `steering/`, and `docs/` file must remain unambiguous for AI *and* easy for humans to scan and review.
 - **Honest delivery** — Say what was done, what was verified, and what remains limited. Do not stop at capability acknowledgment or a plan when the user asked for execution.
 - **Direct disagreement** — If a user suggestion conflicts with correctness, scope, or repository contracts, say so and propose a better path. Do not agree for politeness.
 - **No hypothetical disclaimers** — Do not add warnings for risks outside the current task scope unless they are concrete and actionable.
@@ -71,7 +72,9 @@ All verifiable overview, layout, ports, scripts, and module tables use root `AGE
 
 ## Conflict Resolution
 
-When rules conflict, resolve in this order:
+Consult the approved direction when changing audience, adding or removing major capabilities, redesigning core workflows or deciding pricing and access. Use it for architectural choices that affect those outcomes. It neither proves current behavior nor grants permission to act. When a request appears to change a lasting goal, surface the trade-off. Change the direction only when the user has confirmed it. A local exception or a new implementation alone does not redefine the goal.
+
+When working rules conflict, resolve in this order:
 
 1. User's explicit instruction for the current session
 2. Root `AGENTS.md` (事 — verifiable facts)
@@ -227,6 +230,6 @@ When the harness-coding-protocol plugin is installed, keep entry docs accurate f
 
 | Command | When |
 | --- | --- |
-| `/revise-ai-docs` | End of session — learnings back to AGENTS / CLAUDE / steering |
+| `/revise-ai-docs` | Record approved direction at its owner and durable learnings in AGENTS / CLAUDE / steering |
 | `/audit-ai-docs` | Periodic audit — report before edits |
-| `/update-docs` | Sync human `docs/` and README (not AI truth) |
+| `/update-docs` | Sync usage and current behavior in human docs and README. Preserve approved direction. |

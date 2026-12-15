@@ -1,6 +1,6 @@
 ---
 name: revise-ai-docs
-description: Write session learnings to AGENTS/CLAUDE/steering. Merge or delete before add. Lighter than full steward audit.
+description: Record confirmed direction and durable collaboration lessons in existing project entries. Merge or narrow guidance before adding new rules.
 allowed-tools: Read, Edit, Write, Glob
 ---
 
@@ -8,7 +8,7 @@ Review this session for durable learnings about working with AI in **the current
 
 Follow the layer model in [Audit AI Docs](../audit-ai-docs/SKILL.md), resolved from this skill's directory.
 
-**事 = `AGENTS.md` (Facts)** · **法 = `CLAUDE.md` (Protocol)** — `docs/` remains human background unless fixing a link from entry docs.
+**愿** covers approved direction, **事** covers facts, **法** covers working rules and **设** covers design. For direction updates, resolve the [existing owner](../harness-init/SKILL.md#choose-the-direction-owner) before editing. A short purpose in a README can be the owner. Keep unrelated human documentation out of scope.
 
 ## Step 1: Reflect
 
@@ -34,12 +34,14 @@ Subtraction counts as a durable learning when it removes recurrence cost or conf
 
 | Kind | Path |
 |------|------|
+| Approved direction | Existing purpose section or `./VISION.md` when warranted |
 | Facts | `./AGENTS.md` |
 | Protocol | `./CLAUDE.md` |
+| Design choices | Existing experience or design owner |
 | Personal (gitignored) | `./.claude.local.md` if appropriate |
 | Scoped rules | `steering/*.md` or `.kiro/steering/*.md` |
 
-One line per durable learning. Do not paste session logs.
+Keep reusable lessons brief. For a direction change, record the confirmed choice and why it matters. Preserve unrelated sections. When moving a decision, verify its new home before replacing the original with a link. Update affected links in the same approved change. Leave tentative audiences, pricing, schedules and one-off exceptions out of lasting goals. An implementation change by itself does not change intent.
 
 ## Step 3: Route
 

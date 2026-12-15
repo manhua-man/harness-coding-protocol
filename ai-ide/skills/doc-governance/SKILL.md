@@ -9,6 +9,8 @@ description: Sync human docs with implementation, audit a defined corpus, and co
 
 本技能维护 README 与人类文档。AI 入口变更交给 [revise-ai-docs](../revise-ai-docs/SKILL.md) 或 [Audit AI Docs](../audit-ai-docs/SKILL.md)。需要新增或修正 AI 入口中的链接时，也由相应入口处理。
 
+README 也可能承载项目用途。同步功能时保留已确认的目标和取舍，即使现状与目标有差距。只改相关段落。若用户明确调整方向，按[愿景归属](../harness-init/SKILL.md#choose-the-direction-owner)更新原处及引用，避免另建一份。
+
 ## 核心原则
 
 - **单一权威来源**：同一契约只维护一份，其余引用。优先复用已有文档、schema 和生成参考，不为每个内部符号新建手册。
