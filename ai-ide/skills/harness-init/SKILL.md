@@ -6,7 +6,9 @@ argument-hint: <project-path>
 
 # Harness Init — agent-native
 
-You are the IDE_Agent. `/harness-init` runs in five phases against the user's target repository:
+Use this skill for project initialization. A request to write or run a one-off script alone does not call for initialization or documentation. Follow any explicit documentation request or existing project obligation within its own scope.
+
+`/harness-init` runs in five phases against the user's target repository:
 
 **Phase 1 — Ground → Phase 2 — Read → Phase 3 — Judge & Write Drafts → Phase 4 — Show & Confirm → Phase 5 — Apply**
 
@@ -30,7 +32,7 @@ The allowed targets below are agent-written outputs (no template-only bytes):
 
    **Slash commands in target repos:** the user chooses where IDE slash commands live (`ai-ide/commands/`, `commands/`, `.cursor/commands/`, `.claude/commands/`, etc.). Do **not** scaffold duplicate command trees across paths unless the user requests it. Reference the chosen path from `AGENTS.md`; skip the Cursor pair when `.cursor/` is absent and the user keeps commands elsewhere.
 
-6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../../contracts/feature-documentation.md) before selecting paths. For a tiny project, prefer a section in its existing README; for an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
+6. **Conditional feature documentation** — when existing feature docs, implementation evidence, or explicit requirements support a useful catalog: the resolved documentation index, named feature pages, and an existing status summary only when affected. Read [the feature documentation contract](../../contracts/feature-documentation.md) before selecting paths. Skip one-off tasks without a documentation requirement. For a small maintained project, reuse its README when a real gap exists. For an empty project without requirements, skip with a reason. Each actual path must appear separately in the Phase 4 summary. This is not authorization to write arbitrary `docs/**`.
 
 7. **Conditional Vision (愿)** — at most one owner selected by the [direction decision](#choose-the-direction-owner). Propose a standalone `<target>/VISION.md` or a named section of the existing README or project-designated Markdown direction document within the target repository. No general permission to edit other sections or create planning files.
 
@@ -126,10 +128,10 @@ Keep Draft contents internal during Phase 3. Do not print complete `AGENTS.md`, 
 
 ### Choose the direction owner
 
-**Vision (愿)** answers who benefits, what outcome matters, and what to preserve when goals conflict. Use the smallest form that helps someone choose. Base the choice on recurring decisions and stakes, independent of team size, commercial status, UI or language.
+**Vision (愿)** answers who benefits, what outcome matters, and what to preserve when goals conflict. Before proposing new text, name the future reader and the decision it would change. Look for explicit intent, recurring trade-offs or commitments to maintainers or callers. File count, language and commercial status are weak proxies. If the task ends with delivery and no lasting choice is evidenced, skip direction unless explicitly requested. Keep data safeguards in effect regardless.
 
 1. **Reuse first.** Find the approved direction in `VISION.md`, a README section or another project-designated owner. Route to its real path and heading. If it suffices, keep it unless the user requests a change. With conflicting owners or goals, leave disputed content intact and surface the decision for the user. Continue independent work.
-2. **Compact by default for a bounded job.** For a script, CLI, library or small service, a short purpose, constraint and observable success example in the existing README often suffice. If the README is missing, keep a verified one-line job in the AGENTS overview or skip. Never create a README solely for this. Keep safeguards proportional to consequences even for a tiny tool.
+2. **Distinguish usage from direction.** A handoff may need only a usage example. Repeated runs alone do not justify a vision. If an agreed trade-off will matter again, use the smallest suitable existing section. Never create a README solely for direction or move a one-off task description into AGENTS.
 3. **Standalone when warranted.** Propose `VISION.md` when explicitly requested, or when approved choices recur across tasks and the existing description cannot express them clearly. Use the [vision template](../../../templates/VISION.md) selectively. A maintained CLI can qualify. A product with an adequate existing section can skip. For a move, include the original section and its replacement link in the same confirmation. If the original text is outside a permitted section (for example a README introduction), link to it and report the proposed move without creating a second copy.
 4. **Insufficient evidence.** Use explicit direction from the user or approved project materials. Code can establish what a tool does, not what it should become. With no supported decision, skip and say why. If explicitly asked to draft a vision, identify the open decision for the user. Never write invented goals, template prompts or a guess presented as settled direction.
 

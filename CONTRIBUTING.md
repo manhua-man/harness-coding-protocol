@@ -101,7 +101,9 @@ Use isolated target projects and inspect the actual write set before and after c
 
 | Target | Expected result |
 | --- | --- |
-| A one-job CLI with a clear README purpose | Preserve that owner. No extra vision, design or planning files. |
+| A request to run a throwaway script once | Deliver the requested result. No project initialization or documentation changes by default, whether or not a README exists. |
+| A reused CLI with a clear README purpose | Preserve that owner. No extra vision, design or planning files. |
+| A daily script with only a missing usage example | Address the usage gap when requested. Run frequency alone does not justify a vision. |
 | A readable project with no agreed purpose | Skip direction with a reason. Do not invent users or outcomes. A completely empty directory stops under the existing zero-read rule. |
 | A maintained headless library with approved compatibility trade-offs | A standalone vision may be useful without a design document. |
 | A UI with a settled purpose section | Evaluate design independently. Reuse the purpose section. |

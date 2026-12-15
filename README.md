@@ -46,13 +46,13 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | 项目局部规则目录 | 特定路径或任务适用的规则。 |
 | `README.md` 和现有文档目录 | 使用说明、架构、功能详情和运维手册。功能验证结果以对应详情页为准。 |
 
-**怎么判断要写多深？** 看下一次有分歧时，哪句话能帮助做决定。
+**这次任务结束后，谁还需要依据这段话做什么决定？**
 
-- 一次性脚本在 README 写一两句话就够。例如“给摄影师批量导出小图。保留原片，同名文件不覆盖。”
-- 长期维护的工具或库可以写清兼容承诺、遇到冲突时保留什么，以及怎样验证。小工具一旦涉及原件或用户数据，也要讲清保护边界。
-- 持续演进的产品可以再写目标用户、痛点、定位、长期投入、明确放弃的方向和重审条件。定价试验与版本安排单独维护。
+只写或运行一次性脚本，交付脚本或结果就够了。默认不启动项目初始化，也不额外写 README 或愿景。即使只运行一次，涉及原件的操作也要保护数据。
 
-已有合适说明就引用，缺乏依据就跳过。只有需要反复权衡且现有说明承载不了，或用户明确要求时，才建议独立建文件。详见[选择愿景归属](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner)。
+需要复用或交接时，先看已有说明。只缺运行方法就补用法。只有后续会反复遇到取舍，比如备份遇到同名文件时应该跳过还是覆盖，才值得记录已确认的选择和理由。已有说明足够就沿用，写不清或用户明确要求时再独立建 `VISION.md`。
+
+项目大小和是否收费都不能决定文档深度。完整产品也只写影响决策的内容，定价实验和版本安排另行维护。详见[选择愿景归属](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner)。
 
 初始化从 [产出模板](templates/) 和目标项目证据起草文件。有足够证据时，功能索引和功能页可纳入同一次确认。已有归属优先复用，小项目可用 README 的功能章节。分组方式、证据记录和摘要同步统一按 [功能文档契约](ai-ide/contracts/feature-documentation.md) 处理。
 
@@ -102,13 +102,13 @@ To upgrade in Claude Code, run `/plugin marketplace update harness-coding-protoc
 | The project's scoped rules directory | Rules for particular paths or tasks. |
 | `README.md` and existing docs | Usage, architecture, feature details, and runbooks. The detailed feature page owns its verification results. |
 
-**How much detail helps?** Ask which sentence would settle a real disagreement.
+**After this task, who will use this guidance to make what decision?**
 
-- A one-off script can use a README sentence such as “Export thumbnails for photographers. Preserve originals and never overwrite a file of the same name.”
-- A maintained tool or library can state compatibility promises, trade-offs and how to check them. Protect original inputs and user data at every scale.
-- An evolving product may also need an audience, pain points, positioning, areas of investment, non-goals and reasons to reconsider. Keep pricing experiments and schedules separate.
+For a one-off script, deliver the requested script or result. Skip project initialization, README edits and vision writing by default. Protect original data even for a single run.
 
-Reuse adequate guidance and skip unsupported claims. Propose a separate file when recurring decisions outgrow the description or when the user requests one. See [how init selects an owner](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner).
+For reuse or handoff, check existing guidance first. If the only gap is how to run the tool, document usage. Record approved trade-offs when a decision will recur, such as whether to skip or overwrite a backup with a conflicting name. Reuse an adequate section. Propose `VISION.md` if that section cannot carry the decision or the user explicitly requests a separate file.
+
+Size and commercial status do not determine depth. Even a large product needs only material that guides decisions. Keep pricing experiments and release plans separate. See [how init selects an owner](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner).
 
 Init drafts from the [output templates](templates/) and target-project evidence. It can include an evidence-backed feature index and pages in the same confirmation. It reuses existing owners and can use a README section in a small project. The [feature documentation contract](ai-ide/contracts/feature-documentation.md) defines grouping, verification evidence, and summary updates.
 

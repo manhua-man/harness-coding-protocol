@@ -2,7 +2,7 @@
 
 Use the shortest form that settles a real choice. Write in the project’s language. Remove prompts, unused headings and examples from the result. Only include decisions supported by the user or approved project materials.
 
-For a bounded job, one paragraph in an existing README can be enough.
+Skip this template for one-off tasks. For a recurring release decision, an existing README section can be enough.
 
 > Help release engineers compare two build manifests without changing either input. If an artifact disappears, name the missing file.
 
