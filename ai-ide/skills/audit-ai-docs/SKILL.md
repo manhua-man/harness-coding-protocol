@@ -19,13 +19,13 @@ Use **事** for facts and **法** for working rules. Check **愿** for purpose a
 | Tier | Role | Typical paths |
 |------|------|----------------|
 | 1 · Entry routing | What to read first | `.cursor/rules/*.mdc` |
-| 2 · 法 + 事 | AI truth | `CLAUDE.md`, `AGENTS.md` |
+| 2 · 法 + 事 | Working rules and evidence index | `CLAUDE.md`, `AGENTS.md` |
 | On demand · 愿 / 设 | Direction and design, independently | Resolved purpose owner, `DESIGN.md` where applicable |
 | 3 · Overrides + human docs | Steering; long-form specs | `steering/*.md` or `.kiro/steering/*.md`, `docs/**` |
 
 **Steering path resolution:** If `.kiro/steering/` exists, use it; else `steering/`. If both exist, audit both; index file may be `project.md` or `README.md` inside that folder.
 
-**Conflict rule:** Use 事 for current facts and 法 for working rules. Scoped steering can refine their application. A user-approved direction in any document can guide choices without changing current facts or authorization.
+**Evidence check.** Flag claims that make any AI entry conclusive by itself. Match disputed statements to the right version, configuration and source or observed result. Distinguish stale descriptions from implementation gaps against approved requirements. Preserve valid constraints, identify unverified claims and never treat working code as permission.
 
 ## Locale
 
@@ -174,5 +174,5 @@ When recommending removal or consolidation, identify the simpler counterfactual 
 - **`/enforce-ai-rules`** — convert approved mechanically enforceable rules into compiler checks, typed APIs, linters, CI scripts, or tests (and delete redundant prose afterward)
 - **`/ablate-ai-docs`** — run blinded A/B/C worktree ablations, transcript open-rate audits, and pre-registered pruning on remaining judgment docs
 - **`/revise-ai-docs`** — session incremental write-back (lighter than full audit)
-- **`/update-docs`** — sync human `docs/` with implementation (not AI truth)
-- **`/harness-init`** — first-time or major bootstrap of root truth
+- **`/update-docs`** — sync current behavior in human documentation
+- **`/harness-init`** — initialize project entries

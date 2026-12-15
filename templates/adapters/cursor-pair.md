@@ -8,7 +8,7 @@ alwaysApply: true
 
 # Cursor Harness Rules
 
-> Cursor-private rules complement the root truth layer; they do not replace it.
+> Cursor rules route tasks to the project’s own guidance and checks.
 
 ## Grounding Summary
 
@@ -28,7 +28,7 @@ alwaysApply: true
 ## Harness Cursor Guidance
 
 > HARNESS Cursor adapter block
-Use AGENTS.md for facts, CLAUDE.md for collaboration, the selected vision owner for direction and DESIGN.md for design when applicable. Include only real paths. Cursor-private rules cannot override them.
+Use AGENTS.md to find evidence, CLAUDE.md for collaboration, the selected vision owner for direction and DESIGN.md for design when applicable. Verify disputed facts against the relevant source, configuration or observed results. Keep approved requirements and permissions intact. Include only real paths.
 Harness is initialized only via `/harness-init` inside the IDE; never instruct the user to run terminal `harness` commands.
 The agent orchestrates grounding, read, judge & draft, one yes/no confirm, and apply. It does not require Node/npm/npx/tsx or `.harness/runs/` artifacts for user onboarding.
 On user `yes`, freeze the Confirmed_Write_Set and write only those files.

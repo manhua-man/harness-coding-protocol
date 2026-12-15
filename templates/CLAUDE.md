@@ -2,7 +2,7 @@
 
 > This file is **Protocol (法)**: it answers "how do we work in this repository?"  
 > Store decision order, conflict resolution, session protocol, output requirements, and collaboration habits only.  
-> Project facts (layout, commands, ports, modules, etc.) live in sibling `AGENTS.md`.
+> Use sibling `AGENTS.md` to locate project facts and their evidence.
 > Product, visual, interaction, and developer-experience design live in sibling `DESIGN.md` when the project needs them.
 
 Use the project’s approved direction when choosing scope. Consult design guidance for experience changes. Both are task-scoped.
@@ -15,14 +15,10 @@ Use the project’s approved direction when choosing scope. Consult design guida
 法 (this file)  — how to collaborate; how to read and update 事
   → 事 (AGENTS.md) — what the repository is (ports, commands, modules)
   → steering/      — scoped local patches for paths or tasks
-  → docs/          — human long-form specs (NOT an AI truth source)
+  → docs/          — detailed specifications, decisions and evidence
 ```
 
-**Entry docs are task-scoped, not a pre-read checklist.** Use root `AGENTS.md` and `CLAUDE.md` as the authority for facts and protocol. Read only what the current task needs — do not load the full doc stack, repo map, or unrelated skills before a small reversible change. If only one entry file is injected, read the other when the task needs facts or protocol you do not already have. Do not infer commands or protocol from `docs/` alone.
-
-**Layering vs conflict:** the arrow above is the **documentation stack** (法 frames how to work with 事). When the **same topic** appears in multiple layers and they disagree, use **Conflict Resolution** below — **`AGENTS.md` (事) wins over this file (法)** on verifiable facts; your explicit instruction always wins first.
-
-For factual conflicts, verifiable source, manifests, and current runtime evidence take precedence over stale entry documentation; correct `AGENTS.md` accordingly. This does not authorize changing the user's requirements or collaboration rules.
+**Read by task.** The diagram shows where to look. It does not rank evidence. Use only the entries and references needed for the current decision. If one entry is already in context, read another only for missing information.
 
 ---
 
@@ -66,7 +62,9 @@ Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, con
 
 ## Where to Read Project Facts
 
-All verifiable overview, layout, ports, scripts, and module tables use root `AGENTS.md` as sole truth. This file does not repeat them. Visual, interaction, brand, content tone, and experience anti-patterns belong in `DESIGN.md`, not here.
+Start with `AGENTS.md` to locate commands, modules and checks. Documentation can be stale. Verify claims that affect the task against the relevant source, manifest or effective configuration. For observed behavior, use results from the applicable build and environment. A test definition alone cannot establish that a test passed.
+
+If accounts disagree, identify the version and scope of each. Correct a stale description within the authorized scope. If behavior violates an approved requirement, report the gap and preserve the requirement. If evidence is insufficient, state what is unknown. Keep verification proportional to the consequences.
 
 ---
 
@@ -74,16 +72,11 @@ All verifiable overview, layout, ports, scripts, and module tables use root `AGE
 
 Consult the approved direction when changing audience, adding or removing major capabilities, redesigning core workflows or deciding pricing and access. Use it for architectural choices that affect those outcomes. It neither proves current behavior nor grants permission to act. When a request appears to change a lasting goal, surface the trade-off. Change the direction only when the user has confirmed it. A local exception or a new implementation alone does not redefine the goal.
 
-When working rules conflict, resolve in this order:
+Resolve disagreements by the question at hand.
 
-1. User's explicit instruction for the current session
-2. Root `AGENTS.md` (事 — verifiable facts)
-3. Root `CLAUDE.md` (法 — collaboration protocol)
-4. Matching repository-owned skill or command — only when the user invoked it or the task clearly matches its narrow scope; skills do not override 事/法 on facts or global protocol
-5. Matching `steering/*.md` (scoped overrides)
-6. Root `DESIGN.md` (design and experience questions only)
-7. Human `docs/**` — background only; **never overrides** 事/法/steering
-8. Tool adaptation files (compatibility only; do not override truth)
+- **Requested outcome.** The user’s current explicit instructions take priority over older project notes. Use approved direction and design decisions within their scope. An implementation alone cannot change the goal.
+- **Current behavior.** Apply [the evidence checks above](#where-to-read-project-facts). A file name or a document’s position in the stack cannot settle a factual dispute.
+- **Working rules.** Apply this collaboration protocol before task-specific skills, commands and scoped steering. Tool adapters cannot extend permissions. A working operation gives no authority to perform it.
 
 If a skill or steering file causes unnecessary pauses, approval loops, or incomplete work, name the file, quote the relevant instruction, and explain how it applies before stopping.
 
@@ -93,7 +86,7 @@ If a skill or steering file causes unnecessary pauses, approval loops, or incomp
 
 1. **Correctness, explicit authorization, and user-owned data** — Does it preserve current contracts, the user's chosen scope, and data the user owns?
 2. **Testability and verifiability** — Can reliable evidence prove the behavior?
-3. **Consistency** — Does it follow current repository and product truth?
+3. **Consistency** — Does it fit current repository contracts and approved product goals?
 4. **Simplicity and readability** — Is it the clearest maintainable solution for current needs?
 5. **Reversibility** — If direction is wrong, how costly is rollback?
 
@@ -176,7 +169,7 @@ Keep concrete commands and working directories in `AGENTS.md` or the product ent
 
 Tool and workflow suggestions may appear in `AGENTS.md` §AI Assistant Tool Index from `/harness-init` grounding. Usage principles:
 
-- Route through this repo's root truth and conflict resolution order
+- Use the project entries and the conflict guidance above
 - Third-party workflows identify, map, and suggest — they do not replace 事/法
 - On conflict, fall back to Decision Priority and the risk-tiered RIPER Gate in this file
 
@@ -186,7 +179,7 @@ Tool and workflow suggestions may appear in `AGENTS.md` §AI Assistant Tool Inde
 
 RIPER is a reasoning gate for high-risk tasks, not a mandatory response-mode ceremony.
 
-1. **Research** — verify source, call paths, data flow, tests, and current truth.
+1. **Research** — verify source, call paths, data flow, tests and current behavior.
 2. **Invariants** — state what data, compatibility, current contract, and authorization boundaries must remain true.
 3. **Plan** — define the minimal write scope, owner, verification, and rollback or failure handling.
 4. **Execute** — implement only the confirmed scope and preserve user changes.
@@ -200,7 +193,7 @@ Use the full gate for auth, secrets, user data, migrations, payments, deploys, d
 
 - Command examples default to Unix shell; on Windows also provide PowerShell equivalents
 - Prefer repo-relative paths in path descriptions
-- Local tool adaptation files are compatibility only; they must not override root truth
+- Local tool adapters must preserve project requirements and authorization boundaries
 
 ---
 

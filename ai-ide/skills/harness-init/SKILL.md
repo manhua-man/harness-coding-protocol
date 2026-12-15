@@ -12,7 +12,7 @@ Use this skill for project initialization. A request to write or run a one-off s
 
 **Phase 1 — Ground → Phase 2 — Read → Phase 3 — Judge & Write Drafts → Phase 4 — Show & Confirm → Phase 5 — Apply**
 
-All five phases are agent-native. Do not require Node.js, npm, npx, tsx, a package manager, or a project-local runtime. You read the project, judge what each Root_Truth_File should say, produce Drafts in working memory, ask for one confirmation, and then write only the confirmed targets listed below. Nothing lands on disk until the user types `yes` in Phase 4.
+All five phases are agent-native. Do not require Node.js, npm, npx, tsx, a package manager, or a project-local runtime. You read the project, judge what each project entry should say, produce Drafts in working memory, ask for one confirmation, and then write only the confirmed targets listed below. Nothing lands on disk until the user types `yes` in Phase 4.
 
 Use the supplied project path (`$ARGUMENTS`) when present. Otherwise, use the current working directory.
 
@@ -26,7 +26,7 @@ The allowed targets below are agent-written outputs (no template-only bytes):
 2. `<target>/CLAUDE.md` — collaboration protocol
 3. `<target>/DESIGN.md` — product, visual, interaction, brand, content, or DX design system; conditional, see DESIGN gate below
 4. `<target>/steering/harness-recommendations.md` — local steering overrides; conditional, see steering gate below
-5. **Optional Cursor adapter** (one logical Root_Truth_File, two physical paths) — only when `.cursor/` is already present or the user asks for Cursor rules:
+5. **Optional Cursor adapter** (one logical project entry, two physical paths) — only when `.cursor/` is already present or the user asks for Cursor rules:
    - `<target>/.cursor/rules/harness.mdc`
    - `<target>/.cursor/commands/harness-init.md`
 
@@ -60,7 +60,7 @@ Capture at least:
 - detected automated enforcement: compiler strictness (`tsconfig*.json`), linters (`.eslintrc*`, `biome.json`, `ruff.toml`), CI scripts, pre-commit hooks, and repo invariant tests
 - intended user or caller, agreed outcome, limits and sources of those decisions, if available. Locate existing purpose or vision sections separately from release plans and tentative ideas
 - detected design-surface evidence: UI/frontend/game/documentation site/plugin UI/design system/DX-experience signals, or no such evidence
-- existing Root_Truth_Files and whether they contain harness-managed sections
+- existing project entries and whether they contain harness-managed sections
 - existing assets and product surfaces that should be reused rather than recreated
 - feature groups, existing documentation index/detail owners, status consumers, and uninspected product surfaces
 - current-vs-archive documentation boundaries when the repo contains legacy, recovery, generated, or mirrored docs
@@ -89,7 +89,7 @@ Use `Grounding_Summary` as your sanity floor for everything that follows.
 
 Before reading, tell the user what you are about to do:
 
-> Phase 2: reading existing root-truth files and project evidence...
+> Phase 2: reading existing project entries and project evidence...
 
 ### Read_Budget
 
@@ -122,7 +122,7 @@ Read the relevant [output templates](#output-templates) before drafting. Resolve
 
 Before drafting, tell the user:
 
-> Phase 3: judging actions and drafting root-truth files...
+> Phase 3: judging actions and drafting project entries...
 
 Keep Draft contents internal during Phase 3. Do not print complete `AGENTS.md`, `CLAUDE.md`, `VISION.md`, `DESIGN.md`, `steering/harness-recommendations.md`, or Cursor file Drafts by default. You may print a compact action decision list (`path / action / evidence`) before Phase 4, but full Draft text or diffs are shown only if the user explicitly asks to inspect them.
 
@@ -210,7 +210,7 @@ Long-form material is omitted by default. Do not copy roadmaps, iteration logs, 
 For new `AGENTS.md` and `CLAUDE.md` files, preserve the following concepts from the reference templates even though the final prose is project-adapted:
 
 - `CLAUDE.md (Protocol · 法)` defines how work is done and routes facts to sibling `AGENTS.md` and design/experience decisions to conditional `DESIGN.md`.
-- The layered model is explicit: `法 → 事 → steering → docs`; entry docs are task-scoped rather than a mandatory full pre-read every session, and `docs/` is human background rather than an automatic truth override.
+- Explain `法 → 事 → steering → docs` as task-scoped navigation. No document alone proves current behavior. Preserve the [evidence and conflict guidance](../../../templates/CLAUDE.md#where-to-read-project-facts) in the target language, using local paths only.
 - Core protocol keeps correctness, explicit authorization, user-owned data, and current contracts ahead of optional methods. Preserve **Core Engineering Principles** with five individually addressable third-level headings: Correctness-Constrained KISS; Complexity Must Match Asset Value And Proven Risk; Choose The Boring Solution; YAGNI And Complexity Proof; Fix Root Causes And Preserve Invariants. Translate headings consistently with the resolved locale. Include these default obligations in the protocol draft.
 - Preserve **Requirement Boundary Gate** and its **Simplification Consistency Gate** subsection: requirements precede tests, business/state expansion needs an external anchor, and simplification removes withdrawn structure rather than adding permanent fallbacks. Preserve **Verification Principles**: observable evidence proportional to risk, concrete commands owned by `AGENTS.md`, and honest unrun checks.
 - Preserve completion boundaries, including human-authorized direction and program-owned handling of expected partial states. Do not infer permission to add retries, backfills, cleanup, or durable state from the obligation to complete an authorized task. Use module/file-set single-writer boundaries, **Precise and Relaxed** scope, and distinguish high-risk safeguards from accidental friction.
@@ -231,7 +231,7 @@ When Phase 1 or Phase 2 found repository-owned skills or commands (`**/*SKILL.md
 - In Phase 4, surface flagged skills as **recommended narrowing** — suggest shorter descriptions, router-style root `SKILL.md`, and downstream detail files. Do **not** edit skill files unless the user confirms in Phase 4/5.
 - Do not copy recipe-style step lists from skills into `AGENTS.md`; the tool index routes to named skills only.
 
-### Subtraction signals (existing root truth)
+### Subtraction signals (existing project entries)
 
 When root `AGENTS.md` or `CLAUDE.md` already exists:
 
@@ -264,7 +264,7 @@ When repository-owned skills exist, draft **three-tier** tool tables (mandatory 
 
 - **Cursor pair contract**: `.cursor/rules/harness.mdc` and `.cursor/commands/harness-init.md` must describe the agent-native five-phase flow. They must **not** instruct users or agents to require Node/npm/npx/tsx or `.harness/runs/` for onboarding.
 
-The Cursor pair is one logical Root_Truth_File but two physical paths; both files carry the same Per_File_Action and surface as two summary/write entries.
+The Cursor pair is one logical project entry but two physical paths; both files carry the same Per_File_Action and surface as two summary/write entries.
 
 ### Draft locale
 
@@ -293,7 +293,7 @@ For every Draft, cross-reference it against `Grounding_Summary` and the evidence
 Before Phase 4, review the completed Drafts. Fix every detected issue before showing the summary:
 
 1. Verify every referenced project path exists or is an explicit new document in the same draft write set; verify links and anchors again after apply.
-2. Re-read dynamic facts included in the Draft, such as versions, ports, commands, tool counts, and current capability/status claims.
+2. Check dynamic claims against their sources. Distinguish defaults from effective settings, test definitions from runs and approved requirements from observed behavior. Preserve unresolved discrepancies with their scope. Reject wording that treats an entry file as conclusive evidence.
 3. Do not present roadmap, target design, historical, deprecated, generated, or compatibility-only material as current implementation.
 4. Remove any section that lacks project evidence; do not preserve empty conditional headings.
 5. When current repository evidence defines owners or responsibility boundaries, ensure the Draft preserves them instead of listing directories alone.
@@ -413,7 +413,7 @@ These rules override everything else. Stop and report if you find yourself doing
 | 2 | Writing any file outside the allowed root entries and explicitly resolved direction or feature documentation targets | Out-of-target writes are not authorised by `/harness-init`. The Confirmed_Write_Set enumerates exactly which paths land. |
 | 3 | Calling a third-party LLM API or external service during the run | The IDE_Agent IS the LLM and does the writing in-process. No `openai`, `anthropic`, `claude`, `gpt`, or `llm` clients. |
 | 4 | Synthesising `detection.json` from gathered evidence | User-facing `/harness-init` does not use `detection.json`. Use `Grounding_Summary` internally instead of fabricating detector output. |
-| 5 | Writing any Root_Truth_File before the user answers `yes` in Phase 4 | The write set is confirmed before apply. Pre-yes writes bypass user consent. |
+| 5 | Writing any project entry before the user answers `yes` in Phase 4 | The write set is confirmed before apply. Pre-yes writes bypass user consent. |
 | 6 | Changing existing bytes outside the named `##` sections when the action is `patch-section` (appending a missing section is allowed) | `patch-section` is the safe boundary between user-owned and harness-owned content. Preserves all content outside the target section verbatim. |
 | 7 | Running Node/npm/npx/tsx as a required user onboarding step | `/harness-init` must work through agent file inspection and file writes. Maintainer smoke scripts are separate from the user path. |
 | 8 | Treating plugin-provided or global skills as target-repo installed skills | Keep repository-native commands/scripts, repository-owned AI skills/commands, and recommended external/global tools in separate labelled subsections. External tools may be recommended, but they are not bundled project dependencies. |
@@ -427,11 +427,11 @@ Reporting an anti-pattern that you considered but did not attempt is allowed and
 
 ---
 
-## Markdown layout (root truth files)
+## Markdown layout (project entries)
 
 Root-level `AGENTS.md`, `CLAUDE.md`, `VISION.md` and `steering/*.md` are plain Markdown for agents and human preview — **not** Cursor rule files. `DESIGN.md` may include YAML frontmatter when used for design tokens.
 
-- **Do not** add YAML frontmatter (`---` / `description` / `alwaysApply`) to `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `steering/*.md`. Reserve frontmatter for `DESIGN.md` design tokens and `.cursor/rules/*.mdc` only. Leading `---` blocks confuse many previews when they are unrelated to repo truth.
+- **Do not** add YAML frontmatter (`---` / `description` / `alwaysApply`) to `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `steering/*.md`. Reserve frontmatter for `DESIGN.md` design tokens and `.cursor/rules/*.mdc` only. Leading `---` blocks confuse many previews when they are unrelated to project content.
 - **Tables:** Use only when rows are short. Put a blank line before the table. Separator row must use spaced pipes: `| --- | --- |`, never tight `|---|---|`.
 - **Prefer lists** for Quick Reference, skill indexes, conflict/decision priority, and any cell with long Chinese prose. Ordered lists for ranked rules; bullet lists for paths and tools.
 

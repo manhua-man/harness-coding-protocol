@@ -10,6 +10,8 @@ Follow the layer model in [Audit AI Docs](../audit-ai-docs/SKILL.md), resolved f
 
 **愿** covers approved direction, **事** covers facts, **法** covers working rules and **设** covers design. For direction updates, resolve the [existing owner](../harness-init/SKILL.md#choose-the-direction-owner) before editing. A short purpose in a README can be the owner. Keep unrelated human documentation out of scope.
 
+Check factual corrections against the relevant source, configuration or observed result. If an approved contract and implementation differ, keep the contract and describe the gap. Do not promote a historical run or an unverified claim to current fact.
+
 ## Step 1: Reflect
 
 What would have changed a future decision? (commands, ports, test patterns, module boundaries, recurring tool behavior)

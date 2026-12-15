@@ -18,10 +18,12 @@ Use the entries relevant to the task. Vision and design have independent scopes.
 法 (CLAUDE.md)     — how to collaborate
   → 事 (AGENTS.md) — what the repository is
   → steering/      — scoped local overrides
-  → docs/          — human long-form background (NOT an AI truth source)
+  → docs/          — specifications, decisions and evidence
 ```
 
-**Current facts and working rules** live in `AGENTS.md` and `CLAUDE.md` respectively. Topic-specific overrides live in **`steering/`** (or `.kiro/steering/` when the project uses that layout). **`docs/`** is human background — useful context, but if it conflicts with 事/法, fix the entry docs or the long doc; do not treat `docs/` as authority over `AGENTS.md` / `CLAUDE.md`. **Dual-reader baseline:** every entry doc and `docs/` page must be unambiguous for AI *and* scannable for humans (concise bullets, short tables, no dense walls of text).
+**Use this file as an index.** Check consequential or disputed claims against the relevant source, manifests, active configuration or observations for the version in question. Report gaps between actual and required behavior. Preserve approved goals and authorization boundaries. When evidence is missing, say what remains unverified.
+
+Keep entries and detailed docs easy to scan for both humans and AI. Apply local overrides only within their scope, using the project’s existing `steering/` or `.kiro/steering/` layout when present.
 
 **Engineering tradeoffs** (such as testability and readability) live **only** in **`CLAUDE.md`** — not duplicated here.
 

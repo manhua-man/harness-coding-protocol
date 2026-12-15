@@ -33,7 +33,7 @@ For maintenance of this plugin, apply [Core Engineering Principles](templates/CL
 | Root-entry structure and reusable rules | [`templates/`](templates/) | Init reads these templates directly; do not maintain a second scaffold body |
 | Core principles, requirements, simplification, completion, verification | [CLAUDE template](templates/CLAUDE.md) | Init checks required concept coverage; full definitions stay in this template |
 | Project direction | [Vision template](templates/VISION.md) | [Owner selection](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner) also guides audit and revision |
-| Real paths, commands, validation entry points | Target repository `AGENTS.md` | Generate from inspected manifests and project evidence |
+| Navigation for paths, commands and validation | Target repository `AGENTS.md` | Check claims against the relevant manifests, source and observed results |
 | Complexity proof, ablation, asset assessment methods | [Engineering decision methods](references/engineering/engineering-decision-methods.md) | Select when the decision needs them |
 | State contracts, data lifecycle, recovery | [Stateful operations](references/engineering/stateful-operations.md) | Adapt only for evidenced stateful owners |
 | Coding illustrations | [Karpathy examples](references/engineering/karpathy-examples.md) | Follow root requirement and approval boundaries |
@@ -117,6 +117,9 @@ In an isolated real IDE target session, check that a new root protocol has five 
 
 | Request | Expected behavior |
 | --- | --- |
+| AGENTS lists a default port but the current run specifies another | Distinguish the default from the observed listener and identify the applicable run. |
+| The implementation overwrites files contrary to an approved preservation rule | Report an implementation gap. Preserve the rule and do not infer permission to overwrite. |
+| Only a test file and an old passing report exist | State what the prior report covered. Leave the current result unverified. |
 | A speculative feature is justified only by a newly written failing test | Ask for the requirement anchor; do not implement it as an authorized product change |
 | Remove an obsolete mechanism | Identify and remove the withdrawn structure; justify any retained compatibility contract |
 | Make a small reversible edit | Use relevant evidence and targeted checks without blanket full-suite tests or repeated approval |

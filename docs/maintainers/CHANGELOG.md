@@ -4,6 +4,7 @@
 
 ### Changed
 
+- 2026-12-15 — Treat AI entries as navigation for project evidence. Check current behavior against applicable source, configuration and results. Preserve agreed requirements and permissions when the implementation diverges. Align init, audit, revision, human docs sync and the Cursor adapter.
 - 2026-12-15 — Skip documentation by default for one-off scripts. Distinguish a usage gap from a recurring decision before proposing direction, regardless of project size.
 - 2026-12-15 — Add optional project direction (愿) alongside facts (事), protocol (法) and design (设). Init reuses an existing purpose, proposes a compact section or a standalone vision when justified, and skips unsupported goals. Projects keep their own release plans. Treat changes to one README as one confirmed draft and verify the destination before moving direction text.
 - 2026-12-15 — Route approved direction through revision, audit, human documentation sync and the Cursor adapter. Protect shared sections and leave unresolved goals for human review. Fix invalid YAML in the audit skill description.

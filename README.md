@@ -46,6 +46,8 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | 项目局部规则目录 | 特定路径或任务适用的规则。 |
 | `README.md` 和现有文档目录 | 使用说明、架构、功能详情和运维手册。功能验证结果以对应详情页为准。 |
 
+**文档指路，事实靠查证。** 同一内容可以集中在一处维护，AI 仍要按任务核实关键判断。例如，配置写的是默认端口，当前进程实际监听哪个端口要看启动参数和运行结果。实现偏离已确认的要求时，保留要求并说明差距。能执行某项操作也不代表已获授权。
+
 **这次任务结束后，谁还需要依据这段话做什么决定？**
 
 只写或运行一次性脚本，交付脚本或结果就够了。默认不启动项目初始化，也不额外写 README 或愿景。即使只运行一次，涉及原件的操作也要保护数据。
@@ -101,6 +103,8 @@ To upgrade in Claude Code, run `/plugin marketplace update harness-coding-protoc
 | Design (设) · `DESIGN.md` | Experience, visual, or interaction constraints where applicable. |
 | The project's scoped rules directory | Rules for particular paths or tasks. |
 | `README.md` and existing docs | Usage, architecture, feature details, and runbooks. The detailed feature page owns its verification results. |
+
+**Use docs to find evidence.** Maintain each topic in one place and verify claims that affect the task. A declared default port, for example, may differ from the listener observed after startup overrides. Preserve approved requirements when the implementation diverges and report the gap. The ability to perform an operation conveys no authorization.
 
 **After this task, who will use this guidance to make what decision?**
 
