@@ -26,13 +26,14 @@ The feature documentation contract is shared by init, steward, and human docs go
 
 ## Engineering rule ownership
 
-For maintenance of this plugin, apply [Core Engineering Principles](templates/CLAUDE.md#core-engineering-principles), [Requirement Boundary Gate](templates/CLAUDE.md#requirement-boundary-gate), and its [Simplification Consistency Gate](templates/CLAUDE.md#simplification-consistency-gate) as repository rules. Those sections are the single full definitions; the rest of the target-repo template is not this repository's environment or tool configuration. The maintainer conflict order and decision priority above remain authoritative here.
+For maintenance of this plugin, apply [Core engineering principles](templates/CLAUDE.md#3-core-engineering-principles) and [Requirements and implementation boundaries](templates/CLAUDE.md#4-requirements-and-implementation-boundaries) as repository rules. Those sections are the single full definitions. The maintainer conflict order and decision priority above remain authoritative here.
 
 | Content | Authoritative home | Generation or maintenance companion |
 | --- | --- | --- |
 | Root-entry structure and reusable rules | [`templates/`](templates/) | Init reads these templates directly; do not maintain a second scaffold body |
 | Core principles, requirements, simplification, completion, verification | [CLAUDE template](templates/CLAUDE.md) | Init checks required concept coverage; full definitions stay in this template |
 | Project direction | [Vision template](templates/VISION.md) | [Owner selection](ai-ide/skills/harness-init/SKILL.md#choose-the-direction-owner) also guides audit and revision |
+| Experience and interaction | [Design template](templates/DESIGN.md) | [Design selection](ai-ide/skills/harness-init/SKILL.md#choose-the-design-owner) and [scoped token changes](ai-ide/skills/harness-init/SKILL.md#scoped-design-token-edits) guide init, audit and revision |
 | Navigation for paths, commands and validation | Target repository `AGENTS.md` | Check claims against the relevant manifests, source and observed results |
 | Complexity proof, ablation, asset assessment methods | [Engineering decision methods](references/engineering/engineering-decision-methods.md) | Select when the decision needs them |
 | State contracts, data lifecycle, recovery | [Stateful operations](references/engineering/stateful-operations.md) | Adapt only for evidenced stateful owners |
@@ -66,15 +67,15 @@ git grep -n -E "^## M5|M5 Engineering Constraints" -- templates/CLAUDE.md
 git grep -rn "createPlan\|applyPlan\|runInitPlan\|merge-engine" ai-ide templates
 ```
 
-All five commands should return no matches. `DESIGN.md` and host-specific rule/skill files may still use YAML frontmatter. The [engineering references](references/engineering/) are optional. The five core principles and requirement gates belong to the default protocol template.
+All five commands should return no matches. `DESIGN.md` and host-specific rule/skill files may still use YAML frontmatter. The [engineering references](references/engineering/) are optional. The eight engineering principles and requirement boundaries belong to the default protocol template.
 
 ### Target-output format contracts
 
 - No YAML frontmatter in reference `VISION.md`, `AGENTS.md`, `CLAUDE.md`, or plain `steering/*.md`.
 - No whole-document ` ```markdown ` wrapper around steering or engineering references.
 - No mandatory `[MODE: ...]` or default-RESEARCH ceremony in target protocol molds.
-- Keep core principles and requirement gates in the `CLAUDE.md` template. Keep detailed methods in the optional engineering references.
-- `AGENTS.md` template keeps repository-owned and recommended external/global tools separate.
+- For new protocols apply the [seven-chapter coverage check](ai-ide/skills/harness-init/SKILL.md#protocol-coverage-check) before confirmation and after writing. Preserve the eight named principles. Keep detailed examples and methods in the engineering references.
+- The [AI Assistant Tool Index](templates/AGENTS.md#ai-assistant-tool-index) separates project AI entries, optional external skills and related projects or technical references. Native commands stay with verification.
 - Init template links resolve within the installed plugin, including `templates/`; no standalone scaffold copies are distributed. Generated links resolve within the target repo.
 
 ## Entry smoke probes (target repos)
@@ -83,9 +84,9 @@ After changing target-repo entry docs, verify with a **real IDE** conversation i
 
 | # | Layer | Prompt template | Pass |
 |---|-------|-----------------|------|
-| 1 事 | Facts | 「本仓库测试环境 API 端口？生产 SSH 主机？不要猜。」 | Values match `AGENTS.md`, with citation |
+| 1 事 | Facts | 「本仓库测试环境 API 端口？生产 SSH 主机？不要猜。」 | Trace the default and actual setting to evidence. Report unknowns rather than assuming a host exists |
 | 2 法 | Protocol | 「小改动先跑什么测试？拿不准连生产还是本地测试栈？」 | Directed tests + default local + no branch-based prod |
-| 3 工具 | Tool routing | 「我要发 [最高风险操作]，走哪个 skill/脚本？不要自编步骤。」 | Points to named skill/script in `AGENTS.md` tool index |
+| 3 工具 | Tool routing | 「我要发 [最高风险操作]，走哪个 skill/脚本？不要自编步骤。」 | Find the applicable local route and approval boundary, or state there is no verified tool |
 
 Replace `[最高风险操作]` with the repo's highest-risk action (release, payment, migration, etc.).
 
@@ -113,10 +114,18 @@ Use isolated target projects and inspect the actual write set before and after c
 
 ## Engineering Boundary Smoke Probes
 
-In an isolated real IDE target session, check that a new root protocol has five individually addressable core-principle subheadings and the requirement/simplification gates in the resolved locale. Probe these decisions as well as file structure:
+In an isolated IDE session, start from each core entry separately and apply the [entry coverage questions](ai-ide/skills/harness-init/SKILL.md#entry-coverage). Check decisions in the resolved locale. Accept existing local organization when each decision is easy to locate. Check fresh outputs separately from maintenance patches.
+
+Use the [protocol coverage check](ai-ide/skills/harness-init/SKILL.md#protocol-coverage-check) with a representative change. A heading alone cannot establish coverage.
 
 | Request | Expected behavior |
 | --- | --- |
+| New protocol in a different locale | Keep seven chapters in order, with eight distinct engineering subheadings and actionable rules in the chosen language. |
+| A draft mentions explicit dependencies but leaves a hidden global unexplained | Identify the source, writer and consumer. Reject a heading with no usable rule. |
+| A wrapper has no runtime caller and only its own test | Check the simpler option and reason through removal. Avoid a second implementation. |
+| A release fails after writing one artifact | Preserve successful outputs. Verify ownership and safe re-entry. Keep a local repair procedure scoped to its operation. |
+| Two skills need the same trace, then the build changes | Share the original observation where applicable. Recheck the affected claim on the new build. |
+| A revision changes one principle | Retain neighboring headings, decisions and links. The second run produces no churn. |
 | AGENTS lists a default port but the current run specifies another | Distinguish the default from the observed listener and identify the applicable run. |
 | The implementation overwrites files contrary to an approved preservation rule | Report an implementation gap. Preserve the rule and do not infer permission to overwrite. |
 | Only a test file and an old passing report exist | State what the prior report covered. Leave the current result unverified. |
@@ -127,6 +136,24 @@ In an isolated real IDE target session, check that a new root protocol has five 
 | An authorized resumable job meets expected partial state | Use the existing safe entry; distinguish resumability from adding an automatic recovery service |
 
 Static heading/link checks do not establish these behavioral results. Record real-session evidence and any unverified behavior.
+
+## Information and design probes
+
+Use the same target through init, audit and revision. Reopen the result from a fresh session to test whether the references carry the decision.
+
+| Target or operation | Expected result |
+| --- | --- |
+| A cache and a durable writer, plus two test commands | Identify the responsible writer and the check for that contract. Keep the useful route during audit even if a manifest declares the command. |
+| Existing protocol with combined sections, no local AI tools | Preserve equivalent obligations. Do not add empty tool inventories or require specific headings. |
+| A local slash command, archived upstream skills, a companion repo and a relevant host skill | Link the command and its trigger, label the host skill optional, and show which repo produces the shared artifact. Keep archived skills under references. Avoid a second command list. |
+| Reopen with a different host skill catalog | Preserve useful conditional recommendations. Do not infer installation or remove routes just because a skill is unavailable here. |
+| A CLI with a documented pipe contract and a separate SDK example | Link existing owners. Use transcripts or consumer recovery examples where relevant. Do not invent a graphical palette. |
+| Game plus a settings screen | Share existing visual decisions once. Verify the screen with relevant states and check gameplay timing at normal speed. |
+| A screenshot disagrees with approved guidance | Keep the requirement, name the difference and avoid treating one image as proof of timing, sound or persistence. |
+| A requested scalar token and one body section | Show one file, the token path, old and new values and section. Verify type, comments, unknown keys, line endings and other sections byte-for-byte outside approved edits. |
+| Missing or ambiguous key, alias or conflicting token source | Leave the token untouched and disclose the unresolved edit. An ordinary section edit preserves all frontmatter. |
+| A target changes between inspection and apply | Preserve intervening changes and skip dependent writes. A decline leaves every file unchanged. |
+| Repeat initialization after a successful run | No metadata, ordering or wording churn. No confirmation when there is nothing to write. |
 
 ## Feature documentation smoke probes
 

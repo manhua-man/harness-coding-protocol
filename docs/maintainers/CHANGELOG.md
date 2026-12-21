@@ -4,6 +4,11 @@
 
 ### Changed
 
+- 2026-12-22 — Organize new protocols into seven chapters with eight independently named engineering principles. Check actionable decisions before confirmation and after writing. Preserve useful existing structure during audit and revision. Select recovery guidance from observed state or artifact lifecycles.
+- 2026-12-21 — Restore the AGENTS.md tool index for project AI skills and slash commands, task-specific external recommendations and related technical references. Keep native commands with verification. Check adoption before classifying archived skill files.
+- 2026-12-21 — Align project entry templates, initialization, audit and revision around the decisions a reader must make. Keep routes to owners, commands and checks. Preserve the five engineering principles, authorization, recovery, requirement and verification boundaries without requiring duplicate headings or tool inventories.
+- 2026-12-21 — Reuse approved purpose and experience guidance. Cover UI, game, CLI and API/SDK decisions where relevant. Limit requested design token changes to verified existing YAML scalars, protect unrelated bytes and skip stale drafts. An unchanged initialization needs no approval.
+
 - 2026-12-15 — Treat AI entries as navigation for project evidence. Check current behavior against applicable source, configuration and results. Preserve agreed requirements and permissions when the implementation diverges. Align init, audit, revision, human docs sync and the Cursor adapter.
 - 2026-12-15 — Skip documentation by default for one-off scripts. Distinguish a usage gap from a recurring decision before proposing direction, regardless of project size.
 - 2026-12-15 — Add optional project direction (愿) alongside facts (事), protocol (法) and design (设). Init reuses an existing purpose, proposes a compact section or a standalone vision when justified, and skips unsupported goals. Projects keep their own release plans. Treat changes to one README as one confirmed draft and verify the destination before moving direction text.
@@ -11,6 +16,8 @@
 
 ### Verification
 
+- 2026-12-21 — Isolated agent exercises with simulated approvals covered a CLI with existing guidance, a game with a palette mismatch and a ledger with a read-only snapshot. Verified decline without edits, unchanged repeat initialization, read-only audit, scoped token and body updates, and two focused ledger checks. These exercises did not run a live IDE slash command or establish game behavior.
+- 2026-12-21 — Repository link and template readability checks, five static contracts and Claude Code strict validation passed. An isolated Codex project discovered all eight skills. The general validator still rejects the pre-existing Claude-specific `argument-hint` on init.
 - Claude Code strict validation passed for both manifests and the skill directory. Local Claude Code initialization and Codex project skill discovery exposed all eight entries in isolated environments. The general skill validator does not accept Claude’s existing `argument-hint` field. The remaining fields passed separately.
 - Isolated agent exercises with simulated replies covered two small utilities, a maintained library and an export UI. They tested existing purpose reuse, a standalone vision without UI, design without a separate vision, refusal without edits, two README sections in one write, a read-only audit and a repeated direction update. A fifth fixture kept the original purpose and dependent links intact after a simulated destination failure, then completed the move on retry. Discovery was tested separately from these simulations. No live model was invoked through either host.
 

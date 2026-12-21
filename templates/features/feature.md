@@ -1,6 +1,6 @@
 # [Feature group name]
 
-[Return to feature catalog](<resolved-relative-index-path>)
+[Insert a Markdown link back to the actual feature catalog using the relative path from this page.]
 
 ## Scope and current status
 

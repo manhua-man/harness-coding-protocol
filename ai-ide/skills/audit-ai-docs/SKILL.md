@@ -1,6 +1,6 @@
 ---
 name: audit-ai-docs
-description: Audit AI entries, project direction and feature catalogs. Classify claims, report conflicts and apply only individually approved documentation changes.
+description: Audit project facts, collaboration rules, direction, design and feature catalogs. Report conflicts and apply only individually approved documentation changes.
 allowed-tools: Read, Glob, Grep, Write, Edit
 ---
 
@@ -10,11 +10,11 @@ Audit the target project workspace. Maintain **structured entry documentation** 
 
 Use **事** for facts and **法** for working rules. Check **愿** for purpose and **设** for experience when applicable. Evaluate the roles independently. Missing optional files alone are never a defect.
 
-**This skill edits target-repo entry Markdown, identified purpose sections and scoped feature documentation only after a quality report and explicit user approval.** Files created by a confirmed `/harness-init` run may still be untracked and remain eligible; unknown untracked files are user-owned and out of scope unless the user names them. Prefer updating existing files over duplicates (`Update Before Create`).
+**This skill edits target-repo entry Markdown, identified purpose sections and scoped feature documentation only after a quality report and explicit user approval.** An in-scope entry can be inspected for a read-only report without gaining permission to modify it. Files created by a confirmed `/harness-init` run may still be untracked and remain eligible for approved edits. Exclude unrelated files and preserve unknown untracked content unless the user names it. Update an existing owner before creating a new one.
 
 ## Layer model
 
-**Working rules and facts** follow the **法 → 事 → steering → docs** stack. Check purpose and experience against their own approved sources.
+Use the [entry coverage questions](../harness-init/SKILL.md#entry-coverage) to assess decisions, independent of heading count, file length or which host opened the project. A reader starting at either core entry should be able to reach the applicable constraints, facts and checks. Inspect the relevant links only. Do not run initialization.
 
 | Tier | Role | Typical paths |
 |------|------|----------------|
@@ -29,7 +29,7 @@ Use **事** for facts and **法** for working rules. Check **愿** for purpose a
 
 ## Locale
 
-Same priority as `/harness-init` Draft locale (`ai-ide/skills/harness-init/SKILL.md` § Draft locale):
+During maintenance, preserve the language of the affected section by default.
 
 1. **Explicit user locale instruction this session** — hard override; switch language when the user asks.
 2. Otherwise preserve each file's existing body locale; new bullets match the file being edited and the target repo's entry-doc language.
@@ -41,25 +41,26 @@ Same priority as `/harness-init` Draft locale (`ai-ide/skills/harness-init/SKILL
 
 Locate AI-facing files and existing automated enforcement in the **target workspace** (Glob/Read only):
 
-- `AGENTS.md`, `CLAUDE.md`, existing direction owner (including a purpose section or `VISION.md`), conditional `DESIGN.md`, `.claude.local.md`
+- `AGENTS.md`, `CLAUDE.md`, existing direction owner (including a purpose section or `VISION.md`), the resolved design guidance (including scoped sections and token sources), `.claude.local.md`
 - `.cursor/rules/*.mdc`, `.cursor/commands/`
 - `steering/**/*.md` and/or `.kiro/steering/**/*.md`
-- `packages/**/CLAUDE.md` (monorepo overrides)
+- Applicable nested `AGENTS.md` and `CLAUDE.md` files, including monorepo overrides
 - Existing feature catalog, detailed feature owners, and current status summary; resolve existing paths before considering new ones
-- Repository-owned skills/commands/agents: `**/*SKILL.md`, `.claude/commands/`, `.claude/agents/`, `.claude/workflows/`, `ai-ide/commands/`, `.agents/skills/` (as present)
+- Candidate skills/commands/agents (verify project discovery or explicit adoption before counting archives or examples as active): `**/SKILL.md`, `.claude/commands/`, `.claude/agents/`, `.claude/workflows/`, `ai-ide/commands/`, `.agents/skills/` (as present)
 - Existing automated checks: `tsconfig*.json`, `.eslintrc*`, `biome.json`, `ruff.toml`, CI configs/scripts, and git hook configs
 
-Record for each AI-facing file: path, tier, **byte size**, inclusion scope (`always` / `fileMatch` / `manual` / `skill` / `disabled`), broken links, and skill description length/overlap.
+Record each entry's path, role, byte size, inclusion scope, broken links and relevant skill description overlap. Distinguish unconditional loading from path-matched or on-demand loading. File size alone cannot establish which bytes entered a session. Label estimates and unknowns if the host exposes no size or loading evidence.
 
 ### Phase 2: Quality assessment
 
 Score each file (adapt claude-md-improver rubric):
 
 - **Vision (愿):** follow the [direction decision](../harness-init/SKILL.md#choose-the-direction-owner). Accept a concise tool purpose or a justified skip. Never deduct for absent optional files or unused template headings. Check duplicate owners, guessed goals, proposals shown as commitments and whether the guidance resolves an actual choice. Flag drift for human review. Do not convert a vision into a test of current implementation or erase it as a code restatement.
-- **AGENTS.md:** commands vs manifests (`package.json`, `Cargo.toml`, …), ports, module paths, steering index, honest AI Assistant Tool Index (repository-owned vs external), **routing-not-recipes** (no step-by-step workflows or blanket pre-read/test rules), targeted validation by risk when present
-- **CLAUDE.md:** decision priority once; links to AGENTS; preserves the 愿/事/法/设 division and layered model; no duplicate fact tables; **no blanket "read everything first" or "always run full suite"** unless risk-tiered
-- **Engineering ownership:** root protocol owns core principles, requirement/simplification boundaries, completion, and verification; steering adds scenario methods, `AGENTS.md` owns concrete entry points, and skills own workflows. For newly generated protocol, check separately addressable principle headings; preserve equivalent approved structures in existing projects. Tests cannot create requirements, optional methods cannot disable core obligations, and resumability does not authorize new automatic machinery.
-- **Steering:** inclusion scope (`always` / `fileMatch` / `manual`); overlap with AGENTS/CLAUDE; broken frontmatter; large `always` files that should be `manual` or `fileMatch`
+- **Facts (事):** trace a representative change from public entry to its responsible module, state owner and validation command. Check working directory, manifests, defaults vs overrides, scoped rules and the actual trigger for each gate. Keep native commands at the relevant checks.
+- **[AI Assistant Tool Index](../../../templates/AGENTS.md#ai-assistant-tool-index):** Can a reader find the project skill or slash command, a useful optional external skill and the relevant producer, consumer or upstream reference where supported? Flag missing evidenced routes, archived skills presented as active, unscoped recommendations and repeated command lists. Preserve equivalent labels and useful pointers to archives when removing copied text. A different host catalog alone does not invalidate a recommendation.
+- **Protocol (法):** apply the [protocol coverage check](../harness-init/SKILL.md#protocol-coverage-check) to the actual text. Cite the missing or obscured decision and its practical consequence. A nominal heading with no usable rule is a gap. Preserve the seven chapters and separate engineering headings where present. Accept existing equivalents when decisions remain findable. Avoid cosmetic rewrites. Check shared rules without relying on personal skills.
+- **Design (设):** follow [design selection](../harness-init/SKILL.md#choose-the-design-owner). Check the reader can find the approved interaction, its source and a relevant observation for each affected surface. Compare visual tokens with their owner, game timing with interaction evidence, CLI streams with transcripts or SDK guidance with consumer examples as applicable. Flag invented defaults, duplicate palettes and behavior that conflicts with approved intent. Report missing evidence separately from a demonstrated defect. Do not penalize a non-visual surface for omitting visual sections.
+- **Steering:** verify the local trigger and owner. Keep shared approval, recovery and verification obligations in the protocol. Check inclusion scope (`always` / `fileMatch` / `manual`); overlap with AGENTS/CLAUDE; broken frontmatter; large `always` files that should be `manual` or `fileMatch`
 - **Skills/commands:** short narrow descriptions (target **under ~200 characters**, flag over **~300**); progressive disclosure (router root → deeper docs); overlapping "pick me" descriptions; recipe-style itineraries in root `SKILL.md`; contradictions with AGENTS/CLAUDE on autonomy, approval, reading, testing, or completion
 - **Rule value:** each durable rule has current evidence, an owner/caller, demonstrated recurrence or future decision value, and lower ongoing cost than the problem it prevents
 - **Cursor rules:** index table paths resolvable
@@ -75,11 +76,11 @@ Missing pages may be proposed with concrete paths and evidence; do not force a n
 
 ### Phase 2a: Three-Bucket Claim Classification
 
-Before scoring style or friction, classify every claim/section in the inventoried AI-facing text into one of three buckets. Treat approved goals and their rationale as judgment even when behavior already matches. For a shared owner, audit only the in-scope sections:
+Before scoring style or friction, classify every claim/section in the inventoried AI-facing text into one of three buckets. Treat approved goals, experience decisions and their rationale as judgment even when behavior already matches. Separate a useful route from copied detail. Keep a short pointer when removing it would make a contributor guess the owner, command, environment, risk or check. Classify that selection as judgment and the redundant detail separately. For a shared owner, audit only the in-scope sections:
 
 | Bucket | Criteria | Default Proposal |
 |---|---|---|
-| **Restates code / types / configs** | Describes types, directory layouts, scripts, ports, or behavior already obvious from source, manifests, or schemas; or disabled/vendor/historical logs | **Delete** (or move non-AI logs/tutorials to human `docs/`) |
+| **Restates code / types / configs** | Copies readily available detail without guiding a decision, or embeds disabled, vendor or historical logs | **Delete** (or move non-AI logs/tutorials to human `docs/`) |
 | **Mechanically enforceable** | Can be checked deterministically by ESLint/linter rules, compiler checks, typed APIs, CI scripts, link checkers, or tests | **Enforce first, then delete only the prose the check covers** |
 | **Irreducible judgment call** | Trade-offs, irreversible ops boundaries, business policies, or non-local invariants that static checks cannot hold | **Keep concisely** (or narrow scope) |
 
@@ -102,10 +103,10 @@ Check these axes:
 |------|----------|-------------|
 | **Reading** | "read X before every edit", full repo map pre-read, session-wide doc stack | Task-scoped reading; link routes in AGENTS |
 | **Testing** | blanket "always run CI/full suite" for all edits | Risk-tiered targeted validation in AGENTS |
-| **Approval** | blanket "ask before continuing" for reversible/local work | Ask only before irreversible/production/external actions |
+| **Approval** | blanket "ask before continuing" for reversible/local work | Reuse existing authority and preserve explicit project gates for high-risk changes |
 | **Completion** | stop after plan/partial implementation; RIPER/mode ceremony pulling early stop | Define done in CLAUDE; keep RIPER risk-tiered only |
 | **Skills** | long descriptions, overlapping triggers, recipe-style itineraries | Short when-to-use (under ~200 chars); router root; move detail downstream; merge overlapping skills |
-| **Gates** | review/audit tools listed as mandatory for all commits; flat skill table | Three tiers: mandatory fail-closed / user-invoked ops / on-demand; match `CLAUDE.md` trigger table |
+| **Gates** | review/audit tools listed as mandatory for all commits; flat skill table | Distinguish mandatory checks, user-invoked operations and on-demand tools where applicable. Match the project's actual risk rules |
 | **Duplication** | same topic in AGENTS, CLAUDE, always steering, and skills | One owner per topic; merge or delete duplicates |
 
 Prioritize fixes with the largest practical impact. Do not remove intentional production, payment, migration, auth, or destructive-action safeguards.
@@ -117,17 +118,18 @@ Optional bibliography: [`docs/maintainers/REFERENCES.md`](../../../docs/maintain
 Follow this exact reading order (**`1. Hot vs Cold Executive Summary` -> `2. Autonomy & Friction Findings` -> `3. Action-Grouped Decision Table` -> `4. Confirmation & 3-Stage Handoff`**) so the user reads friction context before approving items. Never place Phase 2b after Phase 3, and do not force directory-byte or byte-weighted-bucket `xychart-beta` charts in pre-edit audits.
 
 1. **Hot vs Cold Executive Summary**:
-   - Present a compact **4–6 row table** separating **Hot auto-injected context** (`always` / `fileMatch` KB and top bloat drivers) from **Cold on-demand / stagnant repo bloat** (`references/` logs, disabled plugins, dead templates), plus exact counts of broken links, accidental friction findings, and `Grep`-verified violation samples.
+   - Present a compact **4–6 row table** separating **Hot auto-injected context** (confirmed always-loaded bytes, plus conditional matches shown separately) from **Cold on-demand / stagnant repo bloat** (`references/` logs, disabled plugins, dead templates), plus exact counts of broken links, accidental friction findings, and `Grep`-verified violation samples.
    - Summarize healthy/passing files by **count only** (do not dump a full-file A–F score table or a multi-line wall of healthy file links), and list rules already covered by existing compiler/linter/CI checks concisely.
 2. **Autonomy & Friction Findings** (before the decision table):
    - Tabulate only **`accidental friction`** findings (`Axis`, `File & Quote`, `Behavioral Effect`, `Minimal Fix`, `Expands Agent Permissions?`).
    - Summarize confirmed **`intentional safeguards`** in one concise sentence.
-   - Surface conflicting goals as unresolved decisions for the user. Do not schedule deletions or choose a new direction on their behalf.
+   - Surface conflicting goals or experience requirements as unresolved decisions for the user. Do not schedule deletions or choose a new direction on their behalf.
 3. **Action-Grouped Per-Item Decision Table (actionable items only)**:
-   - Group **only** actionable items into three sections titled directly by action name (**`Delete`**, **`Narrow`**, **`Handoff to Code Check, Then Delete`** — never label them `Group A / B / C` to avoid confusion with three-bucket labels) with consecutive `#` numbering across sections so the user can approve by section or number. Detail each finding once (never repeat the same item across sections). Do **not** add unchanged `Keep` files as numbered rows; note surviving `Keep` judgment docs in one line as candidates for optional `/ablate-ai-docs`:
+   - Group **only** actionable items by action name (**`Restore missing guidance`**, **`Delete`**, **`Narrow`**, **`Handoff to Code Check, Then Delete`** — never label them `Group A / B / C` to avoid confusion with three-bucket labels) with consecutive `#` numbering across sections so the user can approve by section or number. Detail each finding once (never repeat the same item across sections). Do **not** add unchanged `Keep` files as numbered rows; note surviving `Keep` judgment docs in one line as candidates for optional `/ablate-ai-docs`:
+   - For `Restore missing guidance`, identify the missing decision, the applicable requirement or protocol rule, and the smallest edit to its owner. Classify the proposed claim. Never infer new permissions or demand a heading change alone.
    - Omit empty sections. Use `Claim / Section` for the source location and the evidence column for the current or proposed check owner, execution evidence, and coverage limits of each enforceable candidate.
 
-| # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action (`Delete` / `Narrow` / `Handoff to Code Check, Then Delete`) | Evidence / Spot-Check / Already Enforced By |
+| # | Target File (Bytes) | Claim / Section | Bucket | Proposed Action | Evidence / Spot-Check / Already Enforced By |
 |---|---|---|---|---|---|
 
 4. **Confirmation & 3-Stage Handoff**: for report-only audits or no actionable findings, finish with the result and make no edits or approval request. Otherwise ask the user to choose by group or number (e.g. `approve Delete group`, `#1,#3`, `skip #2`, or `handoff #12-#15`). **No silent writes** — never delete or edit docs without item-level confirmation, and never modify source or lint configs under this `audit-ai-docs` run. State the handoff clearly: approved doc edits stay in `audit-ai-docs`, approved `Mechanically enforceable` items (plus script-level `Bash` dry-run probes) move to [`/enforce-ai-rules`](../enforce-ai-rules/SKILL.md), and optional empirical benchmarking of surviving `Keep` judgment docs moves to [`/ablate-ai-docs`](../ablate-ai-docs/SKILL.md).
@@ -138,7 +140,9 @@ For each user-approved documentation change: target markdown/rule file, one-line
 
 ### Phase 5: Apply (Approved Doc Edits Only)
 
-Edit **only** the user-approved documentation targets within scope. Do not remove prose for an unimplemented "mechanically enforceable" rule until the user confirms the check already exists or confirms removing the prose anyway. Validate changed links, section preservation, and detailed-owner/summary consistency. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
+Edit **only** the user-approved documentation targets within scope. Do not remove prose for an unimplemented "mechanically enforceable" rule until the user confirms the check already exists or confirms removing the prose anyway. Preserve unrelated sections and metadata. Recheck the approved target before editing and leave concurrent changes intact.
+
+Route requests to change design token values to [revision](../revise-ai-docs/SKILL.md) with the identified source and conflict. Audit approval alone cannot authorize token changes. Validate changed links, section preservation, and detailed-owner/summary consistency. Recheck affected protocol decisions after edits, especially when deleting duplicate wording. Stable repository facts belong in **AGENTS**; volatile feature results belong in their detailed feature owners, with short entry routes.
 
 ## Routing learnings (quick reference)
 
@@ -147,10 +151,10 @@ Edit **only** the user-approved documentation targets within scope. Do not remov
 | Approved purpose and trade-offs | Existing purpose section or `VISION.md` |
 | Experience and visual choices | Existing design guidance, when applicable |
 | Commands, ports, layout | `AGENTS.md` |
-| Repository-owned and recommended external tool routing | `AGENTS.md` tool index, with ownership labels |
-| Collaboration, modes, priorities | `CLAUDE.md` |
+| Project AI skills, optional external skills and related technical references | The task-oriented index in `AGENTS.md` |
+| Shared principles, permissions, recovery and verification | `CLAUDE.md` |
 | Stack-specific conventions | Matching steering file |
-| Domain (payment, infra, …) | `manual` steering file |
+| Operation-specific procedure | Existing scoped guidance with a trigger and owner |
 | Feature capability, validation, issues | Resolved feature owner; sync affected catalog/status summary |
 | Long narratives | `docs/` + link from AGENTS |
 

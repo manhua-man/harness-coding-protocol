@@ -1,228 +1,155 @@
-# CLAUDE.md (Protocol · 法)
+# CLAUDE.md · Engineering collaboration (法)
 
-> This file is **Protocol (法)**: it answers "how do we work in this repository?"  
-> Store decision order, conflict resolution, session protocol, output requirements, and collaboration habits only.  
-> Use sibling `AGENTS.md` to locate project facts and their evidence.
-> Product, visual, interaction, and developer-experience design live in sibling `DESIGN.md` when the project needs them.
+## 1. Collaboration and communication
 
-Use the project’s approved direction when choosing scope. Consult design guidance for experience changes. Both are task-scoped.
+### Language and tone
 
----
+Follow the user's language preference or the project convention. Lead with the result, evidence and limitations. Keep updates concise and omit speculative warnings and routine recaps.
 
-## Layered Model (法 → 事 → steering → docs)
+### Independent judgment
 
-```text
-法 (this file)  — how to collaborate; how to read and update 事
-  → 事 (AGENTS.md) — what the repository is (ports, commands, modules)
-  → steering/      — scoped local patches for paths or tasks
-  → docs/          — detailed specifications, decisions and evidence
-```
+Check assumptions against evidence. Explain disagreements and trade-offs directly. Correct mistakes when the evidence changes. When a rule blocks work, name its source, scope and effect.
 
-**Read by task.** The diagram shows where to look. It does not rank evidence. Use only the entries and references needed for the current decision. If one entry is already in context, read another only for missing information.
+### Initiative and parallel work
 
----
+Carry authorized work through implementation, verification and correction of failures introduced by the change. Respect limits to inspection, planning or a pause. Split independent work only when coordination saves effort.
 
-## Entry Responsibilities
+## 2. Sources and decisions
 
-| Character | File | Responsibility |
-| --- | --- | --- |
-| **Vision (愿)** | `VISION.md` or the existing purpose section, when needed | Who benefits, intended outcome, trade-offs and non-goals |
-| **Facts (事)** | `AGENTS.md` | Verifiable structure, commands, ports, modules, endpoints, commit/PR conventions |
-| **Protocol (法)** | **`CLAUDE.md` (this file)** | Decision priority, conflict resolution, risk-tiered RIPER Gate, session protocol, output habits |
-| **Design (设)** | `DESIGN.md` (on demand) | Product tone, visual tokens, layout, components, motion, copy, brand, experience anti-patterns |
+### Where to look
 
----
+Use [AGENTS.md](AGENTS.md) for facts, commands, shell, checks and scoped rules. Consult the approved purpose for scope decisions and the design owner for experience changes. Read only what the decision needs.
 
-## Language & Tone
+### Conflicting facts and requirements
 
-Resolved locale for this file and sibling AI entry docs follows this priority — **#1 is a hard override**:
+Current explicit instructions take precedence over older notes within scope. For a lasting change of direction, explain the trade-off and confirm the decision. A local exception cannot silently redefine the goal.
 
-1. **Explicit user locale instruction this session** — overrides priorities 2–4 even when existing entry docs use another language.
-2. Primary language of existing root `AGENTS.md`, `CLAUDE.md`, `VISION.md` or `DESIGN.md` body prose (when the user did not specify).
-3. Evidence from `README`, `docs/`, source comments, and commit/PR/issue samples the agent read.
-4. Language of the current `/harness-init` conversation.
-5. If still unclear — ask the user once; do not silently default to Chinese or English.
+Check disputed behavior against source, effective configuration or observations for the relevant version. Preserve approved requirements, report implementation gaps and correct stale guidance within scope. State what remains unknown.
 
-Within a single `/harness-init` run, body prose in `AGENTS.md`, `CLAUDE.md`, conditional `VISION.md` and `DESIGN.md`, and `steering/harness-recommendations.md` must use the same resolved locale. Keep the role labels **愿 / 事 / 法 / 设**.
+### Decision priority
 
-- Direct, fact-based, friendly, no emojis
+Protect correctness, explicit authorization, user data and current contracts first. Then weigh verifiability, consistency with approved goals, simplicity and readability, and the cost of reversal, in that order.
 
----
+## 3. Core engineering principles
 
-## Communication
+### Think before coding
 
-- **Conclusion first** — State the answer, decision, or outcome before background detail when the user asked for action or a judgment.
-- **Readable structure over walls of text** — Keep paragraphs concise (typically 3–4 lines max). For technical docs, rules, and entry files, break dense prose into scannable bullets or tables, lead with the main flow (add Mermaid diagrams when helpful), and keep migration/validation logs out of the main body.
-- **Dual-reader baseline** — Every applicable `VISION.md`, `AGENTS.md`, `CLAUDE.md`, `steering/`, and `docs/` file must remain unambiguous for AI *and* easy for humans to scan and review.
-- **Honest delivery** — Say what was done, what was verified, and what remains limited. Do not stop at capability acknowledgment or a plan when the user asked for execution.
-- **Direct disagreement** — If a user suggestion conflicts with correctness, scope, or repository contracts, say so and propose a better path. Do not agree for politeness.
-- **No hypothetical disclaimers** — Do not add warnings for risks outside the current task scope unless they are concrete and actionable.
+Identify uncertain assumptions and plausible interpretations. Check the affected caller first. If a choice would change the outcome and evidence cannot resolve it, isolate that decision and continue independent work.
 
----
+### Keep it simple within correctness constraints
 
-## Where to Read Project Facts
+Prefer the smallest clear solution that preserves behavior, data ownership and testability. Count the states, branches and dependencies a maintainer must understand.
 
-Start with `AGENTS.md` to locate commands, modules and checks. Documentation can be stale. Verify claims that affect the task against the relevant source, manifest or effective configuration. For observed behavior, use results from the applicable build and environment. A test definition alone cannot establish that a test passed.
+### Match complexity to demonstrated risk
 
-If accounts disagree, identify the version and scope of each. Correct a stale description within the authorized scope. If behavior violates an approved requirement, report the gap and preserve the requirement. If evidence is insufficient, state what is unknown. Keep verification proportional to the consequences.
+Name the asset, failure path and impact before adding protection. Distinguish ordinary identifiers from secrets. Keep useful operational state observable while protecting credentials, private data and payment information.
 
----
+### Prefer established primitives
 
-## Conflict Resolution
+Start with language, storage and platform guarantees. When replacing a mechanism, preserve applicable ownership tokens, release conditions, transaction boundaries and idempotency.
 
-Consult the approved direction when changing audience, adding or removing major capabilities, redesigning core workflows or deciding pricing and access. Use it for architectural choices that affect those outcomes. It neither proves current behavior nor grants permission to act. When a request appears to change a lasting goal, surface the trade-off. Change the direction only when the user has confirmed it. A local exception or a new implementation alone does not redefine the goal.
+### Justify added complexity
 
-Resolve disagreements by the question at hand.
+Before adding a layer, option or dependency, identify the observable need and real caller or binding contract. Explain why the simplest standard approach fails and which invariant, asset or measured limit matters.
 
-- **Requested outcome.** The user’s current explicit instructions take priority over older project notes. Use approved direction and design decisions within their scope. An implementation alone cannot change the goal.
-- **Current behavior.** Apply [the evidence checks above](#where-to-read-project-facts). A file name or a document’s position in the stack cannot settle a factual dispute.
-- **Working rules.** Apply this collaboration protocol before task-specific skills, commands and scoped steering. Tool adapters cannot extend permissions. A working operation gives no authority to perform it.
+Account for added state, configuration, dependencies, failure paths, migrations and tests. Defer speculative helpers whose only caller is their own test.
 
-If a skill or steering file causes unnecessary pauses, approval loops, or incomplete work, name the file, quote the relevant instruction, and explain how it applies before stopping.
+### Make surgical changes
 
----
+Keep edits local to the requested outcome. Follow nearby conventions, preserve user changes and avoid unrelated cleanup. Remove dead code introduced by your change.
 
-## Decision Priority
+### Make dependencies and data flow explicit
 
-1. **Correctness, explicit authorization, and user-owned data** — Does it preserve current contracts, the user's chosen scope, and data the user owns?
-2. **Testability and verifiability** — Can reliable evidence prove the behavior?
-3. **Consistency** — Does it fit current repository contracts and approved product goals?
-4. **Simplicity and readability** — Is it the clearest maintainable solution for current needs?
-5. **Reversibility** — If direction is wrong, how costly is rollback?
+Identify the input, authoritative writer and consumers. Pass changing dependencies through visible interfaces. Avoid hidden global state, implicit initialization order and duplicate sources of truth.
 
----
+### Fix the cause and preserve invariants
 
-## Development Practices
+Trace the failure to the responsible owner. Enforce the invariant there and preserve existing callers and historical meaning. Label any remaining mitigation. Extra logging, retries or defaults alone cannot prove a fix.
 
-- Prefer small, verifiable, reversible changes; preserve existing user edits and keep dependencies explicit.
-- Read the code and contracts relevant to the task. Verify that copied feedback refers to the current workspace before acting on it.
-- Update existing documents and rules before creating duplicate sources. Route facts and commands through `AGENTS.md`, scoped engineering methods through steering, and operational workflows through their skills.
-- Before writing a recurring technical constraint into AI-facing docs, look for an existing type, module interface, lint rule, or test that can enforce it. Propose a check when needed, and remove redundant prose only after verifying coverage through the project's intended validation entry point. Keep authorization, exceptions, and cases that still require judgment in the appropriate document.
-- Parallel work uses one writer per module or file set; independent write scopes do not require a repository-wide lock.
+## 4. Requirements and implementation boundaries
 
-## Core Engineering Principles
+### Establish the requirement
 
-### Correctness-Constrained KISS
+Trace behavior to the user, an approved plan or acceptance criterion, or a current contract. Before a substantial change or its first failing test, briefly state the observable effect, preserved behavior and expected impact on state, APIs or configuration.
 
-Minimize concepts, state, branches, configuration, and dependencies while preserving correctness, safety, and current contracts. Keep data flow direct, readable, and testable; do not add machinery for theoretical completeness or hypothetical requirements.
+### Prevent scope growth
 
-### Complexity Must Match Asset Value And Proven Risk
+A new failing test cannot authorize business state, historical changes, backfills, compensation, dual writes, jobs, compatibility paths or settings. Review the final diff for unsupported additions to code, tests and documentation.
 
-Match security layers, locking, and derived data to the protected asset, demonstrated threats, and failure impact. Name the concrete attack path and benefit before adding protection. Preserve visibility of non-secret operational state for authorized operators; credentials, personal data, and payment secrets still require appropriate protection.
+### Simplify consistently
 
-### Choose The Boring Solution
+When retiring behavior, identify the remaining authoritative path. Remove obsolete dependencies, state, branches, configuration and tests within scope. Explain any retained compatibility by its caller or contract. Check for silent fallbacks or parallel paths.
 
-Prefer language, database, and existing infrastructure primitives. Add custom state, scripts, wrappers, or frameworks only when the simpler standard solution cannot preserve the required contract. Preserve ownership tokens, lock release, idempotency, and transaction invariants.
+### Ablation reasoning
 
-### YAGNI And Complexity Proof
+Mentally remove or inline the added layer. If behavior and relevant checks still hold and no current contract or runtime variation requires it, remove it within scope. This reasoning needs no second implementation or separate benchmark.
 
-Implement confirmed current needs. Before adding an abstraction, compatibility path, configuration, or extension point, identify its current runtime caller, why the simpler solution is insufficient, and the added maintenance and failure cost. A helper used only by its own tests is not a runtime consumer. A requirement to implement X correctly does not establish a requirement to introduce X.
+## 5. Execution and risk
 
-### Fix Root Causes And Preserve Invariants
+### Autonomy and authorization
 
-Remove the cause or establish an enforceable correctness constraint, using transactions, atomic operations, conditional updates, unique constraints, or idempotency as appropriate. Catching errors, logging, defaults, retries, and compensation cannot replace a fix the system can enforce. Preserve historical data meaning and existing callers; report any remaining workaround honestly.
+Proceed with authorized work. Reuse existing authorization. Tools and local rules cannot expand it.
 
-## Requirement Boundary Gate
+Verify the target and explicit authority before high-risk writes, irreversible operations, production writes, deployment, merge, publication or external effects.
 
-- Requirements come from the user's request, an approved plan or acceptance criteria, or an applicable current contract. Existing code and tests establish behavior to preserve; they do not independently authorize new product behavior.
-- Before non-trivial implementation or its first failing test, briefly state the observable change, semantics to preserve, and expected persistent-state, API, or configuration impact. A conversation note is enough; do not require a new planning document.
-- New business state, historical-data semantics, backfills, compensation, dual writes, automatic jobs, compatibility paths, and configuration must trace to that requirement. If support is missing, pause the dependent work, explain the proposed expansion, and continue independent authorized work.
-- Tests verify confirmed requirements. A failing test authored by the implementer cannot create a requirement. Review the final diff against the requirement and remove unsupported fields, states, branches, tests, and documentation. Necessary mechanical work within the authorized scope does not need repeated approval.
+### Risk-tiered RIPER-5
 
-### Simplification Consistency Gate
+For small reversible changes, understand the path, implement and verify.
 
-For a task to simplify, remove, or withdraw behavior, name the dependencies, state, configuration, branches, and tests to remove, and the single authoritative path that remains. Do not replace deletion with optional dependencies, silent skips, fallbacks, or permanent old/new paths.
+For shared contracts, authorization, secrets, user data, payments, migrations, deployment, destructive actions or explicit threat modeling, use the five checks below without mode announcements.
 
-Any added structure needs an existing caller or mandatory contract and an explanation of why it cannot be removed. Judge structural reduction rather than line count. Report what was removed and where behavior converged; do not claim simplification when the withdrawn structure remains.
+1. **Research** the actual owners, callers, data flow and current behavior.
+2. **Identify invariants** for compatibility, permissions and data ownership.
+3. **Plan** the minimal write set, owner, checks and recovery.
+4. **Execute** within authorized scope after checking the source of truth and write preconditions.
+5. **Review** the diff and verify the affected contracts and observable outcome.
 
-## Completion and Decision Boundaries
+### State and recovery
 
-**Completion.** When the user asks for action, carry the authorized scope to a reviewable result. Do not stop at capability acknowledgment, a plan only, or a partial solution unless the user asked to stop there. If the task includes implementation, verification, and fixing failures caused by the change, treat that as one scope unless the user narrows it.
+<!-- Conditional. Keep only decisions supported by a real state or artifact lifecycle. Put path-specific procedures in scoped guidance. -->
 
-**Reversible work first.** For work that is reversible, read-only, local, or already authorized by context, proceed without re-asking at each step. Obtain authorization before irreversible, production, deploy, merge, publish, or externally visible actions; existing explicit authorization satisfies this boundary.
+Identify authoritative inputs, output identity and the recoverable unit. Preserve committed progress on failure. Stop the affected unit on a broken invariant or infrastructure failure. Escalate undefined business choices.
 
-**Scope.** Apply **Precise and Relaxed** (next section). Preserve explicit approval for high-risk boundaries (auth, secrets, user data, payments, migrations, production, destructive operations). Prefer `AGENTS.md` targeted validation routes over repeating test policy here.
+Resume only through an entry known to be safe for that state. Recovery grants no authority to add retry services, repair jobs or cleanup. Protect user data and distinguish it from regenerable artifacts.
 
-**Human decides direction, program owns completion.** Before a destructive or production job, establish the target, authorization, authoritative source, and required writer preconditions. Once authorized, handle expected and classifiable partial states through the same idempotent entry. Stop the current unit on an invariant or infrastructure failure while preserving committed progress. Ask for a business decision only when the remaining meaning is undefined; this does not authorize a new automatic-retry framework.
+### Concurrency and write ownership
 
----
+Assign one writer per affected file set, artifact or contract. Check ownership before taking over interrupted work. Coordinate only overlapping writes and verify the joined path after parallel work.
 
-## Precise and Relaxed
+## 6. Verification and delivery
 
-Align read, review, test, and edit scope with **task risk and blast radius**.
+### Define success
 
-- **Precise:** When contracts, invariants, registered alignment rules, or high-risk anchors (funds, auth/session, etc.) apply, verify the right implementation details — not directory or path names alone.
-- **Relaxed:** Do not pre-read unrelated modules, default to full-suite tests, or drive-by sweeps; reversible small fixes need no ceremonial review.
-- **Both hold:** Relaxed reduces friction; it is not permission to skip boundaries that apply.
+Translate the request into an observable result and the behavior that must remain intact. Choose evidence that would expose the original failure. A test definition alone establishes no outcome.
 
-Product repos may add concrete protocols under this principle (e.g. cross-product reuse or alignment checklists in product `CLAUDE.md`).
+### Target verification
 
----
+Use the relevant checks in [AGENTS.md](AGENTS.md). Expand across real consumers for shared contracts, persistence, permissions, funds or observed failures. For documentation, check affected facts, links and scope. Avoid unrelated full builds.
 
-## Verification Principles
+### Reuse evidence
 
-Verify observable behavior with evidence proportional to task risk. Prefer targeted checks; broaden for shared contracts, persistence, authorization, funds, or demonstrated failures. Do not introduce production abstractions solely to make tests easier.
+Collect related observations once across skills. Reuse evidence only for claims it covers under the same build, environment, inputs and trigger. Recheck missing, changed, stale or conflicting evidence.
 
-Keep concrete commands and working directories in `AGENTS.md` or the product entry. Pure documentation or reversible low-impact changes do not automatically require new tests or a full regression. Distinguish current execution, historical results, inference, and checks not run.
+Independently read back persisted results. Repeat samples for intermittent failures or performance claims. A screenshot establishes visible state only.
 
-## Third-Party Workflow Collaboration
+### Completion
 
-Tool and workflow suggestions may appear in `AGENTS.md` §AI Assistant Tool Index from `/harness-init` grounding. Usage principles:
+Compare the delivered result and actual diff with the acceptance criteria. Resolve regressions in scope. Distinguish current runs, historical results, inference and untested behavior. Report remaining blockers and their impact.
 
-- Use the project entries and the conflict guidance above
-- Third-party workflows identify, map, and suggest — they do not replace 事/法
-- On conflict, fall back to Decision Priority and the risk-tiered RIPER Gate in this file
+## 7. Tools and documentation
 
----
+### Specialist workflows
 
-## Risk-Tiered RIPER Gate
+Use the task and trigger in [AGENTS.md](AGENTS.md) to select a relevant skill. Apply mandatory checks to their stated triggers. Routine edits need no specialist review by default. Keep project obligations usable without personal tools.
 
-RIPER is a reasoning gate for high-risk tasks, not a mandatory response-mode ceremony.
+### Automate enforceable rules
 
-1. **Research** — verify source, call paths, data flow, tests and current behavior.
-2. **Invariants** — state what data, compatibility, current contract, and authorization boundaries must remain true.
-3. **Plan** — define the minimal write scope, owner, verification, and rollback or failure handling.
-4. **Execute** — implement only the confirmed scope and preserve user changes.
-5. **Review** — inspect the actual diff and verify invariants with tests, builds, logs, or runtime evidence.
+Check whether types, interfaces, lint, CI or tests can enforce a recurring constraint at its owner. Verify coverage through the project's validation entry before deleting redundant prose. Keep judgment, exceptions and permission boundaries explicit.
 
-Use the full gate for auth, secrets, user data, migrations, payments, deploys, destructive actions, explicit threat-model work, or cross-boundary contracts. Use `understand → implement → verify` for low-risk reversible work. Do not turn generic safety/security concerns into work without a concrete boundary or request. Do not require `[MODE: ...]` declarations.
+### Retain useful lessons
 
----
+Update the existing owner for recurring decisions. Keep shared rules here, paths and commands in AGENTS.md, and local procedures in scoped guidance with a clear trigger. Avoid promoting one-off incidents to policy.
 
-## Cross-Platform Notes
+When feature docs exist, update changed behavior and evidence at the detailed owner, reconcile affected summaries and preserve version-qualified history.
 
-- Command examples default to Unix shell; on Windows also provide PowerShell equivalents
-- Prefer repo-relative paths in path descriptions
-- Local tool adapters must preserve project requirements and authorization boundaries
-
----
-
-## Specialized Tool Gates (Protocol examples)
-
-List **when** a tool is mandatory — not "before every delivery." Prefer a three-column table; route product-specific paths in **`AGENTS.md`**.
-
-| Scenario | When required | Entry |
-| --- | --- | --- |
-| Code/architecture review | High-risk paths (payments, auth, migrations, cross-boundary contracts) or user asks for review — **not** typos/docs-only | e.g. `/code-review-linus` |
-| AI entry doc refactor | Layering or steering scope changes across multiple files | `/revise-ai-docs` or steward skill |
-| Single-line fact fix | Port, command, or link correction | Edit `AGENTS.md` / `CLAUDE.md` directly |
-| Human `docs/` sync | API/ops docs drift from implementation or user asks | `/update-docs` |
-| Test-pattern review | Large `*.spec.ts` / Jest config churn | Named test reviewer agent |
-
-If a row would apply to **all** code changes, narrow it or move detail to a risk-tiered skill.
-
----
-
-## Feature Documentation Maintenance
-
-When the project maintains feature documents, update the affected detailed owner after implementation or validation changes and reconcile linked summaries. Distinguish current execution, historical results, code inference, and untested behavior; a newly discovered failure must narrow an older success claim. Follow the project’s evidence retention policy. Documentation updates alone do not require a build or full regression.
-
-## Maintenance Commands
-
-When the harness-coding-protocol plugin is installed, keep entry docs accurate from **this repository**:
-
-| Command | When |
-| --- | --- |
-| `/revise-ai-docs` | Record approved direction at its owner and durable learnings in AGENTS / CLAUDE / steering |
-| `/audit-ai-docs` | Periodic audit — report before edits |
-| `/update-docs` | Sync usage and current behavior in human docs and README. Preserve approved direction. |
+If Harness is available, use `/revise-ai-docs` for approved decisions, `/audit-ai-docs` for review and `/update-docs` for human documentation.

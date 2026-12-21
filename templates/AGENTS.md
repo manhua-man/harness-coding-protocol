@@ -1,121 +1,63 @@
 # AGENTS.md (Facts · 事)
 
-> This file is **Facts (事)**: it answers "what is this repository?"  
-> Store only verifiable project facts (layout, commands, ports, modules, APIs, commit conventions, etc.).  
-> Collaboration methods, decision priorities, and workflow rules live in sibling `CLAUDE.md`.
+<!-- Draft from the target repository. Replace these prompts with verified answers. Lead with the project, combine related answers, and omit unsupported sections and links. -->
 
-Use the entries relevant to the task. Vision and design have independent scopes. Name an existing owner only when present.
+Describe the current product or service, its technical boundary and the first useful entry point. Name the stack only where it helps someone choose the right code or command.
 
----
+For working rules and approval boundaries, consult [CLAUDE.md](CLAUDE.md) before the relevant decision, including changes to AI guidance.
 
-## AI Entry Documentation (Division of Labor)
+Link the actual purpose owner for scope decisions and the experience owner for design changes, when present. Follow local rules only within their stated scope.
 
-**事 (Facts) vs 法 (Protocol).** This file covers what the repository is. [CLAUDE.md](CLAUDE.md) covers how to work in it. Read `CLAUDE.md` when the task needs collaboration rules, including before recording a new rule or session lesson in AI-facing docs. Read `AGENTS.md` when the task needs project facts.
+## Run and verify
 
-**Conceptual stack (layers, not install docs):**
+Start with the shortest useful route from a fresh checkout. Record the working directory, necessary prerequisites, command and what its result establishes.
 
-```text
-法 (CLAUDE.md)     — how to collaborate
-  → 事 (AGENTS.md) — what the repository is
-  → steering/      — scoped local overrides
-  → docs/          — specifications, decisions and evidence
-```
+Use repository-relative paths. Check commands against manifests, build files, CI or the maintained operations entry. Distinguish a declared command from a successful run.
 
-**Use this file as an index.** Check consequential or disputed claims against the relevant source, manifests, active configuration or observations for the version in question. Report gaps between actual and required behavior. Preserve approved goals and authorization boundaries. When evidence is missing, say what remains unverified.
+| Task or changed contract | Where and what to run | What it checks | Evidence or trigger |
+| --- | --- | --- | --- |
+| [Change or task] | [Working directory and command] | [Observable result or invariant] | [Source or CI condition] |
 
-Keep entries and detailed docs easy to scan for both humans and AI. Apply local overrides only within their scope, using the project’s existing `steering/` or `.kiro/steering/` layout when present.
+<!-- Use real entries only. For a single command a sentence is enough. Include install, development, build, test and targeted checks where applicable. -->
 
-**Engineering tradeoffs** (such as testability and readability) live **only** in **`CLAUDE.md`** — not duplicated here.
+Identify the normal local or disposable environment when established. Distinguish defaults, overrides and observed runtime values. Name any consequential external effects and point to the applicable approval rule. Never include credentials.
 
-| Character | File | Responsibility |
-| --- | --- | --- |
-| **Vision (愿)** | `VISION.md` or the existing purpose section, when needed | Intended outcome, priorities and limits. Consult for scope decisions. |
-| **Facts (事)** | **`AGENTS.md` (this file)** | Layout, commands, ports, modules, endpoints, commit/PR conventions; index `steering/` and `docs/` |
-| **Protocol (法)** | `CLAUDE.md` | Decision priority, conflict resolution, risk-tiered RIPER Gate, collaboration habits and output requirements |
-| **Design (设)** | `DESIGN.md` (on demand) | Product tone, visual tokens, layout, components, motion, copy, brand, and experience anti-patterns |
+## Where changes belong
 
-Body prose language must match the resolved locale in sibling `CLAUDE.md` (see **Language & Tone** there).
+Group by the changes a contributor will make. Connect a capability to its owning module, caller or public entry and the relevant check above. A directory tree is useful only where it helps locate that path.
 
----
+| Capability | Entry → responsible module | Authoritative state or contract | Check |
+| --- | --- | --- | --- |
+| [User action] | [Caller → owner] | [Source of record or interface] | [Relevant task above] |
 
-## Project Overview
+<!-- Replace the table with concise prose for a single path. Avoid repeating commands and exhaustive module inventories. -->
 
-<!-- State the current job and technical boundary. For a single-purpose utility one sentence can suffice. If a separate direction owner exists, link it once in place of repeating its contents. Omit unsupported paths. -->
+Highlight boundaries a reader could plausibly misread. Name the consequence of changing the wrong side and the evidence that resolves the choice.
 
-## Workspace Layout
+- For cached data, identify the durable writer and when the cache refreshes.
+- For a legacy reader, identify which version still depends on it and where new writes go.
+- For displayed results, identify who computes the value and who only renders it.
 
-<!-- List only real directories useful for collaboration, verified by inspecting the target repo. -->
+Keep only distinctions supported by this project.
 
-## Key Technologies
+Include API routes, service dependencies, deployment boundaries, data scale, commit or PR conventions, and compatibility constraints only when evidenced and useful. Keep detailed procedures and historical results at their existing owners.
 
-<!-- Detected stack (filled by Agent Grounding) -->
+## Tools and documentation
 
-<!-- Conditional sections are evidence-driven, not a fixed checklist. Add only when useful:
-Module Architecture, Architecture Contract, Runtime Boundaries, Storage and Truth Boundaries,
-Service Ports, Deployment Boundaries, Targeted Validation, Current Trusted Baseline,
-Data Scale, Configuration and Secrets, or UI/DX Design Surface.
-Never emit an empty conditional heading or generic placeholder. -->
+### AI Assistant Tool Index
 
-## Build, Test & Development Commands
+Keep one easy-to-find index for recurring tasks. Use the project's language. Keep build, run and test commands with their checks in **Run and verify** or beside the affected task. Do not add a native command list here.
 
-<!-- Copy-paste commands verified against the target repo's manifests, Makefile, or CI. -->
+- **Project AI skills and slash commands** — Link the project entry and say when to use it. Identify any scoped requirement or approval boundary. After checking the relevant locations, report a missing project entry in one short line when it clarifies which tools are available. Never infer active use from a filename alone.
+- **Recommended external skills** — Match a concrete project task to a named skill and explain what it can establish or where its coverage ends. Select relevant skills from the host catalog or explicit user or project guidance. Mark them optional and subject to availability. Omit generic suggestions, personal paths and installation lists.
+- **Related projects and technical references** — Name the producer, consumer or upstream source, the shared contract and where to check it. Distinguish current implementation, specification and archived examples. Link local evidence. Identify another checkout by project name and path within that project.
 
-## Quick Reference
+Use only supported categories. A recommendation grants no permission and creates no dependency. Keep the project instructions usable without personal skills.
 
-<!-- Add only concise, verified entries an unfamiliar Agent needs often.
-Do not force API, port, deployment, or environment subsections without evidence. -->
+### Project guidance
 
-## Routing Not Recipes
+Point to applicable nested entry files and local overrides such as `steering/` or `.kiro/steering/`, with their scope. If a feature catalog exists, link its index for implementation locations, verification results and open issues.
 
-This file routes; it does not teach step-by-step workflows.
+Label other useful links by the decision they support and whether they describe current behavior, approved intent or history. Keep changing status, roadmaps, logs and full manuals out of this entry.
 
-- **Do** store verifiable facts, command entry points, ports, module ownership, and where to look next.
-- **Do** state **targeted validation** by risk (see conditional **Targeted Validation** when evidence supports it).
-- **Do** define **safe autonomous zones** when the repo has them — e.g. local disposable fixtures, no production access, rerun affected tests without per-step approval.
-- **Do not** require reading the full doc tree, repo map, or unrelated skills before routine edits.
-- **Do not** duplicate collaboration philosophy, approval policy, or blanket "always test everything" rules that belong in **`CLAUDE.md`** or a narrow skill.
-
----
-
-## Tool and Documentation Routing
-
-### AI Assistant Tool Index (dynamic)
-
-> Generated by `/harness-init` **Agent Grounding** from existing stacks, AI tool traces, and repo evidence.
-> Keep repository-native commands/scripts, repository-owned AI skills/commands, and recommended external/global tools separate.
-
-#### Repository-native commands and scripts
-
-List executable commands and scripts declared by manifests, CI, or authoritative ops docs. Route each task to the narrowest useful entry and name its evidence source.
-
-#### Repository-owned AI skills and commands
-
-List Skill, command, and workflow files that physically exist in this repository. If none exist, state that explicitly.
-
-For each skill: keep the **description short and narrow** (when to use, not "use for anything touching X"); prefer a root skill file as a **router** to deeper docs/scripts; avoid overlapping "pick me" descriptions across skills.
-
-When the repository has review, ops, or audit skills, index them in **three tiers** (locale-matched headings):
-
-| Tier | When to list | Examples |
-| --- | --- | --- |
-| **Mandatory gates (fail-closed)** | Code change hits an irreversible or high-asset boundary | migrations, payments/auth, secrets |
-| **User-invoked production ops** | Real production side effects; user names the task | deploy, patrol, gift codes, settlement |
-| **On-demand tools** | Architecture/performance review; user or PR asks | module boundary, capacity, lint-style audits |
-
-Do **not** flatten all skills into one table that reads like "run before every commit."
-
-#### Recommended external / global tools
-
-Include only tools explicitly selected by the user, routed by authoritative project docs, or intentionally preserved from the active IDE catalog. Label them as not bundled and availability-dependent; do not claim they are installed project dependencies.
-
-_The agent inserts project-specific routing tables here in Phases 2–3 based on Grounding_Summary and read evidence._
-
-### Documentation Routes
-
-When a feature catalog exists or is generated, link its resolved index as the route to capability groups, implementation locations, validation results, and open issues. Detailed results live with feature owners; keep volatile status out of this file.
-
-Link only long-form documents an unfamiliar Agent needs as an authority or navigation entry. Label each as current truth, target design, or historical material when that distinction matters. Omit everything else; do not copy roadmaps, iteration logs, historical validation snapshots, full design/release manuals, large test output, fast-changing runtime status, or sensitive credentials into this file.
-
-Include scoped `steering/` links only when real overrides exist. Steering supplements root facts/protocol; it does not duplicate them.
-
----
+For a disputed or consequential claim, check the applicable source, configuration or observation. Preserve approved requirements when behavior differs and identify what remains unverified.

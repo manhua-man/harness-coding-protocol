@@ -11,7 +11,7 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | 能力 | 入口 | 何时用 |
 | --- | --- | --- |
 | AI 入口管理 | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | 首次建立或重置入口。读取项目证据，起草并展示文件清单，经一次确认后应用。 |
-| AI 入口管理 | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | 记录已经确认的方向，或把可复用经验写回现有入口。 |
+| AI 入口管理 | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | 更新项目事实、已确认的取舍、体验规范或可复用的协作经验。 |
 | AI 入口管理 | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | 审计整套 AI 入口和相关功能目录（含字节盘点、三分类与逐项确认表）。先报告，再按授权修改文档。 |
 | 规则代码化 | [`/enforce-ai-rules`](ai-ide/skills/enforce-ai-rules/SKILL.md) | 把可机械检查的规则转为编译器检查、强类型 API、Linter、CI 或测试，验证后再删冗余散文。 |
 | 实证消融评测 | [`/ablate-ai-docs`](ai-ide/skills/ablate-ai-docs/SKILL.md) | 在隔离 worktree 上跑 A/B/C 盲测与转录打开率审计，用预注册规则淘汰未赢回上下文成本的文档。 |
@@ -40,13 +40,19 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 | 位置 | 内容 |
 | --- | --- |
 | 愿 · [VISION.md](templates/VISION.md) 或现有用途说明 | 为谁做、希望达成什么、冲突时优先保住什么。 |
-| 事 · `AGENTS.md` | 可核实的项目事实、命令、模块和资料入口。 |
-| 法 · `CLAUDE.md` | 协作规则、决策优先级、授权和验证。 |
-| 设 · `DESIGN.md` | 按项目需要记录体验、视觉或交互约束。 |
+| 事 · [AGENTS.md](templates/AGENTS.md) | 从任务找到入口、负责模块、状态来源和对应的验证命令。 |
+| 法 · [CLAUDE.md](templates/CLAUDE.md) | 协作规则、决策优先级、授权和验证。 |
+| 设 · [DESIGN.md](templates/DESIGN.md) 或已有体验规范 | 记录界面、游戏、命令行或 API 使用中的关键体验取舍与核验方式。 |
 | 项目局部规则目录 | 特定路径或任务适用的规则。 |
 | `README.md` 和现有文档目录 | 使用说明、架构、功能详情和运维手册。功能验证结果以对应详情页为准。 |
 
 **文档指路，事实靠查证。** 同一内容可以集中在一处维护，AI 仍要按任务核实关键判断。例如，配置写的是默认端口，当前进程实际监听哪个端口要看启动参数和运行结果。实现偏离已确认的要求时，保留要求并说明差距。能执行某项操作也不代表已获授权。
+
+**从一次具体改动检查入口是否有用。** 例如修改导出功能，先从 `AGENTS.md` 找到负责写文件的模块和测试，再从 `CLAUDE.md` 核对是否允许覆盖已有文件。若 README 已约定管道输出格式，就直接引用该节。无需为相同约定再建一份设计文档。
+
+新建的 [CLAUDE.md](templates/CLAUDE.md) 按协作、决策、工程原则、需求边界、风险、验证和维护分为七章。八项工程原则分别设标题。只有项目确实需要处理状态或交付产物时，才写恢复规则。具体操作步骤放在对应的局部规则中。
+
+初始化、更新和审计共用[同一组判断问题](ai-ide/skills/harness-init/SKILL.md#entry-coverage)。保留能帮助下一次判断的信息，已有等效内容可沿用原结构。所有目标都无需改动时，初始化直接报告结果。
 
 **这次任务结束后，谁还需要依据这段话做什么决定？**
 
@@ -69,7 +75,7 @@ An IDE plugin for establishing and maintaining AI entry docs and keeping human d
 | Capability | Entry | When to use it |
 | --- | --- | --- |
 | AI entry management | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | Set up or reset entry docs. Read project evidence, present the proposed files, and apply after one confirmation. |
-| AI entry management | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | Record a confirmed direction or a reusable lesson in the relevant entry. |
+| AI entry management | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | Update facts, approved direction, design decisions or durable working rules at their existing owners. |
 | AI entry management | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | Audit AI entry docs and feature catalogs (byte inventory, three-bucket classification, per-item user table). |
 | Rule-to-code enforcement | [`/enforce-ai-rules`](ai-ide/skills/enforce-ai-rules/SKILL.md) | Convert enforceable rules into compiler checks, typed APIs, linters, CI scripts, or tests, then prune prose. |
 | Empirical ablation eval | [`/ablate-ai-docs`](ai-ide/skills/ablate-ai-docs/SKILL.md) | Run blinded A/B/C worktree ablations and transcript open-rate audits against a pre-registered prune rule. |
@@ -98,13 +104,19 @@ To upgrade in Claude Code, run `/plugin marketplace update harness-coding-protoc
 | Location | Content |
 | --- | --- |
 | Vision (愿) · [VISION.md](templates/VISION.md) or an existing purpose section | Who benefits, intended outcome and trade-offs. |
-| Facts (事) · `AGENTS.md` | Verifiable project facts, commands, modules, and pointers to detailed sources. |
-| Protocol (法) · `CLAUDE.md` | Collaboration, decision priorities, authorization, and verification. |
-| Design (设) · `DESIGN.md` | Experience, visual, or interaction constraints where applicable. |
+| Facts (事) · [AGENTS.md](templates/AGENTS.md) | Find the responsible module, state owner and checks. The [tool index](templates/AGENTS.md#ai-assistant-tool-index) connects tasks to project AI skills, optional external skills and related technical sources. |
+| Protocol (法) · [CLAUDE.md](templates/CLAUDE.md) | Collaboration, decision priorities, authorization, and verification. |
+| Design (设) · [DESIGN.md](templates/DESIGN.md) or existing guidance | Experience decisions and checks for the relevant UI, game, CLI or API. |
 | The project's scoped rules directory | Rules for particular paths or tasks. |
 | `README.md` and existing docs | Usage, architecture, feature details, and runbooks. The detailed feature page owns its verification results. |
 
 **Use docs to find evidence.** Maintain each topic in one place and verify claims that affect the task. A declared default port, for example, may differ from the listener observed after startup overrides. Preserve approved requirements when the implementation diverges and report the gap. The ability to perform an operation conveys no authorization.
+
+**Try one real change.** For an export change, use `AGENTS.md` to locate the writer and its tests, then consult `CLAUDE.md` for overwrite permissions. If the README already defines piped output, link that section instead of duplicating it in a design document.
+
+New [protocols](templates/CLAUDE.md) have seven chapters and eight separately named engineering principles. Include recovery decisions for actual state or artifact lifecycles. Keep operation-specific procedures in scoped guidance.
+
+Initialization, revision and audit share the same [decision questions](ai-ide/skills/harness-init/SKILL.md#entry-coverage). Preserve useful guidance and equivalent structures. When all targets are unchanged, initialization reports the result without requesting approval.
 
 **After this task, who will use this guidance to make what decision?**
 
