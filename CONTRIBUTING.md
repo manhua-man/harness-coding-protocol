@@ -55,6 +55,8 @@ Do not copy `servers`-specific Redis, NestJS, database migration, authentication
 
 No `package.json`, no headless smoke scripts, no in-repo GitHub Actions regression for init.
 
+For global changes, exercise preview, first adoption with existing preferences, a single-host update, a no-op repeat and malformed markers in an isolated home. Check unrelated files, backups, host-specific skill routing and the separation from project initialization.
+
 ### Static contract checks
 
 Before IDE smoke:
@@ -188,6 +190,7 @@ Static checks do not establish these behavioral passes. Record actual IDE result
 
 | Topic | Path |
 |-------|------|
+| User-wide instructions | [Harness Global](ai-ide/skills/harness-global/SKILL.md) and its [starter](ai-ide/skills/harness-global/assets/core.md) |
 | Init procedure | [`ai-ide/skills/harness-init/SKILL.md`](ai-ide/skills/harness-init/SKILL.md) |
 | Incremental maintenance | [Revise AI Docs](ai-ide/skills/revise-ai-docs/SKILL.md) |
 | AI entry audit | [Audit AI Docs](ai-ide/skills/audit-ai-docs/SKILL.md) |

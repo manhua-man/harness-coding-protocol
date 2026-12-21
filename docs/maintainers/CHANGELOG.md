@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 2026-12-22 — Add an independent `harness-global` entry for shared user instructions with per-host adaptation, preview, scoped updates and private backups. Keep project initialization separate.
+
 ## 2.7.0 — 2026-12-22
 
 ### Changed

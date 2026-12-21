@@ -1,7 +1,7 @@
 {
   "name": "harness-coding-protocol",
-  "description": "Bootstrap, maintain, and audit project AI entry docs, and keep human documentation aligned with implementation.",
-  "version": "2.7.0",
+  "description": "Manage global collaboration preferences, project AI entries and implementation-backed documentation.",
+  "version": "2.8.0",
   "author": {
     "name": "ManHua"
   },
@@ -18,6 +18,7 @@
   ],
   "skills": [
     "./ai-ide/skills/harness-init",
+    "./ai-ide/skills/harness-global",
     "./ai-ide/skills/revise-ai-docs",
     "./ai-ide/skills/audit-ai-docs",
     "./ai-ide/skills/enforce-ai-rules",

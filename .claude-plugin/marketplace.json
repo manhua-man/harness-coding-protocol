@@ -4,8 +4,8 @@
     "name": "ManHua"
   },
   "metadata": {
-    "description": "IDE plugin for project AI entry docs and human documentation governance.",
-    "version": "2.7.0"
+    "description": "IDE plugin for user-wide preferences, project AI entries and documentation governance.",
+    "version": "2.8.0"
   },
   "plugins": [
     {
@@ -14,13 +14,14 @@
         "source": "url",
         "url": "https://github.com/manhua-man/harness-coding-protocol.git"
       },
-      "description": "Initialize, maintain, and audit AI entry docs. Sync human docs with implementation or audit a documentation corpus.",
-      "version": "2.7.0",
+      "description": "Manage global preferences and project AI entry docs. Sync human docs with implementation or audit a documentation corpus.",
+      "version": "2.8.0",
       "author": {
         "name": "ManHua"
       },
       "keywords": [
         "harness-init",
+        "harness-global",
         "ide-first",
         "root-truth",
         "claude-adapter",

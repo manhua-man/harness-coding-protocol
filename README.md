@@ -1,6 +1,6 @@
 # Harness Coding Protocol
 
-IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按实现维护人类文档。
+IDE 插件，分别管理跨项目的个人协作偏好、项目 AI 入口和面向读者的文档。
 
 **[中文](#中文)** · **[English](#english)**
 
@@ -10,6 +10,7 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 
 | 能力 | 入口 | 何时用 |
 | --- | --- | --- |
+| 全局协作 | [`/harness-global`](ai-ide/skills/harness-global/SKILL.md) | 预览、初始化或更新 Codex、Claude Code、Gemini 的用户级规范。 |
 | AI 入口管理 | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | 首次建立或重置入口。读取项目证据，起草并展示文件清单，经一次确认后应用。 |
 | AI 入口管理 | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | 更新项目事实、已确认的取舍、体验规范或可复用的协作经验。 |
 | AI 入口管理 | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | 审计整套 AI 入口和相关功能目录（含字节盘点、三分类与逐项确认表）。先报告，再按授权修改文档。 |
@@ -32,6 +33,12 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 其他宿主按各自的插件或技能发现规则接入。初始化可按需生成目标项目的 Cursor 规则和命令。目标项目可以直接使用插件，铺底过程只需 IDE 的读取与写入能力。
 
 升级 Claude Code 安装时，依次运行 `/plugin marketplace update harness-coding-protocol` 和 `/plugin update harness-coding-protocol@harness-coding-protocol`。
+
+### 跨项目的个人协作规范
+
+用 `/harness-global preview all` 查看差异，用 `/harness-global apply codex gemini` 只更新指定宿主。Claude Code 插件命令加 `/harness-coding-protocol:` 前缀。安装插件和运行项目命令都不会自动改写全局文件。
+
+首次使用可指定已有的个人底稿，或从[八章模板](ai-ide/skills/harness-global/assets/core.md)建立一份。以后维护这份底稿，再按需同步。工具、技能和权限按宿主核对。更新前备份，保留管理区外的个人规则。个人底稿可以单独用 Git 或 OneDrive 管理。
 
 ### 目标项目的文档
 
@@ -68,12 +75,13 @@ IDE 插件，用于在目标项目里建立和维护 AI 协作入口，以及按
 
 ## English
 
-An IDE plugin for establishing and maintaining AI entry docs and keeping human documentation aligned with the implementation in a target project.
+An IDE plugin for user-wide preferences, project AI entries and implementation-backed documentation.
 
 ### Choose an entry
 
 | Capability | Entry | When to use it |
 | --- | --- | --- |
+| Global preferences | [`/harness-global`](ai-ide/skills/harness-global/SKILL.md) | Preview, initialize or update user-wide instructions for Codex, Claude Code and Gemini. |
 | AI entry management | [`/harness-init`](ai-ide/skills/harness-init/SKILL.md) | Set up or reset entry docs. Read project evidence, present the proposed files, and apply after one confirmation. |
 | AI entry management | [`/revise-ai-docs`](ai-ide/skills/revise-ai-docs/SKILL.md) | Update facts, approved direction, design decisions or durable working rules at their existing owners. |
 | AI entry management | [`/audit-ai-docs`](ai-ide/skills/audit-ai-docs/SKILL.md) | Audit AI entry docs and feature catalogs (byte inventory, three-bucket classification, per-item user table). |
@@ -96,6 +104,12 @@ Open the target project and run `/harness-coding-protocol:harness-init` for firs
 Other hosts use their own plugin or skill discovery. Init can generate Cursor rules and a command in the target project when needed. Bootstrap uses the IDE's ordinary file access.
 
 To upgrade in Claude Code, run `/plugin marketplace update harness-coding-protocol` and then `/plugin update harness-coding-protocol@harness-coding-protocol`.
+
+### Personal preferences across projects
+
+Use `/harness-global preview all` to compare hosts or `/harness-global apply codex gemini` to update just those two. Prefix plugin commands with `/harness-coding-protocol:` in Claude Code. Installation and project commands leave user-wide instructions alone.
+
+Choose a personal source or seed one from the [eight-section starter](ai-ide/skills/harness-global/assets/core.md). Maintain that source once and apply it on demand. Check tools, skills and permissions per host. Back up changes and preserve local rules outside the managed block. The personal source can live separately in Git or OneDrive.
 
 ### Target project docs
 
