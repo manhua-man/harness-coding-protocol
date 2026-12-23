@@ -53,7 +53,7 @@ Step 1 — Grounding: establish stacks, frameworks, and AI tool traces from repo
 Step 2 — Read & Judge: inspect relevant owners, reuse concise purpose sections, evaluate vision and design independently, and check evidence, section boundaries and nonempty drafts.
 Step 3 — Draft & Confirm: group by physical file and name the exact sections. Preserve metadata.
 For a new CLAUDE.md, follow the seven chapters of the Harness protocol template. Keep all eight engineering principles under separate subheadings. Check the actual decisions before confirmation and after writing. Preserve equivalent existing sections.
-In the AGENTS.md tool index, separate project AI skills and slash commands, optional external skills matched to tasks, and related projects or technical references. Check activation before counting archived examples. Keep native commands with their checks.
+Where useful, link project AI entries, optional recommendations and references by task in AGENTS.md. Skip empty categories. Check activation before presenting a skill or team as available. Keep native commands with their checks.
 
 For explicitly requested DESIGN.md token edits, verify the unique existing scalar, type and source. Show the exact path and old → new value. Preserve comments, formatting and unrelated bytes. Skip ambiguous or unverifiable edits.
 

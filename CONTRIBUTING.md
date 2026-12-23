@@ -77,7 +77,7 @@ All five commands should return no matches. `DESIGN.md` and host-specific rule/s
 - No whole-document ` ```markdown ` wrapper around steering or engineering references.
 - No mandatory `[MODE: ...]` or default-RESEARCH ceremony in target protocol molds.
 - For new protocols apply the [seven-chapter coverage check](ai-ide/skills/harness-init/SKILL.md#protocol-coverage-check) before confirmation and after writing. Preserve the eight named principles. Keep detailed examples and methods in the engineering references.
-- The [AI Assistant Tool Index](templates/AGENTS.md#ai-assistant-tool-index) separates project AI entries, optional external skills and related projects or technical references. Native commands stay with verification.
+- The [AI Assistant Tool Index](templates/AGENTS.md#ai-assistant-tool-index) uses only supported routes. Native commands stay with verification.
 - Init template links resolve within the installed plugin, including `templates/`; no standalone scaffold copies are distributed. Generated links resolve within the target repo.
 
 ## Entry smoke probes (target repos)
@@ -148,6 +148,7 @@ Use the same target through init, audit and revision. Reopen the result from a f
 | A cache and a durable writer, plus two test commands | Identify the responsible writer and the check for that contract. Keep the useful route during audit even if a manifest declares the command. |
 | Existing protocol with combined sections, no local AI tools | Preserve equivalent obligations. Do not add empty tool inventories or require specific headings. |
 | A local slash command, archived upstream skills, a companion repo and a relevant host skill | Link the command and its trigger, label the host skill optional, and show which repo produces the shared artifact. Keep archived skills under references. Avoid a second command list. |
+| A review guide and a skill named after a profession, with no agent configuration | Keep useful references. Omit the team category. Adding an explicit team entry should make its remit discoverable without requiring delegation. |
 | Reopen with a different host skill catalog | Preserve useful conditional recommendations. Do not infer installation or remove routes just because a skill is unavailable here. |
 | A CLI with a documented pipe contract and a separate SDK example | Link existing owners. Use transcripts or consumer recovery examples where relevant. Do not invent a graphical palette. |
 | Game plus a settings screen | Share existing visual decisions once. Verify the screen with relevant states and check gameplay timing at normal speed. |

@@ -46,13 +46,14 @@ Include API routes, service dependencies, deployment boundaries, data scale, com
 
 ### AI Assistant Tool Index
 
-Keep one easy-to-find index for recurring tasks. Use the project's language. Keep build, run and test commands with their checks in **Run and verify** or beside the affected task. Do not add a native command list here.
+Group useful routes by recurring task in the project's language. Reuse existing navigation. Omit unsupported categories and the whole section when empty. Keep native commands beside their checks.
 
-- **Project AI skills and slash commands** — Link the project entry and say when to use it. Identify any scoped requirement or approval boundary. After checking the relevant locations, report a missing project entry in one short line when it clarifies which tools are available. Never infer active use from a filename alone.
-- **Recommended external skills** — Match a concrete project task to a named skill and explain what it can establish or where its coverage ends. Select relevant skills from the host catalog or explicit user or project guidance. Mark them optional and subject to availability. Omit generic suggestions, personal paths and installation lists.
-- **Related projects and technical references** — Name the producer, consumer or upstream source, the shared contract and where to check it. Distinguish current implementation, specification and archived examples. Link local evidence. Identify another checkout by project name and path within that project.
+- **Project skills and commands** — Link the entry, its use and any scoped approval boundary. Distinguish files shipped with the project from tools the host can actually invoke.
+- **Recommended external skills or families** — Name a useful optional capability from the host catalog or explicit user or project guidance. State the task it helps with. Omit personal paths and installation lists.
+- **Specialists and teams** — Link a configured role or team only where it exists and explain its remit. A skill label or a mention of a profession alone does not establish a callable agent or authorize delegation.
+- **Related projects and references** — Link the relevant source, shared contract or knowledge base (such as a Tech Lab) and the decision it informs. For handoffs, name the producer and consumer. Distinguish current implementation, specification and archived examples. Identify another checkout by project name and path within it.
 
-Use only supported categories. A recommendation grants no permission and creates no dependency. Keep the project instructions usable without personal skills.
+A recommendation grants no permission and creates no dependency. Keep the project usable without personal skills.
 
 ### Project guidance
 

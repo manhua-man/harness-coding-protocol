@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 2026-12-24 — Map user and project guidance. Allow project navigation to include configured specialists, teams and knowledge bases where useful. Omit empty categories and distinguish recommendations from host availability.
+
 - 2026-12-22 — Add an independent `harness-global` entry for shared user instructions with per-host adaptation, preview, scoped updates and private backups. Keep project initialization separate.
 
 ## 2.7.0 — 2026-12-22

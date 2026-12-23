@@ -40,6 +40,30 @@ IDE 插件，分别管理跨项目的个人协作偏好、项目 AI 入口和面
 
 首次使用可指定已有的个人底稿，或从[八章模板](ai-ide/skills/harness-global/assets/core.md)建立一份。以后维护这份底稿，再按需同步。工具、技能和权限按宿主核对。更新前备份，保留管理区外的个人规则。个人底稿可以单独用 Git 或 OneDrive 管理。
 
+### 全局与项目如何分工
+
+下面展示信息可以放在哪里。沿用项目已有结构，只保留有用的入口。
+
+```text
+用户级规范（按宿主使用 AGENTS.md、CLAUDE.md 或 GEMINI.md）
+├── 跨项目协作原则与个人偏好
+└── 能力选择方法与常用工具偏好
+
+项目
+├── AGENTS.md    当前工程事实、模块入口、构建与验证方式
+│   ├── 产品方向、设计与详细文档的入口
+│   └── AI 能力与资料（按需）
+│       ├── 项目自带的技能和命令
+│       ├── 推荐的外部技能或技能族
+│       ├── 已配置的专家角色或团队
+│       └── 相关工程、专业知识库（如 Tech Lab）或参考资料
+├── CLAUDE.md    项目协作约定
+├── VISION.md    产品愿景与取舍（也可复用已有说明）
+└── DESIGN.md    体验与设计约束（按需）
+```
+
+[项目能力索引](templates/AGENTS.md#ai-assistant-tool-index)中的每一类都可省略。项目可自带技能，也可按任务推荐外部能力，无需全局安装。仓库中有文件、文档推荐使用、当前宿主能直接调用，三者要分开说明。例如，某项目只有一份送审指南，就把它列为参考资料。
+
 ### 目标项目的文档
 
 **愿、事、法、设是四个问题，文件按需要选。** `AGENTS.md` 和 `CLAUDE.md` 承担事实与协作。`VISION.md` 与 `DESIGN.md` 分别按方向取舍和体验约束决定是否使用。协议不要求或生成 `ROADMAP.md`，已有的计划由项目自己管理。
@@ -111,6 +135,30 @@ Use `/harness-global preview all` to compare hosts or `/harness-global apply cod
 
 Choose a personal source or seed one from the [eight-section starter](ai-ide/skills/harness-global/assets/core.md). Maintain that source once and apply it on demand. Check tools, skills and permissions per host. Back up changes and preserve local rules outside the managed block. The personal source can live separately in Git or OneDrive.
 
+### User and project guidance
+
+This map shows where information can live. Reuse existing project structures and keep only useful routes.
+
+```text
+User guidance (AGENTS.md, CLAUDE.md or GEMINI.md for the host)
+├── Collaboration principles and personal preferences across projects
+└── How to choose capabilities and preferred tools
+
+Project
+├── AGENTS.md    Current facts, module entry points, build and verification
+│   ├── Links to purpose, design and detailed documentation
+│   └── AI capabilities and references (as needed)
+│       ├── Skills and commands shipped with the project
+│       ├── Recommended external skills or skill families
+│       ├── Configured specialist roles or teams
+│       └── Related projects, knowledge bases (such as a Tech Lab) or references
+├── CLAUDE.md    Project collaboration rules
+├── VISION.md    Purpose and trade-offs (or an existing purpose section)
+└── DESIGN.md    Experience and design constraints (when needed)
+```
+
+Every category in the [project tool index](templates/AGENTS.md#ai-assistant-tool-index) is optional. Projects can ship skills or recommend external capabilities without requiring a global installation. Distinguish what the repository contains, what the docs recommend and what the current host can invoke. For example, a review guide alone belongs under references.
+
 ### Target project docs
 
 **Four questions guide the work.** Facts and collaboration have core entries. Direction and design are independent, conditional concerns. Harness leaves delivery planning to the project and never requires or creates `ROADMAP.md`.
@@ -118,7 +166,7 @@ Choose a personal source or seed one from the [eight-section starter](ai-ide/ski
 | Location | Content |
 | --- | --- |
 | Vision (愿) · [VISION.md](templates/VISION.md) or an existing purpose section | Who benefits, intended outcome and trade-offs. |
-| Facts (事) · [AGENTS.md](templates/AGENTS.md) | Find the responsible module, state owner and checks. The [tool index](templates/AGENTS.md#ai-assistant-tool-index) connects tasks to project AI skills, optional external skills and related technical sources. |
+| Facts (事) · [AGENTS.md](templates/AGENTS.md) | Find the responsible module, state owner and checks. |
 | Protocol (法) · [CLAUDE.md](templates/CLAUDE.md) | Collaboration, decision priorities, authorization, and verification. |
 | Design (设) · [DESIGN.md](templates/DESIGN.md) or existing guidance | Experience decisions and checks for the relevant UI, game, CLI or API. |
 | The project's scoped rules directory | Rules for particular paths or tasks. |

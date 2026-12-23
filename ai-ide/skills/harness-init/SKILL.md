@@ -68,7 +68,7 @@ Capture at least:
 - stateful-operation evidence: installers or update commands, database migrations, build caches, resumable jobs, generated artifacts, persistent service state, cleanup commands, or none detected
 - current product or delivery stage when an authoritative roadmap, execution plan, or release checklist exists
 - dirty-worktree status when available; treat uncommitted changes as user-owned evidence, never disposable scratch
-- project AI entry points and their activation evidence, relevant host skill descriptions and user or project recommendations. Use available metadata without installing or invoking skills
+- project AI entries (including any specialist or team configurations), activation evidence, relevant host skill descriptions and user or project recommendations. Use available metadata without installing or invoking skills
 - related repositories and upstream references identified by project docs, manifests or shared contracts. Capture the direction of each handoff and the source that establishes it
 - evidence paths for each claim
 
@@ -182,7 +182,7 @@ Use each [output template](#output-templates) as the definition of its role. The
 
 | Starting point | What the reader should be able to do |
 | --- | --- |
-| `AGENTS.md` · 事 | Identify the current project and first useful command, locate a capability's entry and responsible module, recognize misleading state or environment boundaries, and select the check that protects the affected contract. Find applicable working rules and the AI skill or technical reference for a recurring task from this entry alone. |
+| `AGENTS.md` · 事 | Identify the current project and first useful command, locate a capability's entry and responsible module, recognize misleading state or environment boundaries, and select the check that protects the affected contract. Find applicable working rules and any relevant AI or reference entry for a recurring task. |
 | `CLAUDE.md` · 法 | Resolve conflicts between intent, observed behavior and permission. Decide what to preserve, what can proceed, which changes need authority, how to simplify and what evidence is sufficient. Find concrete commands via the facts entry. |
 | Approved purpose · 愿 | Resolve a recurring trade-off without treating a proposal, current implementation or delivery schedule as a commitment. Reuse the [chosen owner](#choose-the-direction-owner). |
 | Experience guidance · 设 | Apply a real design choice on the affected surface and know how to observe it. Reuse the [chosen owner](#choose-the-design-owner) and identify any discrepancy with implementation. |
@@ -246,7 +246,7 @@ When root `AGENTS.md` already exists:
 - In Phase 4, recommend **move to `docs/`** with a one-line summary + link left in `AGENTS.md`; do not invent ad-hoc filenames like `00-*.md` unless the target repo already uses that pattern.
 - Keep a concise route when removing it would force the reader to guess an owner, working directory, environment, command or check. Move only the duplicated detail.
 
-For new and existing entries, use the [AI Assistant Tool Index](../../../templates/AGENTS.md#ai-assistant-tool-index) in `AGENTS.md`. Reuse an equivalent index. Check all three categories independently, even with no local skills. Keep native commands with the checks they support.
+For new and existing entries, use the [AI Assistant Tool Index](../../../templates/AGENTS.md#ai-assistant-tool-index) guidance in `AGENTS.md`. Consider each route independently. Reuse equivalent navigation, omit unsupported categories and skip the index if nothing useful applies. Keep native commands with the checks they support.
 
 Start from a recurring task. Prefer its project entry when available. Recommend a matching external skill when it adds distinct coverage, even without an explicit request. Use the name exposed by the host or cited by the user or project. If discovery is incomplete, qualify the scope or omit unsupported claims. Avoid changes driven solely by a different host catalog or ordering.
 
