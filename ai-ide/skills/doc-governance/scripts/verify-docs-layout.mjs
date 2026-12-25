@@ -11,9 +11,10 @@ const docsDir = path.resolve(positional[0] || 'docs')
 const checkReadability = flags.has('--check-readability')
 const warnReadability = flags.has('--readability-warn')
 
-const MAX_PROSE_CHARS = 260
-const MAX_LIST_ITEM_CHARS = 360
-const MAX_TABLE_CELL_CHARS = 180
+const MAX_PROSE_WIDTH = 480
+const MAX_LIST_ITEM_WIDTH = 640
+const MAX_TABLE_CELL_WIDTH = 360
+const TABLE_CODE_LIST_EXEMPT_NON_CODE_WIDTH = 40
 
 if (!fs.existsSync(docsDir) || !fs.statSync(docsDir).isDirectory()) {
   console.error(`Documentation directory does not exist: ${docsDir}`)
@@ -27,6 +28,49 @@ let readabilityWarnings = 0
 
 function stripLinksForLength(text) {
   return text.replace(/\[([^\]\n]+)\]\([^)]+\)/g, '$1')
+}
+
+function measureVisualWidth(text) {
+  let width = 0
+  let inCode = false
+  let tickLen = 0
+  let i = 0
+  while (i < text.length) {
+    if (text[i] === '`') {
+      let run = 0
+      while (i + run < text.length && text[i + run] === '`') run++
+      if (!inCode) {
+        inCode = true
+        tickLen = run
+        i += run
+        continue
+      }
+      if (run === tickLen) {
+        inCode = false
+        tickLen = 0
+        i += run
+        continue
+      }
+      for (let k = 0; k < run; k++) width += 0.5
+      i += run
+      continue
+    }
+    const codePoint = text.codePointAt(i)
+    const chLen = codePoint > 0xffff ? 2 : 1
+    if (codePoint > 0x7f) {
+      width += 2
+    } else {
+      width += inCode ? 0.5 : 1
+    }
+    i += chLen
+  }
+  return Math.ceil(width)
+}
+
+function isPureCodeListTableCell(text) {
+  const withoutCode = text.replace(/(`+)([\s\S]*?)\1/g, '')
+  const stripped = withoutCode.replace(/[\s,，、;；:：/\\|()（）[\]【】{}<>《》·—–\-+~*=_"'“”‘’。!！?？]/g, '')
+  return measureVisualWidth(stripped) <= TABLE_CODE_LIST_EXEMPT_NON_CODE_WIDTH
 }
 
 function checkReadabilityLine(file, index, line) {
@@ -46,9 +90,11 @@ function checkReadabilityLine(file, index, line) {
     if (/^\|[\s:|-]+\|$/.test(trimmed)) return
     const cells = trimmed.slice(1, -1).split('|')
     for (const cell of cells) {
-      const len = stripLinksForLength(cell.trim()).length
-      if (len > MAX_TABLE_CELL_CHARS) {
-        report(`table cell too wide (${len} > ${MAX_TABLE_CELL_CHARS} chars); move long text outside table`)
+      const stripped = stripLinksForLength(cell.trim())
+      if (isPureCodeListTableCell(stripped)) continue
+      const width = measureVisualWidth(stripped)
+      if (width > MAX_TABLE_CELL_WIDTH) {
+        report(`table cell too wide (${width} > ${MAX_TABLE_CELL_WIDTH} visual width); move long text outside table`)
         break
       }
     }
@@ -56,13 +102,13 @@ function checkReadabilityLine(file, index, line) {
   }
 
   const isList = /^([-*+]|\d+\.)\s+/.test(trimmed)
-  const plainLen = stripLinksForLength(trimmed).length
+  const plainWidth = measureVisualWidth(stripLinksForLength(trimmed))
   if (isList) {
-    if (plainLen > MAX_LIST_ITEM_CHARS) {
-      report(`list item too dense (${plainLen} > ${MAX_LIST_ITEM_CHARS} chars); split into sub-bullets`)
+    if (plainWidth > MAX_LIST_ITEM_WIDTH) {
+      report(`list item too dense (${plainWidth} > ${MAX_LIST_ITEM_WIDTH} visual width); split into sub-bullets`)
     }
-  } else if (plainLen > MAX_PROSE_CHARS) {
-    report(`paragraph wall of text (${plainLen} > ${MAX_PROSE_CHARS} chars); break into short paragraphs or bullets`)
+  } else if (plainWidth > MAX_PROSE_WIDTH) {
+    report(`paragraph wall of text (${plainWidth} > ${MAX_PROSE_WIDTH} visual width); break into short paragraphs or bullets`)
   }
 }
 
